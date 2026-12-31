@@ -36,6 +36,7 @@ final readonly class CatalogWriter
     /**
      * The file appears when it is complete. If anything fails, an existing file stays as it is.
      *
+     * @param string $file a local path, because the file is renamed at the end
      * @param Document $document with the header and everything that does not come from the other arguments
      * @param iterable<NewCatalogArticle|UpdatePricesArticle|UpdateProductsArticle> $articles
      * @param iterable<ArticleToCatalogGroupMap> $groupMaps read after the articles, so they can be collected on the way

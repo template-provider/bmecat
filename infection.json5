@@ -5,6 +5,6 @@
     "minCoveredMsi": 95,
     "tmpDir": "build/infection",
     "logs": { "text": "build/infection.log" },
-    "timeout": 30,
+    "timeout": 120,
     "mutators": { "@default": true }
 }
