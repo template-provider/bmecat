@@ -12,5 +12,5 @@ description: Fix wrong behaviour of this library, starting with a failing test. 
 4. Fix it with the smallest change. Rules of the standard belong into `Xml/Schema.php`.
 5. Does the output of `OutputFormat::Version1` change? Only allowed if the old output was unusable. Then the new one goes
    into `tests/Fixtures/3.0.0`.
-6. `composer check` is green, and `SchemaTest` against the official schema.
+6. `composer check` is green, and the documents are valid against the official schema.
 7. Add it to `CHANGELOG.md`, commit as `fix: …` with the cause in the body.

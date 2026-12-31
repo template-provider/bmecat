@@ -23,6 +23,13 @@
       "managerFilePatterns": ["/^\\.github/workflows/.+\\.yml$/"],
       "matchStrings": ["IMAGE: (?<depName>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+) # (?<currentValue>\\S+)"],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "The check of the public API, which is installed apart from the other tools",
+      "managerFilePatterns": ["/^tools/bc-check\\.sh$/"],
+      "matchStrings": ["require (?<depName>roave/\\S+):(?<currentValue>\\S+)"],
+      "datasourceTemplate": "packagist"
     }
   ]
 }
