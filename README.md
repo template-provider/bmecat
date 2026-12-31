@@ -177,6 +177,9 @@ Without `onInvalidArticle` the articles are not checked. With it, a new catalog 
 twice. `groupMaps` takes the assignments of articles to groups (`ArticleToCatalogGroupMap`) and is read after the
 articles.
 
+After an exception nothing is left of the unfinished file. If your generator or callback ends the script with `exit`, or the
+process is killed, a file such as `catalog.xml.1a2b3c4d.tmp` stays next to the target; you can delete it.
+
 Measured once with invented articles on a busy machine, so only the proportions say something
 ([tools/benchmark.php](tools/benchmark.php) in the repository):
 
@@ -245,7 +248,8 @@ What is different in the new form, which is the default:
 - Null values cannot be written any more (`getContext()->setSerializeNull(true)`). Complete documents with them could not
   be read, because they declared `xsi` twice, and BMEcat does not know them.
 - A class of yours that extends a node is written like that node. Attributes of the serializer on its properties have no
-  effect, so elements of your own are not possible, and values come from the getters.
+  effect, so elements of your own are not possible, and values come from the getters. A class that only implements
+  `NodeInterface` throws a `LogicException` ("BMEcat has no element for ...") when the document is written or checked.
 - If a class of yours overrides one of these setters, widen its parameter in the same way: `Address`, `ArticlePrice`,
   `ArticleReference`, `ArticleStatus`, `BuyerId`, `CatalogStructure`, `FeatureTemplate` and `PriceFlag::setType()` and
   `Mime::setPurpose()` also take an enum, `Supplier::setId()` has a second parameter. Some protected properties have
