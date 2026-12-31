@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\MimePurpose;
 
 #[Serializer\XmlRoot('MIME')]
 #[Serializer\ExclusionPolicy('all')]
@@ -68,9 +69,9 @@ class Mime extends AbstractNode
         return $this->purpose;
     }
 
-    public function setPurpose(string $purpose): void
+    public function setPurpose(MimePurpose|string $purpose): void
     {
-        $this->purpose = $purpose;
+        $this->purpose = $purpose instanceof MimePurpose ? $purpose->value : $purpose;
     }
 
     public function getDescription(): ?string

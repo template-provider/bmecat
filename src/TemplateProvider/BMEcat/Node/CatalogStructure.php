@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\GroupType;
 
 #[Serializer\XmlRoot('CATALOG_STRUCTURE')]
 class CatalogStructure extends AbstractNode
@@ -38,17 +39,17 @@ class CatalogStructure extends AbstractNode
     #[Serializer\SerializedName('GROUP_ORDER')]
     protected ?string $groupOrder = null;
 
-    /** @var null|array<\TemplateProvider\BMEcat\Node\Mime> */
+    /** @var null|array<Mime> */
     #[Serializer\Expose]
     #[Serializer\SerializedName('MIME_INFO')]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Mime>')]
+    #[Serializer\Type('array<' . Mime::class . '>')]
     #[Serializer\XmlList(entry: 'MIME')]
     protected ?array $mimes = null;
 
-    /** @var array<\TemplateProvider\BMEcat\Node\Keyword> */
+    /** @var null|array<Keyword> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Keyword>')]
-    #[Serializer\XmlList(inline: true, entry: 'KEYWORD')]
+    #[Serializer\Type('array<' . Keyword::class . '>')]
+    #[Serializer\XmlList(entry: 'KEYWORD', inline: true)]
     protected ?array $keywords = null;
 
     public function getType(): string
@@ -56,9 +57,9 @@ class CatalogStructure extends AbstractNode
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(GroupType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof GroupType ? $type->value : $type;
     }
 
     public function getGroupId(): string
@@ -111,21 +112,33 @@ class CatalogStructure extends AbstractNode
         $this->groupOrder = $groupOrder;
     }
 
+    /**
+     * @return null|array<Mime>
+     */
     public function getMimes(): ?array
     {
         return $this->mimes;
     }
 
+    /**
+     * @param null|array<Mime> $mimes
+     */
     public function setMimes(?array $mimes): void
     {
         $this->mimes = $mimes;
     }
 
+    /**
+     * @return null|array<Keyword>
+     */
     public function getKeywords(): ?array
     {
         return $this->keywords;
     }
 
+    /**
+     * @param null|array<Keyword> $keywords
+     */
     public function setKeywords(?array $keywords): void
     {
         $this->keywords = $keywords;

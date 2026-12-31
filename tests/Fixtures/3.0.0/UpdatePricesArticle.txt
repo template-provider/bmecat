@@ -1,0 +1,33 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE/>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE>
+  <SUPPLIER_AID><![CDATA[id <&> "ü"]]></SUPPLIER_AID>
+  <ARTICLE_PRICE_DETAILS>
+    <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+      <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+      <TAX>1.5</TAX>
+      <PRICE_FACTOR>1.5</PRICE_FACTOR>
+      <LOWER_BOUND>1.5</LOWER_BOUND>
+      <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+    </ARTICLE_PRICE>
+    <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+      <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+      <TAX>1.5</TAX>
+      <PRICE_FACTOR>1.5</PRICE_FACTOR>
+      <LOWER_BOUND>1.5</LOWER_BOUND>
+      <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+    </ARTICLE_PRICE>
+  </ARTICLE_PRICE_DETAILS>
+</ARTICLE>

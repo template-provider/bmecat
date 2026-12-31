@@ -34,10 +34,10 @@ class Catalog extends AbstractNode
     #[Serializer\SerializedName('DATETIME')]
     protected ?DateTime $dateTime = null;
 
-    /** @var array<Territory> */
+    /** @var null|array<Territory> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Territory>')]
-    #[Serializer\SerializedName('TERRITORY')]
+    #[Serializer\Type('array<' . Territory::class . '>')]
+    #[Serializer\XmlList(entry: 'TERRITORY', inline: true)]
     protected ?array $territories = null;
 
     #[Serializer\Expose]
@@ -105,11 +105,17 @@ class Catalog extends AbstractNode
         $this->dateTime = $dateTime;
     }
 
+    /**
+     * @return null|array<Territory>
+     */
     public function getTerritories(): ?array
     {
         return $this->territories;
     }
 
+    /**
+     * @param null|array<Territory> $territories
+     */
     public function setTerritories(?array $territories): void
     {
         $this->territories = $territories;

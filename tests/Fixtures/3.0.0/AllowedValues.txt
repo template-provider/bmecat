@@ -1,0 +1,22 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUES/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUES/>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUES>
+  <ALLOWED_VALUE>
+    <ALLOWED_VALUE_ID><![CDATA[id <&> "ü"]]></ALLOWED_VALUE_ID>
+    <ALLOWED_VALUE_NAME><![CDATA[name <&> "ü"]]></ALLOWED_VALUE_NAME>
+    <ALLOWED_VALUE_DESCR><![CDATA[description <&> "ü"]]></ALLOWED_VALUE_DESCR>
+  </ALLOWED_VALUE>
+  <ALLOWED_VALUE>
+    <ALLOWED_VALUE_ID><![CDATA[id <&> "ü"]]></ALLOWED_VALUE_ID>
+    <ALLOWED_VALUE_NAME><![CDATA[name <&> "ü"]]></ALLOWED_VALUE_NAME>
+    <ALLOWED_VALUE_DESCR><![CDATA[description <&> "ü"]]></ALLOWED_VALUE_DESCR>
+  </ALLOWED_VALUE>
+</ALLOWED_VALUES>

@@ -6,38 +6,68 @@ namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
 
-#[Serializer\XmlRoot('PRICE_FLAG')]
+#[Serializer\XmlRoot('T_UPDATE_PRICES')]
 class UpdatePrices extends AbstractNode
 {
     #[Serializer\Expose]
     #[Serializer\Type('int')]
     #[Serializer\SerializedName('prev_version')]
     #[Serializer\XmlAttribute]
-    protected int $type = 0;
+    protected int $previousVersion = 0;
 
-    /** @var array<\TemplateProvider\BMEcat\Node\NewCatalogArticle> */
+    /** @var null|array<UpdatePricesArticle> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Article>')]
-    #[Serializer\XmlList(inline: true, entry: 'ARTICLE')]
+    #[Serializer\Type('array<' . UpdatePricesArticle::class . '>')]
+    #[Serializer\XmlList(entry: 'ARTICLE', inline: true)]
     protected ?array $articles = null;
 
+    /**
+     * @deprecated use getPreviousVersion()
+     */
     public function getType(): int
     {
-        return $this->type;
+        return $this->previousVersion;
     }
 
+    /**
+     * @deprecated use setPreviousVersion()
+     */
     public function setType(int $type): void
     {
-        $this->type = $type;
+        $this->previousVersion = $type;
     }
 
+    /**
+     * @return null|array<UpdatePricesArticle>
+     */
     public function getArticles(): ?array
     {
         return $this->articles;
     }
 
+    /**
+     * @param null|array<UpdatePricesArticle> $articles
+     */
     public function setArticles(?array $articles): void
     {
         $this->articles = $articles;
+    }
+
+    public function getPreviousVersion(): int
+    {
+        return $this->previousVersion;
+    }
+
+    /**
+     * The number of the transaction before this one, 0 after a new catalog.
+     */
+    public function setPreviousVersion(int $previousVersion): void
+    {
+        $this->previousVersion = $previousVersion;
+    }
+
+    public function addArticle(UpdatePricesArticle $article): void
+    {
+        $this->articles[] = $article;
     }
 }

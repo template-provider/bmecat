@@ -5,9 +5,10 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Tests\Characterisation;
 
 use LogicException;
+use ReflectionMethod;
+use TemplateProvider\BMEcat\Node\Agreement;
 use TemplateProvider\BMEcat\Node\AllowedValue;
 use TemplateProvider\BMEcat\Node\AllowedValueIdRef;
-use TemplateProvider\BMEcat\Node\Agreement;
 use TemplateProvider\BMEcat\Node\ArticleFeature;
 use TemplateProvider\BMEcat\Node\ArticleFeatures;
 use TemplateProvider\BMEcat\Node\ArticlePrice;
@@ -44,7 +45,7 @@ use TemplateProvider\BMEcat\Node\Variant;
 final class Nodes
 {
     /** The class of the elements in a list, by setter or by class and setter */
-    private const ELEMENTS = [
+    private const array ELEMENTS = [
         'ArticleFeatures::setFeatures' => ArticleFeature::class,
         'ClassificationGroupFeatureTemplates::setFeatureTemplates' => ClassificationGroupFeatureTemplate::class,
         'ClassificationSystemFeatureTemplates::setFeatureTemplates' => ClassificationSystemFeatureTemplate::class,
@@ -83,8 +84,16 @@ final class Nodes
      */
     public static function api(): array
     {
-        /** @var array<string, array<string, string>> $api */
-        $api = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/1.2.0/api.json'), true, 512, JSON_THROW_ON_ERROR);
+        $api = [];
+
+        foreach ((array) json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/1.2.0/api.json'), true, 512, JSON_THROW_ON_ERROR) as $class => $methods) {
+            $api[(string) $class] = [];
+
+            foreach (\is_array($methods) ? $methods : [] as $method => $signature) {
+                \assert(\is_string($signature));
+                $api[(string) $class][(string) $method] = $signature;
+            }
+        }
 
         return $api;
     }
@@ -106,7 +115,7 @@ final class Nodes
 
         foreach (self::api()[$name] as $method => $signature) {
             if (str_starts_with($method, 'set')) {
-                $node->{$method}(self::value($name, $method, $signature));
+                (new ReflectionMethod($node, $method))->invoke($node, self::value($name, $method, $signature));
             }
         }
 
@@ -115,7 +124,7 @@ final class Nodes
 
     private static function value(string $class, string $method, string $signature): mixed
     {
-        $type = 1 === preg_match('/^\(\??([\w\\\\]+)/', $signature, $match) ? $match[1] : throw new LogicException($signature);
+        $type = 1 === preg_match('/^\(\??([\w\\\]+)/', $signature, $match) ? $match[1] : throw new LogicException($signature);
         $element = self::ELEMENTS[$class . '::' . $method] ?? self::ELEMENTS[$method] ?? '';
 
         return match ($type) {

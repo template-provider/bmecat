@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BMECAT xmlns="http://www.bmecat.org/bmecat/1.2/bmecat_new_catalog" version="1.2">
+  <HEADER>
+    <GENERATOR_INFO><![CDATA[Example 1.0]]></GENERATOR_INFO>
+    <CATALOG>
+      <LANGUAGE><![CDATA[eng]]></LANGUAGE>
+      <CATALOG_ID><![CDATA[EXAMPLE]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[001.002]]></CATALOG_VERSION>
+      <CATALOG_NAME><![CDATA[Example catalog]]></CATALOG_NAME>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[2024-02-29]]></DATE>
+        <TIME><![CDATA[23:59:59]]></TIME>
+        <TIMEZONE><![CDATA[+01:00]]></TIMEZONE>
+      </DATETIME>
+      <TERRITORY><![CDATA[DE]]></TERRITORY>
+      <TERRITORY><![CDATA[AT]]></TERRITORY>
+      <CURRENCY><![CDATA[EUR]]></CURRENCY>
+      <MIME_ROOT><![CDATA[https://supplier.example/media/]]></MIME_ROOT>
+      <PRICE_FLAG type="incl_freight">true</PRICE_FLAG>
+    </CATALOG>
+    <BUYER>
+      <BUYER_ID type="duns"><![CDATA[123456789]]></BUYER_ID>
+      <BUYER_NAME><![CDATA[Buyer Inc.]]></BUYER_NAME>
+      <ADDRESS type="buyer">
+        <CITY><![CDATA[Buyer City]]></CITY>
+      </ADDRESS>
+    </BUYER>
+    <AGREEMENT>
+      <AGREEMENT_ID><![CDATA[A-1]]></AGREEMENT_ID>
+      <DATETIME type="agreement_start_date">
+        <DATE><![CDATA[2024-01-01]]></DATE>
+      </DATETIME>
+      <DATETIME type="agreement_end_date">
+        <DATE><![CDATA[2024-12-31]]></DATE>
+      </DATETIME>
+    </AGREEMENT>
+    <SUPPLIER>
+      <SUPPLIER_ID type="buyer_specific"><![CDATA[S-1]]></SUPPLIER_ID>
+      <SUPPLIER_NAME><![CDATA[Example Ltd.]]></SUPPLIER_NAME>
+      <ADDRESS type="supplier">
+        <NAME><![CDATA[Example Ltd.]]></NAME>
+        <NAME2><![CDATA[Sales]]></NAME2>
+        <NAME3><![CDATA[Europe]]></NAME3>
+        <CONTACT><![CDATA[Jane Doe]]></CONTACT>
+        <STREET><![CDATA[Example Street 1]]></STREET>
+        <ZIP><![CDATA[12345]]></ZIP>
+        <BOXNO><![CDATA[99]]></BOXNO>
+        <ZIPBOX><![CDATA[12344]]></ZIPBOX>
+        <CITY><![CDATA[Example City]]></CITY>
+        <STATE><![CDATA[Hesse]]></STATE>
+        <COUNTRY><![CDATA[Germany]]></COUNTRY>
+        <PHONE><![CDATA[+49 1]]></PHONE>
+        <FAX><![CDATA[+49 2]]></FAX>
+        <EMAIL><![CDATA[jane@supplier.example]]></EMAIL>
+        <URL><![CDATA[https://supplier.example]]></URL>
+        <ADDRESS_REMARKS><![CDATA[Ring twice]]></ADDRESS_REMARKS>
+      </ADDRESS>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[image/gif]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[logo.gif]]></MIME_SOURCE>
+          <MIME_PURPOSE><![CDATA[logo]]></MIME_PURPOSE>
+        </MIME>
+      </MIME_INFO>
+    </SUPPLIER>
+  </HEADER>
+  <T_NEW_CATALOG>
+    <FEATURE_SYSTEM>
+      <FEATURE_SYSTEM_NAME><![CDATA[Example features]]></FEATURE_SYSTEM_NAME>
+      <FEATURE_SYSTEM_DESCR><![CDATA[Features of screws]]></FEATURE_SYSTEM_DESCR>
+      <FEATURE_GROUP>
+        <FEATURE_GROUP_ID><![CDATA[F1]]></FEATURE_GROUP_ID>
+        <FEATURE_GROUP_NAME><![CDATA[Screws]]></FEATURE_GROUP_NAME>
+        <FEATURE_TEMPLATE type="defaults">
+          <FT_NAME><![CDATA[Length]]></FT_NAME>
+          <FT_UNIT><![CDATA[MMT]]></FT_UNIT>
+          <FT_ORDER><![CDATA[1]]></FT_ORDER>
+        </FEATURE_TEMPLATE>
+        <FEATURE_TEMPLATE type="free_entry">
+          <FT_NAME><![CDATA[Colour]]></FT_NAME>
+        </FEATURE_TEMPLATE>
+        <FEATURE_GROUP_DESCR><![CDATA[All screws]]></FEATURE_GROUP_DESCR>
+      </FEATURE_GROUP>
+    </FEATURE_SYSTEM>
+    <CLASSIFICATION_SYSTEM>
+      <CLASSIFICATION_SYSTEM_NAME><![CDATA[Example classes]]></CLASSIFICATION_SYSTEM_NAME>
+      <CLASSIFICATION_SYSTEM_FULLNAME><![CDATA[The classes of the example]]></CLASSIFICATION_SYSTEM_FULLNAME>
+      <CLASSIFICATION_SYSTEM_VERSION><![CDATA[1.0]]></CLASSIFICATION_SYSTEM_VERSION>
+      <CLASSIFICATION_SYSTEM_DESCR><![CDATA[Two levels]]></CLASSIFICATION_SYSTEM_DESCR>
+      <CLASSIFICATION_SYSTEM_LEVELS>2</CLASSIFICATION_SYSTEM_LEVELS>
+      <CLASSIFICATION_SYSTEM_LEVEL_NAMES>
+        <CLASSIFICATION_SYSTEM_LEVEL_NAME level="1"><![CDATA[Segment]]></CLASSIFICATION_SYSTEM_LEVEL_NAME>
+      </CLASSIFICATION_SYSTEM_LEVEL_NAMES>
+      <ALLOWED_VALUES>
+        <ALLOWED_VALUE>
+          <ALLOWED_VALUE_ID><![CDATA[V1]]></ALLOWED_VALUE_ID>
+          <ALLOWED_VALUE_NAME><![CDATA[Steel]]></ALLOWED_VALUE_NAME>
+          <ALLOWED_VALUE_DESCR><![CDATA[Any steel]]></ALLOWED_VALUE_DESCR>
+        </ALLOWED_VALUE>
+      </ALLOWED_VALUES>
+      <UNITS>
+        <UNIT system="SI">
+          <UNIT_ID><![CDATA[U1]]></UNIT_ID>
+          <UNIT_NAME><![CDATA[mm]]></UNIT_NAME>
+          <UNIT_DESCR><![CDATA[Millimetre]]></UNIT_DESCR>
+        </UNIT>
+      </UNITS>
+      <CLASSIFICATION_SYSTEM_FEATURE_TEMPLATES>
+        <CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+          <FT_ID><![CDATA[T1]]></FT_ID>
+          <FT_NAME><![CDATA[Material]]></FT_NAME>
+          <FT_DESCR><![CDATA[What it is made of]]></FT_DESCR>
+        </CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+      </CLASSIFICATION_SYSTEM_FEATURE_TEMPLATES>
+      <CLASSIFICATION_GROUPS>
+        <CLASSIFICATION_GROUP type="node" level="1">
+          <CLASSIFICATION_GROUP_ID><![CDATA[C1]]></CLASSIFICATION_GROUP_ID>
+          <CLASSIFICATION_GROUP_NAME><![CDATA[Fasteners]]></CLASSIFICATION_GROUP_NAME>
+        </CLASSIFICATION_GROUP>
+        <CLASSIFICATION_GROUP type="leaf">
+          <CLASSIFICATION_GROUP_ID><![CDATA[C2]]></CLASSIFICATION_GROUP_ID>
+          <CLASSIFICATION_GROUP_NAME><![CDATA[Screws]]></CLASSIFICATION_GROUP_NAME>
+          <CLASSIFICATION_GROUP_DESCR><![CDATA[With a thread]]></CLASSIFICATION_GROUP_DESCR>
+          <CLASSIFICATION_GROUP_SYNONYMS>
+            <SYNONYM><![CDATA[Bolts]]></SYNONYM>
+          </CLASSIFICATION_GROUP_SYNONYMS>
+          <CLASSIFICATION_GROUP_FEATURE_TEMPLATES>
+            <CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+              <FT_IDREF><![CDATA[T1]]></FT_IDREF>
+              <FT_MANDATORY>true</FT_MANDATORY>
+              <FT_DATATYPE><![CDATA[string]]></FT_DATATYPE>
+              <FT_UNIT><![CDATA[U1]]></FT_UNIT>
+              <FT_ORDER>1</FT_ORDER>
+              <FT_ALLOWED_VALUES>
+                <ALLOWED_VALUE_IDREF order="1"><![CDATA[V1]]></ALLOWED_VALUE_IDREF>
+              </FT_ALLOWED_VALUES>
+            </CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+          </CLASSIFICATION_GROUP_FEATURE_TEMPLATES>
+          <CLASSIFICATION_GROUP_PARENT_ID><![CDATA[C1]]></CLASSIFICATION_GROUP_PARENT_ID>
+        </CLASSIFICATION_GROUP>
+      </CLASSIFICATION_GROUPS>
+    </CLASSIFICATION_SYSTEM>
+    <CATALOG_GROUP_SYSTEM>
+      <GROUP_SYSTEM_ID><![CDATA[G1]]></GROUP_SYSTEM_ID>
+      <GROUP_SYSTEM_NAME><![CDATA[Example groups]]></GROUP_SYSTEM_NAME>
+      <CATALOG_STRUCTURE type="root">
+        <GROUP_ID><![CDATA[1]]></GROUP_ID>
+        <GROUP_NAME><![CDATA[Catalog]]></GROUP_NAME>
+        <PARENT_ID><![CDATA[0]]></PARENT_ID>
+      </CATALOG_STRUCTURE>
+      <CATALOG_STRUCTURE type="leaf">
+        <GROUP_ID><![CDATA[2]]></GROUP_ID>
+        <GROUP_NAME><![CDATA[Screws]]></GROUP_NAME>
+        <GROUP_DESCRIPTION><![CDATA[Screws of all kinds]]></GROUP_DESCRIPTION>
+        <PARENT_ID><![CDATA[1]]></PARENT_ID>
+        <GROUP_ORDER><![CDATA[1]]></GROUP_ORDER>
+        <MIME_INFO>
+          <MIME>
+            <MIME_TYPE><![CDATA[image/jpeg]]></MIME_TYPE>
+            <MIME_SOURCE><![CDATA[screws.jpg]]></MIME_SOURCE>
+          </MIME>
+        </MIME_INFO>
+        <KEYWORD><![CDATA[screw]]></KEYWORD>
+      </CATALOG_STRUCTURE>
+      <GROUP_SYSTEM_DESCRIPTION><![CDATA[The groups of the example]]></GROUP_SYSTEM_DESCRIPTION>
+    </CATALOG_GROUP_SYSTEM>
+    <ARTICLE>
+      <SUPPLIER_AID><![CDATA[SCREW-8]]></SUPPLIER_AID>
+      <ARTICLE_DETAILS>
+        <DESCRIPTION_SHORT><![CDATA[Screw & washer]]></DESCRIPTION_SHORT>
+        <DESCRIPTION_LONG><![CDATA[<p>Strong</p>]]></DESCRIPTION_LONG>
+        <EAN><![CDATA[4006381333931]]></EAN>
+        <SUPPLIER_ALT_AID><![CDATA[ALT]]></SUPPLIER_ALT_AID>
+        <BUYER_AID type="main"><![CDATA[B-1]]></BUYER_AID>
+        <MANUFACTURER_AID><![CDATA[M-1]]></MANUFACTURER_AID>
+        <MANUFACTURER_NAME><![CDATA[Example Works]]></MANUFACTURER_NAME>
+        <MANUFACTURER_TYPE_DESCR><![CDATA[Type 1]]></MANUFACTURER_TYPE_DESCR>
+        <ERP_GROUP_BUYER><![CDATA[EB]]></ERP_GROUP_BUYER>
+        <ERP_GROUP_SUPPLIER><![CDATA[ES]]></ERP_GROUP_SUPPLIER>
+        <DELIVERY_TIME>4</DELIVERY_TIME>
+        <SPECIAL_TREATMENT_CLASS type="GHS"><![CDATA[GHS07]]></SPECIAL_TREATMENT_CLASS>
+        <KEYWORD><![CDATA[screw]]></KEYWORD>
+        <REMARKS><![CDATA[None]]></REMARKS>
+        <SEGMENT><![CDATA[Tools]]></SEGMENT>
+        <ARTICLE_ORDER>1</ARTICLE_ORDER>
+        <ARTICLE_STATUS type="new_article"><![CDATA[New this year]]></ARTICLE_STATUS>
+      </ARTICLE_DETAILS>
+      <ARTICLE_FEATURES>
+        <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[Example classes]]></REFERENCE_FEATURE_SYSTEM_NAME>
+        <REFERENCE_FEATURE_GROUP_ID><![CDATA[C2]]></REFERENCE_FEATURE_GROUP_ID>
+        <FEATURE>
+          <FNAME><![CDATA[Material]]></FNAME>
+          <FVALUE><![CDATA[Steel]]></FVALUE>
+          <FVALUE><![CDATA[Zinc]]></FVALUE>
+          <FUNIT><![CDATA[C62]]></FUNIT>
+          <FORDER><![CDATA[1]]></FORDER>
+          <FDESCR><![CDATA[What it is made of]]></FDESCR>
+          <FVALUE_DETAILS><![CDATA[Coated]]></FVALUE_DETAILS>
+        </FEATURE>
+        <FEATURE>
+          <FNAME><![CDATA[Size]]></FNAME>
+          <VARIANTS>
+            <VARIANT>
+              <FVALUE><![CDATA[M6]]></FVALUE>
+              <SUPPLIER_AID_SUPPLEMENT><![CDATA[-6]]></SUPPLIER_AID_SUPPLEMENT>
+            </VARIANT>
+            <VARIANT>
+              <FVALUE><![CDATA[M8]]></FVALUE>
+              <SUPPLIER_AID_SUPPLEMENT><![CDATA[-8]]></SUPPLIER_AID_SUPPLEMENT>
+            </VARIANT>
+            <VORDER>1</VORDER>
+          </VARIANTS>
+        </FEATURE>
+      </ARTICLE_FEATURES>
+      <ARTICLE_ORDER_DETAILS>
+        <ORDER_UNIT><![CDATA[PK]]></ORDER_UNIT>
+        <CONTENT_UNIT><![CDATA[C62]]></CONTENT_UNIT>
+        <NO_CU_PER_OU>100</NO_CU_PER_OU>
+        <PRICE_QUANTITY>1</PRICE_QUANTITY>
+        <QUANTITY_MIN>5</QUANTITY_MIN>
+        <QUANTITY_INTERVAL>5</QUANTITY_INTERVAL>
+      </ARTICLE_ORDER_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.00001</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+          <TAX>0.19</TAX>
+          <PRICE_FACTOR>0.5</PRICE_FACTOR>
+          <LOWER_BOUND>5</LOWER_BOUND>
+          <TERRITORY><![CDATA[DE]]></TERRITORY>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <DATETIME type="valid_start_date">
+          <DATE><![CDATA[2024-06-01]]></DATE>
+        </DATETIME>
+        <DATETIME type="valid_end_date">
+          <DATE><![CDATA[2024-06-30]]></DATE>
+        </DATETIME>
+        <DAILY_PRICE>false</DAILY_PRICE>
+        <ARTICLE_PRICE price_type="udp_summer">
+          <PRICE_AMOUNT>10</PRICE_AMOUNT>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[image/jpeg]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[screw.jpg]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[A screw]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[Screw]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[normal]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[1]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <ARTICLE_REFERENCE type="accessories" quantity="2">
+        <ART_ID_TO><![CDATA[SCREW-6]]></ART_ID_TO>
+        <CATALOG_ID><![CDATA[EXAMPLE]]></CATALOG_ID>
+        <CATALOG_VERSION><![CDATA[001.001]]></CATALOG_VERSION>
+      </ARTICLE_REFERENCE>
+    </ARTICLE>
+    <ARTICLE>
+      <SUPPLIER_AID><![CDATA[SCREW-6]]></SUPPLIER_AID>
+      <ARTICLE_DETAILS>
+        <DESCRIPTION_SHORT><![CDATA[Screw & washer]]></DESCRIPTION_SHORT>
+        <DESCRIPTION_LONG><![CDATA[<p>Strong</p>]]></DESCRIPTION_LONG>
+        <EAN><![CDATA[4006381333931]]></EAN>
+        <SUPPLIER_ALT_AID><![CDATA[ALT]]></SUPPLIER_ALT_AID>
+        <BUYER_AID type="main"><![CDATA[B-1]]></BUYER_AID>
+        <MANUFACTURER_AID><![CDATA[M-1]]></MANUFACTURER_AID>
+        <MANUFACTURER_NAME><![CDATA[Example Works]]></MANUFACTURER_NAME>
+        <MANUFACTURER_TYPE_DESCR><![CDATA[Type 1]]></MANUFACTURER_TYPE_DESCR>
+        <ERP_GROUP_BUYER><![CDATA[EB]]></ERP_GROUP_BUYER>
+        <ERP_GROUP_SUPPLIER><![CDATA[ES]]></ERP_GROUP_SUPPLIER>
+        <DELIVERY_TIME>4</DELIVERY_TIME>
+        <SPECIAL_TREATMENT_CLASS type="GHS"><![CDATA[GHS07]]></SPECIAL_TREATMENT_CLASS>
+        <KEYWORD><![CDATA[screw]]></KEYWORD>
+        <REMARKS><![CDATA[None]]></REMARKS>
+        <SEGMENT><![CDATA[Tools]]></SEGMENT>
+        <ARTICLE_ORDER>1</ARTICLE_ORDER>
+        <ARTICLE_STATUS type="new_article"><![CDATA[New this year]]></ARTICLE_STATUS>
+      </ARTICLE_DETAILS>
+      <ARTICLE_FEATURES>
+        <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[Example classes]]></REFERENCE_FEATURE_SYSTEM_NAME>
+        <REFERENCE_FEATURE_GROUP_ID><![CDATA[C2]]></REFERENCE_FEATURE_GROUP_ID>
+        <FEATURE>
+          <FNAME><![CDATA[Material]]></FNAME>
+          <FVALUE><![CDATA[Steel]]></FVALUE>
+          <FVALUE><![CDATA[Zinc]]></FVALUE>
+          <FUNIT><![CDATA[C62]]></FUNIT>
+          <FORDER><![CDATA[1]]></FORDER>
+          <FDESCR><![CDATA[What it is made of]]></FDESCR>
+          <FVALUE_DETAILS><![CDATA[Coated]]></FVALUE_DETAILS>
+        </FEATURE>
+        <FEATURE>
+          <FNAME><![CDATA[Size]]></FNAME>
+          <VARIANTS>
+            <VARIANT>
+              <FVALUE><![CDATA[M6]]></FVALUE>
+              <SUPPLIER_AID_SUPPLEMENT><![CDATA[-6]]></SUPPLIER_AID_SUPPLEMENT>
+            </VARIANT>
+            <VARIANT>
+              <FVALUE><![CDATA[M8]]></FVALUE>
+              <SUPPLIER_AID_SUPPLEMENT><![CDATA[-8]]></SUPPLIER_AID_SUPPLEMENT>
+            </VARIANT>
+            <VORDER>1</VORDER>
+          </VARIANTS>
+        </FEATURE>
+      </ARTICLE_FEATURES>
+      <ARTICLE_ORDER_DETAILS>
+        <ORDER_UNIT><![CDATA[PK]]></ORDER_UNIT>
+        <CONTENT_UNIT><![CDATA[C62]]></CONTENT_UNIT>
+        <NO_CU_PER_OU>100</NO_CU_PER_OU>
+        <PRICE_QUANTITY>1</PRICE_QUANTITY>
+        <QUANTITY_MIN>5</QUANTITY_MIN>
+        <QUANTITY_INTERVAL>5</QUANTITY_INTERVAL>
+      </ARTICLE_ORDER_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.00001</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+          <TAX>0.19</TAX>
+          <PRICE_FACTOR>0.5</PRICE_FACTOR>
+          <LOWER_BOUND>5</LOWER_BOUND>
+          <TERRITORY><![CDATA[DE]]></TERRITORY>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <DATETIME type="valid_start_date">
+          <DATE><![CDATA[2024-06-01]]></DATE>
+        </DATETIME>
+        <DATETIME type="valid_end_date">
+          <DATE><![CDATA[2024-06-30]]></DATE>
+        </DATETIME>
+        <DAILY_PRICE>false</DAILY_PRICE>
+        <ARTICLE_PRICE price_type="udp_summer">
+          <PRICE_AMOUNT>10</PRICE_AMOUNT>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[image/jpeg]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[screw.jpg]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[A screw]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[Screw]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[normal]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[1]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <ARTICLE_REFERENCE type="accessories" quantity="2">
+        <ART_ID_TO><![CDATA[SCREW-6]]></ART_ID_TO>
+        <CATALOG_ID><![CDATA[EXAMPLE]]></CATALOG_ID>
+        <CATALOG_VERSION><![CDATA[001.001]]></CATALOG_VERSION>
+      </ARTICLE_REFERENCE>
+    </ARTICLE>
+    <ARTICLE_TO_CATALOGGROUP_MAP>
+      <ART_ID><![CDATA[SCREW-8]]></ART_ID>
+      <CATALOG_GROUP_ID><![CDATA[2]]></CATALOG_GROUP_ID>
+      <ARTICLE_TO_CATALOGGROUP_MAP_ORDER><![CDATA[1]]></ARTICLE_TO_CATALOGGROUP_MAP_ORDER>
+    </ARTICLE_TO_CATALOGGROUP_MAP>
+    <ARTICLE_TO_CATALOGGROUP_MAP>
+      <ART_ID><![CDATA[SCREW-6]]></ART_ID>
+      <CATALOG_GROUP_ID><![CDATA[2]]></CATALOG_GROUP_ID>
+    </ARTICLE_TO_CATALOGGROUP_MAP>
+  </T_NEW_CATALOG>
+</BMECAT>

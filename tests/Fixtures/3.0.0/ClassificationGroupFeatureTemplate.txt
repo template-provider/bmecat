@@ -1,0 +1,32 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+  <FT_IDREF><![CDATA[]]></FT_IDREF>
+  <FT_MANDATORY>false</FT_MANDATORY>
+  <FT_DATATYPE><![CDATA[]]></FT_DATATYPE>
+</CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_FEATURE_TEMPLATE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FT_IDREF><![CDATA[]]></FT_IDREF>
+  <FT_MANDATORY>false</FT_MANDATORY>
+  <FT_DATATYPE><![CDATA[]]></FT_DATATYPE>
+  <FT_UNIT xsi:nil="true"/>
+  <FT_ORDER xsi:nil="true"/>
+  <FT_ALLOWED_VALUES xsi:nil="true"/>
+</CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_FEATURE_TEMPLATE>
+  <FT_IDREF><![CDATA[idRef <&> "ü"]]></FT_IDREF>
+  <FT_MANDATORY>true</FT_MANDATORY>
+  <FT_DATATYPE><![CDATA[dataType <&> "ü"]]></FT_DATATYPE>
+  <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+  <FT_ORDER>3</FT_ORDER>
+  <FT_ALLOWED_VALUES>
+    <ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+    <ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+  </FT_ALLOWED_VALUES>
+</CLASSIFICATION_GROUP_FEATURE_TEMPLATE>

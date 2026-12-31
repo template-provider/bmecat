@@ -5,10 +5,16 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\UpdateMode;
 
 #[Serializer\XmlRoot('ARTICLE_TO_CATALOGGROUP_MAP')]
 class ArticleToCatalogGroupMap extends AbstractNode
 {
+    #[Serializer\Expose]
+    #[Serializer\Type('string')]
+    #[Serializer\XmlAttribute]
+    protected ?string $mode = null;
+
     #[Serializer\Expose]
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('ART_ID')]
@@ -52,5 +58,18 @@ class ArticleToCatalogGroupMap extends AbstractNode
     public function setArticleToCatalogGroupMapOrder(?string $articleToCatalogGroupMapOrder): void
     {
         $this->articleToCatalogGroupMapOrder = $articleToCatalogGroupMapOrder;
+    }
+
+    public function getMode(): ?string
+    {
+        return $this->mode;
+    }
+
+    /**
+     * Needed in UpdateProducts, and only there: whether to add or to delete the assignment.
+     */
+    public function setMode(null|string|UpdateMode $mode): void
+    {
+        $this->mode = $mode instanceof UpdateMode ? $mode->value : $mode;
     }
 }

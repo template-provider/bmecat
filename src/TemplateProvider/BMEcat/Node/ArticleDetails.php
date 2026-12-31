@@ -29,10 +29,10 @@ class ArticleDetails extends AbstractNode
     #[Serializer\SerializedName('SUPPLIER_ALT_AID')]
     protected ?string $supplierAltAid = null;
 
-    /** @var array<BuyerAid> */
+    /** @var null|array<BuyerAid> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\BuyerAid>')]
-    #[Serializer\XmlList(inline: true, entry: 'BUYER_AID')]
+    #[Serializer\Type('array<' . BuyerAid::class . '>')]
+    #[Serializer\XmlList(entry: 'BUYER_AID', inline: true)]
     protected ?array $buyerAids = null;
 
     #[Serializer\Expose]
@@ -66,16 +66,16 @@ class ArticleDetails extends AbstractNode
     #[Serializer\XmlElement(cdata: false)]
     protected ?float $deliveryTime = null;
 
-    /** @var array<SpecialTreatmentClass> */
+    /** @var null|array<SpecialTreatmentClass> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\SpecialTreatmentClass>')]
-    #[Serializer\XmlList(inline: true, entry: 'SPECIAL_TREATMENT_CLASS')]
+    #[Serializer\Type('array<' . SpecialTreatmentClass::class . '>')]
+    #[Serializer\XmlList(entry: 'SPECIAL_TREATMENT_CLASS', inline: true)]
     protected ?array $specialTreatmentClasses = null;
 
-    /** @var array<Keyword> */
+    /** @var null|array<Keyword> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Keyword>')]
-    #[Serializer\XmlList(inline: true, entry: 'KEYWORD')]
+    #[Serializer\Type('array<' . Keyword::class . '>')]
+    #[Serializer\XmlList(entry: 'KEYWORD', inline: true)]
     protected ?array $keywords = null;
 
     #[Serializer\Expose]
@@ -94,10 +94,10 @@ class ArticleDetails extends AbstractNode
     #[Serializer\XmlElement(cdata: false)]
     protected ?int $articleOrder = null;
 
-    /** @var array<ArticleStatus> */
+    /** @var null|array<ArticleStatus> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\ArticleStatus>')]
-    #[Serializer\XmlList(inline: true, entry: 'ARTICLE_STATUS')]
+    #[Serializer\Type('array<' . ArticleStatus::class . '>')]
+    #[Serializer\XmlList(entry: 'ARTICLE_STATUS', inline: true)]
     protected ?array $articleStatus = null;
 
     public function getDescriptionShort(): string

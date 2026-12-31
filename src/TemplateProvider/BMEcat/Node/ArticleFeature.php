@@ -18,15 +18,18 @@ class ArticleFeature extends AbstractNode
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('VARIANTS')]
     #[Serializer\SkipWhenEmpty]
-    #[Serializer\Exclude(if: '!empty(object.getValue())')]
     protected ?string $variants = null;
 
-    /** @var array<FeatureValue> */
+    #[Serializer\Expose]
+    #[Serializer\Type(Variants::class)]
+    #[Serializer\SerializedName('VARIANTS')]
+    protected ?Variants $variantList = null;
+
+    /** @var null|array<FeatureValue> */
     #[Serializer\Expose]
     #[Serializer\SerializedName('FVALUE')]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\FeatureValue>')]
-    #[Serializer\XmlList(inline: true, entry: 'FVALUE')]
-    #[Serializer\Exclude(if: '!empty(object.getVariants())')]
+    #[Serializer\Type('array<' . FeatureValue::class . '>')]
+    #[Serializer\XmlList(entry: 'FVALUE', inline: true)]
     protected ?array $value = null;
 
     #[Serializer\Expose]
@@ -64,6 +67,9 @@ class ArticleFeature extends AbstractNode
         return $this->variants;
     }
 
+    /**
+     * @deprecated VARIANTS cannot be a text in BMEcat, use setVariantList()
+     */
     public function setVariants(?string $variants): void
     {
         $this->variants = $variants;
@@ -123,5 +129,18 @@ class ArticleFeature extends AbstractNode
     public function setValueDetails(?string $valueDetails): void
     {
         $this->valueDetails = $valueDetails;
+    }
+
+    public function getVariantList(): ?Variants
+    {
+        return $this->variantList;
+    }
+
+    /**
+     * Variants take the place of the value: when both are set, the value is not written.
+     */
+    public function setVariantList(?Variants $variantList): void
+    {
+        $this->variantList = $variantList;
     }
 }

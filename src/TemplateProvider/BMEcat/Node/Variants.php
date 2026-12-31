@@ -9,10 +9,10 @@ use JMS\Serializer\Annotation as Serializer;
 #[Serializer\XmlRoot('VARIANTS')]
 class Variants extends AbstractNode
 {
-    /** @var array<\TemplateProvider\BMEcat\Node\Variant> */
+    /** @var array<Variant> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Variant>')]
-    #[Serializer\XmlList(inline: true, entry: 'VARIANT')]
+    #[Serializer\Type('array<' . Variant::class . '>')]
+    #[Serializer\XmlList(entry: 'VARIANT', inline: true)]
     protected array $variants = [];
 
     #[Serializer\Expose]

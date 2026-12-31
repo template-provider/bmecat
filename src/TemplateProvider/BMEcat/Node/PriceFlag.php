@@ -5,13 +5,14 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\PriceFlagType;
 
 #[Serializer\XmlRoot('PRICE_FLAG')]
 class PriceFlag extends AbstractNode
 {
     #[Serializer\Expose]
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('price_type')]
+    #[Serializer\SerializedName('type')]
     #[Serializer\XmlAttribute]
     protected string $type = '';
 
@@ -24,9 +25,9 @@ class PriceFlag extends AbstractNode
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(PriceFlagType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof PriceFlagType ? $type->value : $type;
     }
 
     public function isValue(): bool

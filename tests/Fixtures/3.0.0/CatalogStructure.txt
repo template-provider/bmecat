@@ -1,0 +1,48 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CATALOG_STRUCTURE type="root">
+  <GROUP_ID><![CDATA[]]></GROUP_ID>
+  <GROUP_NAME><![CDATA[]]></GROUP_NAME>
+  <PARENT_ID><![CDATA[]]></PARENT_ID>
+</CATALOG_STRUCTURE>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CATALOG_STRUCTURE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="root">
+  <GROUP_ID><![CDATA[]]></GROUP_ID>
+  <GROUP_NAME><![CDATA[]]></GROUP_NAME>
+  <GROUP_DESCRIPTION xsi:nil="true"/>
+  <PARENT_ID><![CDATA[]]></PARENT_ID>
+  <GROUP_ORDER xsi:nil="true"/>
+  <MIME_INFO xsi:nil="true"/>
+</CATALOG_STRUCTURE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CATALOG_STRUCTURE type="type &lt;&amp;&gt; &quot;ü&quot;">
+  <GROUP_ID><![CDATA[groupId <&> "ü"]]></GROUP_ID>
+  <GROUP_NAME><![CDATA[groupName <&> "ü"]]></GROUP_NAME>
+  <GROUP_DESCRIPTION><![CDATA[groupDescription <&> "ü"]]></GROUP_DESCRIPTION>
+  <PARENT_ID><![CDATA[parentId <&> "ü"]]></PARENT_ID>
+  <GROUP_ORDER><![CDATA[groupOrder <&> "ü"]]></GROUP_ORDER>
+  <MIME_INFO>
+    <MIME>
+      <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+      <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+      <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+      <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+      <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+      <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+    </MIME>
+    <MIME>
+      <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+      <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+      <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+      <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+      <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+      <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+    </MIME>
+  </MIME_INFO>
+  <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+  <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+</CATALOG_STRUCTURE>

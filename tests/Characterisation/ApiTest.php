@@ -16,22 +16,11 @@ use ReflectionUnionType;
  */
 final class ApiTest extends TestCase
 {
-    /**
-     * @return iterable<string, array{string, string, string}>
-     */
-    public static function methods(): iterable
-    {
-        foreach (Nodes::api() as $class => $methods) {
-            foreach ($methods as $method => $signature) {
-                yield $class . '::' . $method => [$class, $method, $signature];
-            }
-        }
-    }
-
     #[DataProvider('methods')]
     public function test_methods_are_compatible(string $class, string $method, string $signature): void
     {
         $reflection = new ReflectionMethod('TemplateProvider\BMEcat\Node\\' . $class, $method);
+        self::assertTrue($reflection->isPublic());
         self::assertSame(1, preg_match('/^\((.*)\)(?:: (.+))?$/', $signature, $old));
 
         self::assertLessThanOrEqual('' === $old[1] ? 0 : 1, $reflection->getNumberOfRequiredParameters());
@@ -42,6 +31,18 @@ final class ApiTest extends TestCase
 
         if (isset($old[2])) {
             self::assertSame([], array_diff(self::types($reflection->getReturnType()), self::split($old[2])));
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function methods(): iterable
+    {
+        foreach (Nodes::api() as $class => $methods) {
+            foreach ($methods as $method => $signature) {
+                yield $class . '::' . $method => [$class, $method, $signature];
+            }
         }
     }
 

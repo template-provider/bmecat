@@ -19,10 +19,10 @@ class CatalogGroupSystem extends AbstractNode
     #[Serializer\SerializedName('CATALOG_SYSTEM_NAME')]
     protected ?string $catalogSystemName = null;
 
-    /** @var array<\TemplateProvider\BMEcat\Node\CatalogStructure> */
+    /** @var array<CatalogStructure> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\CatalogStructure>')]
-    #[Serializer\XmlList(inline: true, entry: 'CATALOG_STRUCTURE')]
+    #[Serializer\Type('array<' . CatalogStructure::class . '>')]
+    #[Serializer\XmlList(entry: 'CATALOG_STRUCTURE', inline: true)]
     protected array $catalogStructures = [];
 
     #[Serializer\Expose]
@@ -50,11 +50,17 @@ class CatalogGroupSystem extends AbstractNode
         $this->catalogSystemName = $catalogSystemName;
     }
 
+    /**
+     * @return array<CatalogStructure>
+     */
     public function getCatalogStructures(): array
     {
         return $this->catalogStructures;
     }
 
+    /**
+     * @param array<CatalogStructure> $catalogStructures
+     */
     public function setCatalogStructures(array $catalogStructures): void
     {
         $this->catalogStructures = $catalogStructures;

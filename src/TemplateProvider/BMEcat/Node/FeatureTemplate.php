@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\FeatureTemplateType;
 
 #[Serializer\XmlRoot('FEATURE_TEMPLATE')]
 class FeatureTemplate extends AbstractNode
@@ -33,9 +34,9 @@ class FeatureTemplate extends AbstractNode
         return $this->type;
     }
 
-    public function setType(?string $type): void
+    public function setType(null|FeatureTemplateType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof FeatureTemplateType ? $type->value : $type;
     }
 
     public function getName(): string

@@ -1,0 +1,29 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<AGREEMENT>
+  <AGREEMENT_ID><![CDATA[]]></AGREEMENT_ID>
+</AGREEMENT>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<AGREEMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AGREEMENT_ID><![CDATA[]]></AGREEMENT_ID>
+  <DATETIME xsi:nil="true"/>
+  <DATETIME xsi:nil="true"/>
+</AGREEMENT>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<AGREEMENT>
+  <AGREEMENT_ID><![CDATA[id <&> "ü"]]></AGREEMENT_ID>
+  <DATETIME type="agreement_start_date">
+    <DATE><![CDATA[date <&> "ü"]]></DATE>
+    <TIME><![CDATA[time <&> "ü"]]></TIME>
+    <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+  </DATETIME>
+  <DATETIME type="agreement_end_date">
+    <DATE><![CDATA[date <&> "ü"]]></DATE>
+    <TIME><![CDATA[time <&> "ü"]]></TIME>
+    <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+  </DATETIME>
+</AGREEMENT>

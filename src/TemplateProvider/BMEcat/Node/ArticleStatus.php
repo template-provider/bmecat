@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\ArticleStatusType;
 
 #[Serializer\XmlRoot('ARTICLE_STATUS')]
 class ArticleStatus extends AbstractNode
@@ -22,9 +23,9 @@ class ArticleStatus extends AbstractNode
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(ArticleStatusType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof ArticleStatusType ? $type->value : $type;
     }
 
     public function getValue(): string

@@ -9,16 +9,23 @@ use JMS\Serializer\Annotation as Serializer;
 #[Serializer\XmlRoot('CLASSIFICATION_GROUP_FEATURE_TEMPLATES')]
 class ClassificationGroupFeatureTemplates extends AbstractNode
 {
+    /** @var array<ClassificationGroupFeatureTemplate> */
     #[Serializer\Expose]
-    #[Serializer\Type(ClassificationGroupFeatureTemplate::class)]
-    #[Serializer\SerializedName('CLASSIFICATION_GROUP_FEATURE_TEMPLATE')]
+    #[Serializer\Type('array<' . ClassificationGroupFeatureTemplate::class . '>')]
+    #[Serializer\XmlList(entry: 'CLASSIFICATION_GROUP_FEATURE_TEMPLATE', inline: true)]
     protected array $featureTemplates = [];
 
+    /**
+     * @return array<ClassificationGroupFeatureTemplate>
+     */
     public function getFeatureTemplates(): array
     {
         return $this->featureTemplates;
     }
 
+    /**
+     * @param array<ClassificationGroupFeatureTemplate> $featureTemplates
+     */
     public function setFeatureTemplates(array $featureTemplates): void
     {
         $this->featureTemplates = $featureTemplates;

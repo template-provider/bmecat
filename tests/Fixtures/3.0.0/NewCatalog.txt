@@ -1,0 +1,462 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<T_NEW_CATALOG/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<T_NEW_CATALOG/>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<T_NEW_CATALOG>
+  <FEATURE_SYSTEM>
+    <FEATURE_SYSTEM_NAME><![CDATA[featureSystemName <&> "ü"]]></FEATURE_SYSTEM_NAME>
+    <FEATURE_SYSTEM_DESCR><![CDATA[featureSystemDescription <&> "ü"]]></FEATURE_SYSTEM_DESCR>
+    <FEATURE_GROUP>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </FEATURE_GROUP>
+    <FEATURE_GROUP>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </FEATURE_GROUP>
+  </FEATURE_SYSTEM>
+  <FEATURE_SYSTEM>
+    <FEATURE_SYSTEM_NAME><![CDATA[featureSystemName <&> "ü"]]></FEATURE_SYSTEM_NAME>
+    <FEATURE_SYSTEM_DESCR><![CDATA[featureSystemDescription <&> "ü"]]></FEATURE_SYSTEM_DESCR>
+    <FEATURE_GROUP>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </FEATURE_GROUP>
+    <FEATURE_GROUP>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+        <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+        <FT_ORDER><![CDATA[3]]></FT_ORDER>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </FEATURE_GROUP>
+  </FEATURE_SYSTEM>
+  <CLASSIFICATION_SYSTEM>
+    <CLASSIFICATION_SYSTEM_NAME><![CDATA[]]></CLASSIFICATION_SYSTEM_NAME>
+  </CLASSIFICATION_SYSTEM>
+  <CLASSIFICATION_SYSTEM>
+    <CLASSIFICATION_SYSTEM_NAME><![CDATA[]]></CLASSIFICATION_SYSTEM_NAME>
+  </CLASSIFICATION_SYSTEM>
+  <ARTICLE>
+    <ARTICLE_DETAILS>
+      <DESCRIPTION_SHORT><![CDATA[descriptionShort <&> "ü"]]></DESCRIPTION_SHORT>
+      <DESCRIPTION_LONG><![CDATA[descriptionLong <&> "ü"]]></DESCRIPTION_LONG>
+      <EAN><![CDATA[ean <&> "ü"]]></EAN>
+      <SUPPLIER_ALT_AID><![CDATA[supplierAltAid <&> "ü"]]></SUPPLIER_ALT_AID>
+      <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+      <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+      <MANUFACTURER_AID><![CDATA[manufacturerAid <&> "ü"]]></MANUFACTURER_AID>
+      <MANUFACTURER_NAME><![CDATA[manufacturerName <&> "ü"]]></MANUFACTURER_NAME>
+      <MANUFACTURER_TYPE_DESCR><![CDATA[manufacturerTypeDescription <&> "ü"]]></MANUFACTURER_TYPE_DESCR>
+      <ERP_GROUP_BUYER><![CDATA[erpGroupBuyer <&> "ü"]]></ERP_GROUP_BUYER>
+      <ERP_GROUP_SUPPLIER><![CDATA[erpGroupSupplier <&> "ü"]]></ERP_GROUP_SUPPLIER>
+      <DELIVERY_TIME>1.5</DELIVERY_TIME>
+      <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+      <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <REMARKS><![CDATA[remarks <&> "ü"]]></REMARKS>
+      <SEGMENT><![CDATA[segment <&> "ü"]]></SEGMENT>
+      <ARTICLE_ORDER>3</ARTICLE_ORDER>
+      <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+      <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+    </ARTICLE_DETAILS>
+    <ARTICLE_FEATURES>
+      <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[referenceFeatureSystemName <&> "ü"]]></REFERENCE_FEATURE_SYSTEM_NAME>
+      <REFERENCE_FEATURE_GROUP_NAME><![CDATA[referenceFeatureGroupName <&> "ü"]]></REFERENCE_FEATURE_GROUP_NAME>
+      <REFERENCE_FEATURE_GROUP_ID><![CDATA[referenceFeatureGroupId <&> "ü"]]></REFERENCE_FEATURE_GROUP_ID>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+    </ARTICLE_FEATURES>
+    <ARTICLE_FEATURES>
+      <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[referenceFeatureSystemName <&> "ü"]]></REFERENCE_FEATURE_SYSTEM_NAME>
+      <REFERENCE_FEATURE_GROUP_NAME><![CDATA[referenceFeatureGroupName <&> "ü"]]></REFERENCE_FEATURE_GROUP_NAME>
+      <REFERENCE_FEATURE_GROUP_ID><![CDATA[referenceFeatureGroupId <&> "ü"]]></REFERENCE_FEATURE_GROUP_ID>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+    </ARTICLE_FEATURES>
+    <ARTICLE_ORDER_DETAILS>
+      <ORDER_UNIT><![CDATA[orderUnit <&> "ü"]]></ORDER_UNIT>
+      <CONTENT_UNIT><![CDATA[contentUnit <&> "ü"]]></CONTENT_UNIT>
+      <NO_CU_PER_OU>1.5</NO_CU_PER_OU>
+      <PRICE_QUANTITY>1.5</PRICE_QUANTITY>
+      <QUANTITY_MIN>3</QUANTITY_MIN>
+      <QUANTITY_INTERVAL>3</QUANTITY_INTERVAL>
+    </ARTICLE_ORDER_DETAILS>
+    <ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+        <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+        <TAX>1.5</TAX>
+        <PRICE_FACTOR>1.5</PRICE_FACTOR>
+        <LOWER_BOUND>1.5</LOWER_BOUND>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      </ARTICLE_PRICE>
+      <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+        <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+        <TAX>1.5</TAX>
+        <PRICE_FACTOR>1.5</PRICE_FACTOR>
+        <LOWER_BOUND>1.5</LOWER_BOUND>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      </ARTICLE_PRICE>
+    </ARTICLE_PRICE_DETAILS>
+    <MIME_INFO>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+    </MIME_INFO>
+    <ARTICLE_REFERENCE type="type &lt;&amp;&gt; &quot;ü&quot;" quantity="3">
+      <ART_ID_TO><![CDATA[artIdTo <&> "ü"]]></ART_ID_TO>
+      <CATALOG_ID><![CDATA[catalogId <&> "ü"]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[catalogVersion <&> "ü"]]></CATALOG_VERSION>
+    </ARTICLE_REFERENCE>
+    <ARTICLE_REFERENCE type="type &lt;&amp;&gt; &quot;ü&quot;" quantity="3">
+      <ART_ID_TO><![CDATA[artIdTo <&> "ü"]]></ART_ID_TO>
+      <CATALOG_ID><![CDATA[catalogId <&> "ü"]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[catalogVersion <&> "ü"]]></CATALOG_VERSION>
+    </ARTICLE_REFERENCE>
+    <SUPPLIER_AID><![CDATA[id <&> "ü"]]></SUPPLIER_AID>
+  </ARTICLE>
+  <ARTICLE>
+    <ARTICLE_DETAILS>
+      <DESCRIPTION_SHORT><![CDATA[descriptionShort <&> "ü"]]></DESCRIPTION_SHORT>
+      <DESCRIPTION_LONG><![CDATA[descriptionLong <&> "ü"]]></DESCRIPTION_LONG>
+      <EAN><![CDATA[ean <&> "ü"]]></EAN>
+      <SUPPLIER_ALT_AID><![CDATA[supplierAltAid <&> "ü"]]></SUPPLIER_ALT_AID>
+      <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+      <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+      <MANUFACTURER_AID><![CDATA[manufacturerAid <&> "ü"]]></MANUFACTURER_AID>
+      <MANUFACTURER_NAME><![CDATA[manufacturerName <&> "ü"]]></MANUFACTURER_NAME>
+      <MANUFACTURER_TYPE_DESCR><![CDATA[manufacturerTypeDescription <&> "ü"]]></MANUFACTURER_TYPE_DESCR>
+      <ERP_GROUP_BUYER><![CDATA[erpGroupBuyer <&> "ü"]]></ERP_GROUP_BUYER>
+      <ERP_GROUP_SUPPLIER><![CDATA[erpGroupSupplier <&> "ü"]]></ERP_GROUP_SUPPLIER>
+      <DELIVERY_TIME>1.5</DELIVERY_TIME>
+      <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+      <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <REMARKS><![CDATA[remarks <&> "ü"]]></REMARKS>
+      <SEGMENT><![CDATA[segment <&> "ü"]]></SEGMENT>
+      <ARTICLE_ORDER>3</ARTICLE_ORDER>
+      <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+      <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+    </ARTICLE_DETAILS>
+    <ARTICLE_FEATURES>
+      <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[referenceFeatureSystemName <&> "ü"]]></REFERENCE_FEATURE_SYSTEM_NAME>
+      <REFERENCE_FEATURE_GROUP_NAME><![CDATA[referenceFeatureGroupName <&> "ü"]]></REFERENCE_FEATURE_GROUP_NAME>
+      <REFERENCE_FEATURE_GROUP_ID><![CDATA[referenceFeatureGroupId <&> "ü"]]></REFERENCE_FEATURE_GROUP_ID>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+    </ARTICLE_FEATURES>
+    <ARTICLE_FEATURES>
+      <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[referenceFeatureSystemName <&> "ü"]]></REFERENCE_FEATURE_SYSTEM_NAME>
+      <REFERENCE_FEATURE_GROUP_NAME><![CDATA[referenceFeatureGroupName <&> "ü"]]></REFERENCE_FEATURE_GROUP_NAME>
+      <REFERENCE_FEATURE_GROUP_ID><![CDATA[referenceFeatureGroupId <&> "ü"]]></REFERENCE_FEATURE_GROUP_ID>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+      <FEATURE>
+        <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+        <VARIANTS><![CDATA[variants <&> "ü"]]></VARIANTS>
+        <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+        <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+        <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+        <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+      </FEATURE>
+    </ARTICLE_FEATURES>
+    <ARTICLE_ORDER_DETAILS>
+      <ORDER_UNIT><![CDATA[orderUnit <&> "ü"]]></ORDER_UNIT>
+      <CONTENT_UNIT><![CDATA[contentUnit <&> "ü"]]></CONTENT_UNIT>
+      <NO_CU_PER_OU>1.5</NO_CU_PER_OU>
+      <PRICE_QUANTITY>1.5</PRICE_QUANTITY>
+      <QUANTITY_MIN>3</QUANTITY_MIN>
+      <QUANTITY_INTERVAL>3</QUANTITY_INTERVAL>
+    </ARTICLE_ORDER_DETAILS>
+    <ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+        <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+        <TAX>1.5</TAX>
+        <PRICE_FACTOR>1.5</PRICE_FACTOR>
+        <LOWER_BOUND>1.5</LOWER_BOUND>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      </ARTICLE_PRICE>
+      <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+        <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+        <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+        <TAX>1.5</TAX>
+        <PRICE_FACTOR>1.5</PRICE_FACTOR>
+        <LOWER_BOUND>1.5</LOWER_BOUND>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+        <TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>
+      </ARTICLE_PRICE>
+    </ARTICLE_PRICE_DETAILS>
+    <MIME_INFO>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+    </MIME_INFO>
+    <ARTICLE_REFERENCE type="type &lt;&amp;&gt; &quot;ü&quot;" quantity="3">
+      <ART_ID_TO><![CDATA[artIdTo <&> "ü"]]></ART_ID_TO>
+      <CATALOG_ID><![CDATA[catalogId <&> "ü"]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[catalogVersion <&> "ü"]]></CATALOG_VERSION>
+    </ARTICLE_REFERENCE>
+    <ARTICLE_REFERENCE type="type &lt;&amp;&gt; &quot;ü&quot;" quantity="3">
+      <ART_ID_TO><![CDATA[artIdTo <&> "ü"]]></ART_ID_TO>
+      <CATALOG_ID><![CDATA[catalogId <&> "ü"]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[catalogVersion <&> "ü"]]></CATALOG_VERSION>
+    </ARTICLE_REFERENCE>
+    <SUPPLIER_AID><![CDATA[id <&> "ü"]]></SUPPLIER_AID>
+  </ARTICLE>
+  <CATALOG_GROUP_SYSTEM>
+    <GROUP_SYSTEM_ID><![CDATA[groupSystemId <&> "ü"]]></GROUP_SYSTEM_ID>
+    <CATALOG_SYSTEM_NAME><![CDATA[catalogSystemName <&> "ü"]]></CATALOG_SYSTEM_NAME>
+    <CATALOG_STRUCTURE type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <GROUP_ID><![CDATA[groupId <&> "ü"]]></GROUP_ID>
+      <GROUP_NAME><![CDATA[groupName <&> "ü"]]></GROUP_NAME>
+      <GROUP_DESCRIPTION><![CDATA[groupDescription <&> "ü"]]></GROUP_DESCRIPTION>
+      <PARENT_ID><![CDATA[parentId <&> "ü"]]></PARENT_ID>
+      <GROUP_ORDER><![CDATA[groupOrder <&> "ü"]]></GROUP_ORDER>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+    </CATALOG_STRUCTURE>
+    <CATALOG_STRUCTURE type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <GROUP_ID><![CDATA[groupId <&> "ü"]]></GROUP_ID>
+      <GROUP_NAME><![CDATA[groupName <&> "ü"]]></GROUP_NAME>
+      <GROUP_DESCRIPTION><![CDATA[groupDescription <&> "ü"]]></GROUP_DESCRIPTION>
+      <PARENT_ID><![CDATA[parentId <&> "ü"]]></PARENT_ID>
+      <GROUP_ORDER><![CDATA[groupOrder <&> "ü"]]></GROUP_ORDER>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+    </CATALOG_STRUCTURE>
+    <CATALOG_SYSTEM_DESCRIPTION><![CDATA[catalogSystemDescription <&> "ü"]]></CATALOG_SYSTEM_DESCRIPTION>
+  </CATALOG_GROUP_SYSTEM>
+  <CATALOG_GROUP_SYSTEM>
+    <GROUP_SYSTEM_ID><![CDATA[groupSystemId <&> "ü"]]></GROUP_SYSTEM_ID>
+    <CATALOG_SYSTEM_NAME><![CDATA[catalogSystemName <&> "ü"]]></CATALOG_SYSTEM_NAME>
+    <CATALOG_STRUCTURE type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <GROUP_ID><![CDATA[groupId <&> "ü"]]></GROUP_ID>
+      <GROUP_NAME><![CDATA[groupName <&> "ü"]]></GROUP_NAME>
+      <GROUP_DESCRIPTION><![CDATA[groupDescription <&> "ü"]]></GROUP_DESCRIPTION>
+      <PARENT_ID><![CDATA[parentId <&> "ü"]]></PARENT_ID>
+      <GROUP_ORDER><![CDATA[groupOrder <&> "ü"]]></GROUP_ORDER>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+    </CATALOG_STRUCTURE>
+    <CATALOG_STRUCTURE type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <GROUP_ID><![CDATA[groupId <&> "ü"]]></GROUP_ID>
+      <GROUP_NAME><![CDATA[groupName <&> "ü"]]></GROUP_NAME>
+      <GROUP_DESCRIPTION><![CDATA[groupDescription <&> "ü"]]></GROUP_DESCRIPTION>
+      <PARENT_ID><![CDATA[parentId <&> "ü"]]></PARENT_ID>
+      <GROUP_ORDER><![CDATA[groupOrder <&> "ü"]]></GROUP_ORDER>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+        <MIME>
+          <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+          <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+          <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+      <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+    </CATALOG_STRUCTURE>
+    <CATALOG_SYSTEM_DESCRIPTION><![CDATA[catalogSystemDescription <&> "ü"]]></CATALOG_SYSTEM_DESCRIPTION>
+  </CATALOG_GROUP_SYSTEM>
+  <ARTICLE_TO_CATALOGGROUP_MAP>
+    <ART_ID><![CDATA[artId <&> "ü"]]></ART_ID>
+    <CATALOG_GROUP_ID><![CDATA[catalogGroupId <&> "ü"]]></CATALOG_GROUP_ID>
+    <ARTICLE_TO_CATALOGGROUP_MAP_ORDER><![CDATA[articleToCatalogGroupMapOrder <&> "ü"]]></ARTICLE_TO_CATALOGGROUP_MAP_ORDER>
+  </ARTICLE_TO_CATALOGGROUP_MAP>
+  <ARTICLE_TO_CATALOGGROUP_MAP>
+    <ART_ID><![CDATA[artId <&> "ü"]]></ART_ID>
+    <CATALOG_GROUP_ID><![CDATA[catalogGroupId <&> "ü"]]></CATALOG_GROUP_ID>
+    <ARTICLE_TO_CATALOGGROUP_MAP_ORDER><![CDATA[articleToCatalogGroupMapOrder <&> "ü"]]></ARTICLE_TO_CATALOGGROUP_MAP_ORDER>
+  </ARTICLE_TO_CATALOGGROUP_MAP>
+</T_NEW_CATALOG>

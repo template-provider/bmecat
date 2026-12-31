@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\AddressType;
 
 #[Serializer\XmlRoot('ADDRESS')]
 class Address extends AbstractNode
@@ -103,9 +104,9 @@ class Address extends AbstractNode
         return $this->type;
     }
 
-    public function setType(?string $type): void
+    public function setType(null|AddressType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof AddressType ? $type->value : $type;
     }
 
     public function getName(): ?string
@@ -276,5 +277,22 @@ class Address extends AbstractNode
     public function setAddressRemarks(?string $addressRemarks): void
     {
         $this->addressRemarks = $addressRemarks;
+    }
+
+    /**
+     * A copy with another type, unless it is not the default.
+     *
+     * @internal
+     */
+    public function as(AddressType $type): self
+    {
+        if (AddressType::Buyer->value !== $this->type) {
+            return $this;
+        }
+
+        $copy = clone $this;
+        $copy->type = $type->value;
+
+        return $copy;
     }
 }

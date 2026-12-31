@@ -1,0 +1,32 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_GROUP>
+  <FEATURE_GROUP_ID><![CDATA[]]></FEATURE_GROUP_ID>
+  <FEATURE_GROUP_NAME><![CDATA[]]></FEATURE_GROUP_NAME>
+</FEATURE_GROUP>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_GROUP xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FEATURE_GROUP_ID><![CDATA[]]></FEATURE_GROUP_ID>
+  <FEATURE_GROUP_NAME><![CDATA[]]></FEATURE_GROUP_NAME>
+  <FEATURE_GROUP_DESCR xsi:nil="true"/>
+</FEATURE_GROUP>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_GROUP>
+  <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+  <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+  <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+    <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+    <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+    <FT_ORDER><![CDATA[3]]></FT_ORDER>
+  </FEATURE_TEMPLATE>
+  <FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+    <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+    <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+    <FT_ORDER><![CDATA[3]]></FT_ORDER>
+  </FEATURE_TEMPLATE>
+  <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+</FEATURE_GROUP>

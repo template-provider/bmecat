@@ -1,0 +1,22 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+  <FT_ID><![CDATA[]]></FT_ID>
+  <FT_NAME><![CDATA[]]></FT_NAME>
+</CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FT_ID><![CDATA[]]></FT_ID>
+  <FT_NAME><![CDATA[]]></FT_NAME>
+  <FT_DESCR xsi:nil="true"/>
+</CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>
+  <FT_ID><![CDATA[id <&> "ü"]]></FT_ID>
+  <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+  <FT_DESCR><![CDATA[description <&> "ü"]]></FT_DESCR>
+</CLASSIFICATION_SYSTEM_FEATURE_TEMPLATE>

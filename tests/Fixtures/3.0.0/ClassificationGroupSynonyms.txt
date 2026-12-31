@@ -1,0 +1,14 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_SYNONYMS/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_SYNONYMS/>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_GROUP_SYNONYMS>
+  <SYNONYM><![CDATA[value <&> "ü"]]></SYNONYM>
+  <SYNONYM><![CDATA[value <&> "ü"]]></SYNONYM>
+</CLASSIFICATION_GROUP_SYNONYMS>

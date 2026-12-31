@@ -24,11 +24,11 @@ class ArticleFeatures extends AbstractNode
     #[Serializer\SerializedName('REFERENCE_FEATURE_GROUP_ID')]
     protected ?string $referenceFeatureGroupId = null;
 
-    /** @var array<ArticleFeature> */
+    /** @var null|array<ArticleFeature> */
     #[Serializer\Expose]
     #[Serializer\SerializedName('FEATURE')]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\ArticleFeature>')]
-    #[Serializer\XmlList(inline: true, entry: 'FEATURE')]
+    #[Serializer\Type('array<' . ArticleFeature::class . '>')]
+    #[Serializer\XmlList(entry: 'FEATURE', inline: true)]
     protected ?array $features = null;
 
     public function getReferenceFeatureSystemName(): ?string

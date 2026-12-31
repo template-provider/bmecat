@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BMECAT xmlns="http://www.bmecat.org/bmecat/1.2/bmecat_update_prices" version="1.2">
+  <HEADER>
+    <GENERATOR_INFO><![CDATA[Example 1.0]]></GENERATOR_INFO>
+    <CATALOG>
+      <LANGUAGE><![CDATA[eng]]></LANGUAGE>
+      <CATALOG_ID><![CDATA[EXAMPLE]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[001.002]]></CATALOG_VERSION>
+      <CATALOG_NAME><![CDATA[Example catalog]]></CATALOG_NAME>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[2024-02-29]]></DATE>
+        <TIME><![CDATA[23:59:59]]></TIME>
+        <TIMEZONE><![CDATA[+01:00]]></TIMEZONE>
+      </DATETIME>
+      <TERRITORY><![CDATA[DE]]></TERRITORY>
+      <TERRITORY><![CDATA[AT]]></TERRITORY>
+      <CURRENCY><![CDATA[EUR]]></CURRENCY>
+      <MIME_ROOT><![CDATA[https://supplier.example/media/]]></MIME_ROOT>
+      <PRICE_FLAG type="incl_freight">true</PRICE_FLAG>
+    </CATALOG>
+    <BUYER>
+      <BUYER_ID type="duns"><![CDATA[123456789]]></BUYER_ID>
+      <BUYER_NAME><![CDATA[Buyer Inc.]]></BUYER_NAME>
+      <ADDRESS type="buyer">
+        <CITY><![CDATA[Buyer City]]></CITY>
+      </ADDRESS>
+    </BUYER>
+    <AGREEMENT>
+      <AGREEMENT_ID><![CDATA[A-1]]></AGREEMENT_ID>
+      <DATETIME type="agreement_start_date">
+        <DATE><![CDATA[2024-01-01]]></DATE>
+      </DATETIME>
+      <DATETIME type="agreement_end_date">
+        <DATE><![CDATA[2024-12-31]]></DATE>
+      </DATETIME>
+    </AGREEMENT>
+    <SUPPLIER>
+      <SUPPLIER_ID type="buyer_specific"><![CDATA[S-1]]></SUPPLIER_ID>
+      <SUPPLIER_NAME><![CDATA[Example Ltd.]]></SUPPLIER_NAME>
+      <ADDRESS type="supplier">
+        <NAME><![CDATA[Example Ltd.]]></NAME>
+        <NAME2><![CDATA[Sales]]></NAME2>
+        <NAME3><![CDATA[Europe]]></NAME3>
+        <CONTACT><![CDATA[Jane Doe]]></CONTACT>
+        <STREET><![CDATA[Example Street 1]]></STREET>
+        <ZIP><![CDATA[12345]]></ZIP>
+        <BOXNO><![CDATA[99]]></BOXNO>
+        <ZIPBOX><![CDATA[12344]]></ZIPBOX>
+        <CITY><![CDATA[Example City]]></CITY>
+        <STATE><![CDATA[Hesse]]></STATE>
+        <COUNTRY><![CDATA[Germany]]></COUNTRY>
+        <PHONE><![CDATA[+49 1]]></PHONE>
+        <FAX><![CDATA[+49 2]]></FAX>
+        <EMAIL><![CDATA[jane@supplier.example]]></EMAIL>
+        <URL><![CDATA[https://supplier.example]]></URL>
+        <ADDRESS_REMARKS><![CDATA[Ring twice]]></ADDRESS_REMARKS>
+      </ADDRESS>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[image/gif]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[logo.gif]]></MIME_SOURCE>
+          <MIME_PURPOSE><![CDATA[logo]]></MIME_PURPOSE>
+        </MIME>
+      </MIME_INFO>
+    </SUPPLIER>
+  </HEADER>
+  <T_UPDATE_PRICES prev_version="2">
+    <ARTICLE>
+      <SUPPLIER_AID><![CDATA[SCREW-8]]></SUPPLIER_AID>
+      <ARTICLE_PRICE_DETAILS>
+        <ARTICLE_PRICE price_type="net_list">
+          <PRICE_AMOUNT>12.5</PRICE_AMOUNT>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <DATETIME type="valid_start_date">
+          <DATE><![CDATA[2024-06-01]]></DATE>
+        </DATETIME>
+        <DATETIME type="valid_end_date">
+          <DATE><![CDATA[2024-06-30]]></DATE>
+        </DATETIME>
+        <DAILY_PRICE>false</DAILY_PRICE>
+        <ARTICLE_PRICE price_type="udp_summer">
+          <PRICE_AMOUNT>10</PRICE_AMOUNT>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+    </ARTICLE>
+  </T_UPDATE_PRICES>
+</BMECAT>

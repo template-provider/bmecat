@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\PartnerIdType;
 
 #[Serializer\XmlRoot('BUYER_ID')]
 class BuyerId extends AbstractNode
@@ -22,9 +23,9 @@ class BuyerId extends AbstractNode
         return $this->type;
     }
 
-    public function setType(?string $type): void
+    public function setType(null|PartnerIdType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof PartnerIdType ? $type->value : $type;
     }
 
     public function getValue(): ?string

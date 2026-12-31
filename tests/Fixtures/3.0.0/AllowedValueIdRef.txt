@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>

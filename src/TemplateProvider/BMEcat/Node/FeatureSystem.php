@@ -19,10 +19,10 @@ class FeatureSystem extends AbstractNode
     #[Serializer\SerializedName('FEATURE_SYSTEM_DESCR')]
     protected ?string $featureSystemDescription = null;
 
-    /** @var array<\TemplateProvider\BMEcat\Node\FeatureGroup> */
+    /** @var array<FeatureGroup> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\FeatureGroup>')]
-    #[Serializer\SerializedName('FEATURE_GROUP')]
+    #[Serializer\Type('array<' . FeatureGroup::class . '>')]
+    #[Serializer\XmlList(entry: 'FEATURE_GROUP', inline: true)]
     protected array $featureGroup = [];
 
     public function getFeatureSystemName(): string
@@ -45,11 +45,17 @@ class FeatureSystem extends AbstractNode
         $this->featureSystemDescription = $featureSystemDescription;
     }
 
+    /**
+     * @return array<FeatureGroup>
+     */
     public function getFeatureGroup(): array
     {
         return $this->featureGroup;
     }
 
+    /**
+     * @param array<FeatureGroup> $featureGroup
+     */
     public function setFeatureGroup(array $featureGroup): void
     {
         $this->featureGroup = $featureGroup;

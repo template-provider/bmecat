@@ -5,10 +5,21 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\GroupType;
 
 #[Serializer\XmlRoot('CLASSIFICATION_GROUP')]
 class ClassificationGroup extends AbstractNode
 {
+    #[Serializer\Expose]
+    #[Serializer\Type('string')]
+    #[Serializer\XmlAttribute]
+    protected ?string $type = null;
+
+    #[Serializer\Expose]
+    #[Serializer\Type('int')]
+    #[Serializer\XmlAttribute]
+    protected ?int $level = null;
+
     #[Serializer\Expose]
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('CLASSIFICATION_GROUP_ID')]
@@ -25,12 +36,12 @@ class ClassificationGroup extends AbstractNode
     protected ?string $description = null;
 
     #[Serializer\Expose]
-    #[Serializer\Type('TemplateProvider\BMEcat\Node\ClassificationGroupsSynonyms')]
+    #[Serializer\Type(ClassificationGroupSynonyms::class)]
     #[Serializer\SerializedName('CLASSIFICATION_GROUP_SYNONYMS')]
     protected ?ClassificationGroupSynonyms $classificationGroupsSynonyms = null;
 
     #[Serializer\Expose]
-    #[Serializer\Type('TemplateProvider\BMEcat\Node\ClassificationGroupsFeatureTemplates')]
+    #[Serializer\Type(ClassificationGroupFeatureTemplates::class)]
     #[Serializer\SerializedName('CLASSIFICATION_GROUP_FEATURE_TEMPLATES')]
     protected ?ClassificationGroupFeatureTemplates $classificationGroupsFeatureTemplates = null;
 
@@ -97,5 +108,25 @@ class ClassificationGroup extends AbstractNode
     public function setParentId(?string $parentId): void
     {
         $this->parentId = $parentId;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(null|GroupType|string $type): void
+    {
+        $this->type = $type instanceof GroupType ? $type->value : $type;
+    }
+
+    public function getLevel(): ?int
+    {
+        return $this->level;
+    }
+
+    public function setLevel(?int $level): void
+    {
+        $this->level = $level;
     }
 }

@@ -4,7 +4,9 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
+use DateTimeInterface;
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\DateTimeType;
 
 #[Serializer\XmlRoot('DATETIME')]
 class DateTime extends AbstractNode
@@ -13,7 +15,7 @@ class DateTime extends AbstractNode
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('type')]
     #[Serializer\XmlAttribute]
-    protected string $type = "generation_date";
+    protected string $type = 'generation_date';
 
     #[Serializer\Expose]
     #[Serializer\Type('string')]
@@ -58,5 +60,42 @@ class DateTime extends AbstractNode
     public function getTimezone(): ?string
     {
         return $this->timezone;
+    }
+
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
+    public function setType(DateTimeType|string $type): void
+    {
+        $this->type = $type instanceof DateTimeType ? $type->value : $type;
+    }
+
+    public static function fromDateTime(DateTimeInterface $dateTime): self
+    {
+        $node = new self();
+        $node->setDate($dateTime->format('Y-m-d'));
+        $node->setTime($dateTime->format('H:i:s'));
+        $node->setTimezone($dateTime->format('P'));
+
+        return $node;
+    }
+
+    /**
+     * A copy with another type, unless a type was chosen already.
+     *
+     * @internal
+     */
+    public function as(DateTimeType $type): self
+    {
+        if (DateTimeType::Generation->value !== $this->type) {
+            return $this;
+        }
+
+        $copy = clone $this;
+        $copy->type = $type->value;
+
+        return $copy;
     }
 }

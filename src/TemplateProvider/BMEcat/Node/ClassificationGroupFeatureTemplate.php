@@ -6,7 +6,7 @@ namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
 
-#[Serializer\XmlRoot('FT')]
+#[Serializer\XmlRoot('CLASSIFICATION_GROUP_FEATURE_TEMPLATE')]
 class ClassificationGroupFeatureTemplate extends AbstractNode
 {
     #[Serializer\Expose]

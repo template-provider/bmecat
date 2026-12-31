@@ -19,10 +19,10 @@ class FeatureGroup extends AbstractNode
     #[Serializer\SerializedName('FEATURE_GROUP_NAME')]
     protected string $featureGroupName = '';
 
-    /** @var array<\TemplateProvider\BMEcat\Node\FeatureTemplate> */
+    /** @var null|array<FeatureTemplate> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\FeatureTemplate>')]
-    #[Serializer\SerializedName('FEATURE_TEMPLATE')]
+    #[Serializer\Type('array<' . FeatureTemplate::class . '>')]
+    #[Serializer\XmlList(entry: 'FEATURE_TEMPLATE', inline: true)]
     protected ?array $featureTemplates = null;
 
     #[Serializer\Expose]
@@ -50,11 +50,17 @@ class FeatureGroup extends AbstractNode
         $this->featureGroupName = $featureGroupName;
     }
 
+    /**
+     * @return null|array<FeatureTemplate>
+     */
     public function getFeatureTemplates(): ?array
     {
         return $this->featureTemplates;
     }
 
+    /**
+     * @param null|array<FeatureTemplate> $featureTemplates
+     */
     public function setFeatureTemplates(?array $featureTemplates): void
     {
         $this->featureTemplates = $featureTemplates;

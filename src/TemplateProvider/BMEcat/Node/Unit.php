@@ -9,6 +9,12 @@ use JMS\Serializer\Annotation as Serializer;
 #[Serializer\XmlRoot('UNIT')]
 class Unit extends AbstractNode
 {
+    /** The name of the unit system, such as SI */
+    #[Serializer\Expose]
+    #[Serializer\Type('string')]
+    #[Serializer\XmlAttribute]
+    protected ?string $system = null;
+
     #[Serializer\Expose]
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('UNIT_ID')]
@@ -52,5 +58,15 @@ class Unit extends AbstractNode
     public function setDescription(?string $description): void
     {
         $this->description = $description;
+    }
+
+    public function getSystem(): ?string
+    {
+        return $this->system;
+    }
+
+    public function setSystem(?string $system): void
+    {
+        $this->system = $system;
     }
 }

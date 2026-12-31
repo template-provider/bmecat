@@ -1,0 +1,14 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FT_ALLOWED_VALUES/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FT_ALLOWED_VALUES/>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<FT_ALLOWED_VALUES>
+  <ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+  <ALLOWED_VALUE_IDREF><![CDATA[]]></ALLOWED_VALUE_IDREF>
+</FT_ALLOWED_VALUES>

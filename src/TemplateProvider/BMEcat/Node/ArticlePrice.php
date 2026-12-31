@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\PriceType;
 
 #[Serializer\XmlRoot('ARTICLE_PRICE')]
 class ArticlePrice extends AbstractNode
@@ -41,10 +42,10 @@ class ArticlePrice extends AbstractNode
     #[Serializer\SerializedName('LOWER_BOUND')]
     protected ?float $lowerBound = null;
 
-    /** @var array<\TemplateProvider\BMEcat\Node\Territory> */
+    /** @var null|array<Territory> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Territory>')]
-    #[Serializer\SerializedName('TERRITORY')]
+    #[Serializer\Type('array<' . Territory::class . '>')]
+    #[Serializer\XmlList(entry: 'TERRITORY', inline: true)]
     protected ?array $territories = null;
 
     public function getType(): string
@@ -52,9 +53,9 @@ class ArticlePrice extends AbstractNode
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(PriceType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof PriceType ? $type->value : $type;
     }
 
     public function getPrice(): ?float
@@ -107,11 +108,17 @@ class ArticlePrice extends AbstractNode
         $this->lowerBound = $lowerBound;
     }
 
+    /**
+     * @return null|array<Territory>
+     */
     public function getTerritories(): ?array
     {
         return $this->territories;
     }
 
+    /**
+     * @param null|array<Territory> $territories
+     */
     public function setTerritories(?array $territories): void
     {
         $this->territories = $territories;

@@ -29,9 +29,10 @@ class Header extends AbstractNode
     #[Serializer\SerializedName('BUYER')]
     protected ?Buyer $buyer = null;
 
+    /** @var null|array<Agreement> */
     #[Serializer\Expose]
-    #[Serializer\Type('array<TemplateProvider\BMEcat\Node\Agreement>')]
-    #[Serializer\SerializedName('AGREEMENT')]
+    #[Serializer\Type('array<' . Agreement::class . '>')]
+    #[Serializer\XmlList(entry: 'AGREEMENT', inline: true)]
     protected ?array $agreements = null;
 
     public function getBuyer(): ?Buyer
@@ -44,11 +45,17 @@ class Header extends AbstractNode
         $this->buyer = $buyer;
     }
 
+    /**
+     * @return array<Agreement>
+     */
     public function getAgreements(): array
     {
-        return $this->agreements;
+        return $this->agreements ?? [];
     }
 
+    /**
+     * @param array<Agreement> $agreements
+     */
     public function setAgreements(array $agreements): void
     {
         $this->agreements = $agreements;

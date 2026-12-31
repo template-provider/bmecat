@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TemplateProvider\BMEcat\DocumentBuilder;
 use TemplateProvider\BMEcat\Node\NodeInterface;
+use TemplateProvider\BMEcat\OutputFormat;
 use Throwable;
 
 /**
@@ -19,16 +20,6 @@ use Throwable;
  */
 final class OutputTest extends TestCase
 {
-    /**
-     * @return iterable<string, array{string}>
-     */
-    public static function nodes(): iterable
-    {
-        foreach (array_keys(Nodes::api()) as $name) {
-            yield $name => [$name];
-        }
-    }
-
     #[DataProvider('nodes')]
     public function test_nodes_have_the_same_output(string $name): void
     {
@@ -37,6 +28,16 @@ final class OutputTest extends TestCase
             '# empty, with null values', self::serialize(static fn (): NodeInterface => Nodes::empty($name), true),
             '# every setter used', self::serialize(static fn (): NodeInterface => Nodes::full($name)),
         ]));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function nodes(): iterable
+    {
+        foreach (array_keys(Nodes::api()) as $name) {
+            yield $name => [$name];
+        }
     }
 
     public function test_a_catalog_has_the_same_output(): void
@@ -69,7 +70,7 @@ final class OutputTest extends TestCase
      */
     private static function serialize(callable $node, bool $nullValues = false): string
     {
-        $builder = new DocumentBuilder(null, SerializationContext::create()->setSerializeNull($nullValues));
+        $builder = (new DocumentBuilder(null, SerializationContext::create()->setSerializeNull($nullValues)))->setFormat(OutputFormat::Version1);
 
         try {
             return $builder->setDocument($node())->toString();

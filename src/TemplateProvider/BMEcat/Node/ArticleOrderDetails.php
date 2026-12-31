@@ -23,7 +23,7 @@ class ArticleOrderDetails extends AbstractNode
     #[Serializer\Type('float')]
     #[Serializer\SerializedName('NO_CU_PER_OU')]
     #[Serializer\XmlElement(cdata: false)]
-    protected ?float $noCuPerOu  = null;
+    protected ?float $noCuPerOu = null;
 
     #[Serializer\Expose]
     #[Serializer\Type('float')]

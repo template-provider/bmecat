@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace TemplateProvider\BMEcat\Node;
 
 use JMS\Serializer\Annotation as Serializer;
+use TemplateProvider\BMEcat\Type\ReferenceType;
 
 #[Serializer\XmlRoot('ARTICLE_REFERENCE')]
 class ArticleReference extends AbstractNode
@@ -37,9 +38,9 @@ class ArticleReference extends AbstractNode
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(ReferenceType|string $type): void
     {
-        $this->type = $type;
+        $this->type = $type instanceof ReferenceType ? $type->value : $type;
     }
 
     public function getQuantity(): ?int
