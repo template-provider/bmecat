@@ -40,6 +40,11 @@ final class TargetFile
         } catch (RuntimeException $e) {
             throw new WriteException('Cannot write to ' . $this->temporary . '.', 0, $e);
         }
+
+        // before anything is written: what only the owner may read stays that way
+        if (is_file($this->file)) {
+            chmod($this->temporary, (int) fileperms($this->file) & 0o777);
+        }
     }
 
     public function write(string $text): void
@@ -50,15 +55,11 @@ final class TargetFile
     }
 
     /**
-     * Puts the new file in the place of the old one, with the same permissions.
+     * Puts the new file in the place of the old one.
      */
     public function commit(): void
     {
         $this->stream = null;
-
-        if (is_file($this->file)) {
-            chmod($this->temporary, (int) fileperms($this->file) & 0o777);
-        }
 
         if (!@rename($this->temporary, $this->file)) {
             throw new WriteException('Cannot write to ' . $this->file . '.');

@@ -179,6 +179,24 @@ final class CatalogWriterTest extends TestCase
         self::assertStringNotEqualsFile($this->file, 'yesterday');
     }
 
+    public function test_nobody_else_can_read_the_file_while_it_is_written(): void
+    {
+        file_put_contents($this->file, 'old');
+        chmod($this->file, 0o600);
+        $articles = (function (): Generator {
+            $files = glob($this->file . '.*.tmp');
+            self::assertIsArray($files);
+            self::assertCount(1, $files);
+            self::assertSame(0o600, (int) fileperms($files[0]) & 0o777);
+
+            yield new NewCatalogArticle('1');
+        })();
+
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, self::emptyCatalog(), $articles);
+
+        self::assertStringNotEqualsFile($this->file, 'old');
+    }
+
     public function test_a_link_stays_a_link(): void
     {
         mkdir($this->directory . '/target');
