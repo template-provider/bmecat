@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What version 3.0 breaks on purpose, see "In your code" in the upgrade notes of the README -->
+<roave-bc-check xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Roave/BackwardCompatibilityCheck/8.27.x/Resources/schema.xsd">
+    <baseline>
+        <!-- jms/serializer is gone -->
+        <ignored-regex>#(Property|Method) TemplateProvider\\BMEcat\\DocumentBuilder\#(\$serializer|\$context|__construct\(\)|getSerializer\(\)|getContext\(\)) was removed#</ignored-regex>
+        <ignored-regex>#Property TemplateProvider\\BMEcat\\Node\\Document\#\$(namespace|nullableNamespace|nullableLocation) was removed#</ignored-regex>
+        <!-- setters take an enum as well -->
+        <ignored-regex>#The parameter \$(type|purpose) of TemplateProvider\\BMEcat\\Node\\\w+\#(setType|setPurpose)\(\) changed from string(\|null)? to (null\|)?TemplateProvider\\BMEcat\\Type\\\w+\|string#</ignored-regex>
+        <ignored-regex>#Parameter type was added to Method setId\(\) of class TemplateProvider\\BMEcat\\Node\\Supplier#</ignored-regex>
+        <!-- protected properties -->
+        <ignored-regex>#Type of property TemplateProvider\\BMEcat\\Node\\(Supplier\#\$id|Document\#\$catalog|AllowedValueIdRef\#\$order) changed#</ignored-regex>
+        <ignored-regex>#Property TemplateProvider\\BMEcat\\Node\\Update(Products|Prices)\#\$type was removed#</ignored-regex>
+    </baseline>
+</roave-bc-check>
