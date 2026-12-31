@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_LEVEL_NAME level="1"><![CDATA[]]></CLASSIFICATION_SYSTEM_LEVEL_NAME>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_LEVEL_NAME level="1"><![CDATA[]]></CLASSIFICATION_SYSTEM_LEVEL_NAME>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM_LEVEL_NAME level="3"><![CDATA[value <&> "ü"]]></CLASSIFICATION_SYSTEM_LEVEL_NAME>

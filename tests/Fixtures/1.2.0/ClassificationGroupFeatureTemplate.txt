@@ -1,0 +1,21 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FT>
+  <FT_IDREF><![CDATA[]]></FT_IDREF>
+  <FT_MANDATORY>false</FT_MANDATORY>
+  <FT_DATATYPE><![CDATA[]]></FT_DATATYPE>
+</FT>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FT_IDREF><![CDATA[]]></FT_IDREF>
+  <FT_MANDATORY>false</FT_MANDATORY>
+  <FT_DATATYPE><![CDATA[]]></FT_DATATYPE>
+  <FT_UNIT xsi:nil="true"/>
+  <FT_ORDER xsi:nil="true"/>
+  <FT_ALLOWED_VALUES xsi:nil="true"/>
+</FT>
+
+# every setter used
+JMS\Serializer\Exception\InvalidArgumentException

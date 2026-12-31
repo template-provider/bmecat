@@ -1,0 +1,26 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE>
+  <FNAME><![CDATA[]]></FNAME>
+</FEATURE>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true">
+  <FNAME><![CDATA[]]></FNAME>
+  <VARIANTS xsi:nil="true"/>
+  <FUNIT xsi:nil="true"/>
+  <FORDER xsi:nil="true"/>
+  <FDESCR xsi:nil="true"/>
+  <FVALUE_DETAILS xsi:nil="true"/>
+</FEATURE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE>
+  <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+  <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+  <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+  <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+  <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+</FEATURE>

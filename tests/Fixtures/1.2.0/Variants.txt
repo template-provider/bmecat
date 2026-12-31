@@ -1,0 +1,25 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<VARIANTS>
+  <VORDER>0</VORDER>
+</VARIANTS>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<VARIANTS>
+  <VORDER>0</VORDER>
+</VARIANTS>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<VARIANTS>
+  <VARIANT>
+    <FVALUE><![CDATA[value <&> "ü"]]></FVALUE>
+    <SUPPLIER_AID_SUPPLEMENT><![CDATA[supplierAidSupplement <&> "ü"]]></SUPPLIER_AID_SUPPLEMENT>
+  </VARIANT>
+  <VARIANT>
+    <FVALUE><![CDATA[value <&> "ü"]]></FVALUE>
+    <SUPPLIER_AID_SUPPLEMENT><![CDATA[supplierAidSupplement <&> "ü"]]></SUPPLIER_AID_SUPPLEMENT>
+  </VARIANT>
+  <VORDER>3</VORDER>
+</VARIANTS>

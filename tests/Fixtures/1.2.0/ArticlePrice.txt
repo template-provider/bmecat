@@ -1,0 +1,28 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE price_type="gros_list"/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" price_type="gros_list">
+  <PRICE_AMOUNT xsi:nil="true"/>
+  <PRICE_CURRENCY xsi:nil="true"/>
+  <TAX xsi:nil="true"/>
+  <PRICE_FACTOR xsi:nil="true"/>
+  <LOWER_BOUND xsi:nil="true"/>
+  <TERRITORY xsi:nil="true"/>
+</ARTICLE_PRICE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+  <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+  <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+  <TAX>1.5</TAX>
+  <PRICE_FACTOR>1.5</PRICE_FACTOR>
+  <LOWER_BOUND>1.5</LOWER_BOUND>
+  <TERRITORY>
+    <entry><![CDATA[value <&> "ü"]]></entry>
+    <entry><![CDATA[value <&> "ü"]]></entry>
+  </TERRITORY>
+</ARTICLE_PRICE>

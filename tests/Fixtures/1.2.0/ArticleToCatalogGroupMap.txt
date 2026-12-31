@@ -1,0 +1,22 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_TO_CATALOGGROUP_MAP>
+  <ART_ID><![CDATA[]]></ART_ID>
+  <CATALOG_GROUP_ID><![CDATA[]]></CATALOG_GROUP_ID>
+</ARTICLE_TO_CATALOGGROUP_MAP>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_TO_CATALOGGROUP_MAP xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ART_ID><![CDATA[]]></ART_ID>
+  <CATALOG_GROUP_ID><![CDATA[]]></CATALOG_GROUP_ID>
+  <ARTICLE_TO_CATALOGGROUP_MAP_ORDER xsi:nil="true"/>
+</ARTICLE_TO_CATALOGGROUP_MAP>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_TO_CATALOGGROUP_MAP>
+  <ART_ID><![CDATA[artId <&> "ü"]]></ART_ID>
+  <CATALOG_GROUP_ID><![CDATA[catalogGroupId <&> "ü"]]></CATALOG_GROUP_ID>
+  <ARTICLE_TO_CATALOGGROUP_MAP_ORDER><![CDATA[articleToCatalogGroupMapOrder <&> "ü"]]></ARTICLE_TO_CATALOGGROUP_MAP_ORDER>
+</ARTICLE_TO_CATALOGGROUP_MAP>

@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<SPECIAL_TREATMENT_CLASS type=""><![CDATA[]]></SPECIAL_TREATMENT_CLASS>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<SPECIAL_TREATMENT_CLASS type=""><![CDATA[]]></SPECIAL_TREATMENT_CLASS>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>

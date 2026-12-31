@@ -1,0 +1,21 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_TEMPLATE type="defaults">
+  <FT_NAME><![CDATA[]]></FT_NAME>
+</FEATURE_TEMPLATE>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_TEMPLATE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="defaults">
+  <FT_NAME><![CDATA[]]></FT_NAME>
+  <FT_UNIT xsi:nil="true"/>
+  <FT_ORDER xsi:nil="true"/>
+</FEATURE_TEMPLATE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_TEMPLATE type="type &lt;&amp;&gt; &quot;ü&quot;">
+  <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+  <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+  <FT_ORDER><![CDATA[3]]></FT_ORDER>
+</FEATURE_TEMPLATE>

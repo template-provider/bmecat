@@ -1,0 +1,10 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<PUBLIC_KEY type=""/>
+
+# empty, with null values
+JMS\Serializer\Exception\RuntimeException
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<PUBLIC_KEY type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></PUBLIC_KEY>

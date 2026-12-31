@@ -1,0 +1,57 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_SYSTEM>
+  <FEATURE_SYSTEM_NAME><![CDATA[]]></FEATURE_SYSTEM_NAME>
+  <FEATURE_GROUP/>
+</FEATURE_SYSTEM>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_SYSTEM xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FEATURE_SYSTEM_NAME><![CDATA[]]></FEATURE_SYSTEM_NAME>
+  <FEATURE_SYSTEM_DESCR xsi:nil="true"/>
+  <FEATURE_GROUP/>
+</FEATURE_SYSTEM>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<FEATURE_SYSTEM>
+  <FEATURE_SYSTEM_NAME><![CDATA[featureSystemName <&> "ü"]]></FEATURE_SYSTEM_NAME>
+  <FEATURE_SYSTEM_DESCR><![CDATA[featureSystemDescription <&> "ü"]]></FEATURE_SYSTEM_DESCR>
+  <FEATURE_GROUP>
+    <entry>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE>
+        <entry type="type &lt;&amp;&gt; &quot;ü&quot;">
+          <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+          <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+          <FT_ORDER><![CDATA[3]]></FT_ORDER>
+        </entry>
+        <entry type="type &lt;&amp;&gt; &quot;ü&quot;">
+          <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+          <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+          <FT_ORDER><![CDATA[3]]></FT_ORDER>
+        </entry>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </entry>
+    <entry>
+      <FEATURE_GROUP_ID><![CDATA[featureGroupId <&> "ü"]]></FEATURE_GROUP_ID>
+      <FEATURE_GROUP_NAME><![CDATA[featureGroupName <&> "ü"]]></FEATURE_GROUP_NAME>
+      <FEATURE_TEMPLATE>
+        <entry type="type &lt;&amp;&gt; &quot;ü&quot;">
+          <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+          <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+          <FT_ORDER><![CDATA[3]]></FT_ORDER>
+        </entry>
+        <entry type="type &lt;&amp;&gt; &quot;ü&quot;">
+          <FT_NAME><![CDATA[name <&> "ü"]]></FT_NAME>
+          <FT_UNIT><![CDATA[unit <&> "ü"]]></FT_UNIT>
+          <FT_ORDER><![CDATA[3]]></FT_ORDER>
+        </entry>
+      </FEATURE_TEMPLATE>
+      <FEATURE_GROUP_DESCR><![CDATA[featureGroupDescription <&> "ü"]]></FEATURE_GROUP_DESCR>
+    </entry>
+  </FEATURE_GROUP>
+</FEATURE_SYSTEM>

@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<BUYER_AID type=""><![CDATA[]]></BUYER_AID>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<BUYER_AID type=""><![CDATA[]]></BUYER_AID>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>

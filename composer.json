@@ -40,7 +40,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "TemplateProvider\\BMEcat\\": "tests/unit/TemplateProvider/BMEcat/"
+            "TemplateProvider\\BMEcat\\": "tests/unit/TemplateProvider/BMEcat/",
+            "TemplateProvider\\BMEcat\\Tests\\Characterisation\\": "tests/Characterisation/"
         }
     },
     "config": {

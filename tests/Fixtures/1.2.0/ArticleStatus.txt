@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_STATUS type="others"><![CDATA[]]></ARTICLE_STATUS>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_STATUS type="others"><![CDATA[]]></ARTICLE_STATUS>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>

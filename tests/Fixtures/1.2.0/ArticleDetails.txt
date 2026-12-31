@@ -1,0 +1,46 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_DETAILS/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_DETAILS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true">
+  <DESCRIPTION_LONG xsi:nil="true"/>
+  <EAN xsi:nil="true"/>
+  <SUPPLIER_ALT_AID xsi:nil="true"/>
+  <MANUFACTURER_AID xsi:nil="true"/>
+  <MANUFACTURER_NAME xsi:nil="true"/>
+  <MANUFACTURER_TYPE_DESCR xsi:nil="true"/>
+  <ERP_GROUP_BUYER xsi:nil="true"/>
+  <ERP_GROUP_SUPPLIER xsi:nil="true"/>
+  <DELIVERY_TIME xsi:nil="true"/>
+  <REMARKS xsi:nil="true"/>
+  <SEGMENT xsi:nil="true"/>
+  <ARTICLE_ORDER xsi:nil="true"/>
+</ARTICLE_DETAILS>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_DETAILS>
+  <DESCRIPTION_SHORT><![CDATA[descriptionShort <&> "ü"]]></DESCRIPTION_SHORT>
+  <DESCRIPTION_LONG><![CDATA[descriptionLong <&> "ü"]]></DESCRIPTION_LONG>
+  <EAN><![CDATA[ean <&> "ü"]]></EAN>
+  <SUPPLIER_ALT_AID><![CDATA[supplierAltAid <&> "ü"]]></SUPPLIER_ALT_AID>
+  <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+  <BUYER_AID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_AID>
+  <MANUFACTURER_AID><![CDATA[manufacturerAid <&> "ü"]]></MANUFACTURER_AID>
+  <MANUFACTURER_NAME><![CDATA[manufacturerName <&> "ü"]]></MANUFACTURER_NAME>
+  <MANUFACTURER_TYPE_DESCR><![CDATA[manufacturerTypeDescription <&> "ü"]]></MANUFACTURER_TYPE_DESCR>
+  <ERP_GROUP_BUYER><![CDATA[erpGroupBuyer <&> "ü"]]></ERP_GROUP_BUYER>
+  <ERP_GROUP_SUPPLIER><![CDATA[erpGroupSupplier <&> "ü"]]></ERP_GROUP_SUPPLIER>
+  <DELIVERY_TIME>1.5</DELIVERY_TIME>
+  <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+  <SPECIAL_TREATMENT_CLASS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></SPECIAL_TREATMENT_CLASS>
+  <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+  <KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>
+  <REMARKS><![CDATA[remarks <&> "ü"]]></REMARKS>
+  <SEGMENT><![CDATA[segment <&> "ü"]]></SEGMENT>
+  <ARTICLE_ORDER>3</ARTICLE_ORDER>
+  <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+  <ARTICLE_STATUS type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></ARTICLE_STATUS>
+</ARTICLE_DETAILS>

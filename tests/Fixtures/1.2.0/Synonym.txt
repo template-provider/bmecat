@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<SYNONYM><![CDATA[]]></SYNONYM>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<SYNONYM><![CDATA[]]></SYNONYM>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<SYNONYM><![CDATA[value <&> "ü"]]></SYNONYM>

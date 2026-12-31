@@ -1,0 +1,8 @@
+# empty
+JMS\Serializer\Exception\InvalidArgumentException
+
+# empty, with null values
+JMS\Serializer\Exception\InvalidArgumentException
+
+# every setter used
+JMS\Serializer\Exception\InvalidArgumentException

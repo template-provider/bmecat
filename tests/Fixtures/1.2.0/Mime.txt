@@ -1,0 +1,27 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<MIME>
+  <MIME_SOURCE><![CDATA[]]></MIME_SOURCE>
+</MIME>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<MIME xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MIME_TYPE xsi:nil="true"/>
+  <MIME_SOURCE><![CDATA[]]></MIME_SOURCE>
+  <MIME_DESCR xsi:nil="true"/>
+  <MIME_ALT xsi:nil="true"/>
+  <MIME_PURPOSE xsi:nil="true"/>
+  <MIME_ORDER xsi:nil="true"/>
+</MIME>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<MIME>
+  <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+  <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+  <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+  <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+  <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+  <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+</MIME>

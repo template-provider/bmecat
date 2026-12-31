@@ -1,0 +1,127 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<HEADER/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<HEADER xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GENERATOR_INFO xsi:nil="true"/>
+  <BUYER xsi:nil="true"/>
+  <AGREEMENT xsi:nil="true"/>
+</HEADER>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<HEADER>
+  <GENERATOR_INFO><![CDATA[generatorInfo <&> "ü"]]></GENERATOR_INFO>
+  <CATALOG>
+    <CATALOG_ID><![CDATA[id <&> "ü"]]></CATALOG_ID>
+    <CATALOG_VERSION><![CDATA[version <&> "ü"]]></CATALOG_VERSION>
+    <LANGUAGE><![CDATA[language <&> "ü"]]></LANGUAGE>
+    <CATALOG_NAME><![CDATA[name <&> "ü"]]></CATALOG_NAME>
+    <DATETIME type="generation_date">
+      <DATE><![CDATA[date <&> "ü"]]></DATE>
+      <TIME><![CDATA[time <&> "ü"]]></TIME>
+      <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+    </DATETIME>
+    <TERRITORY>
+      <entry><![CDATA[value <&> "ü"]]></entry>
+      <entry><![CDATA[value <&> "ü"]]></entry>
+    </TERRITORY>
+    <CURRENCY><![CDATA[currency <&> "ü"]]></CURRENCY>
+    <MIME_ROOT><![CDATA[mimeRoot <&> "ü"]]></MIME_ROOT>
+    <PRICE_FLAG price_type="type &lt;&amp;&gt; &quot;ü&quot;">true</PRICE_FLAG>
+  </CATALOG>
+  <SUPPLIER>
+    <SUPPLIER_ID><![CDATA[id <&> "ü"]]></SUPPLIER_ID>
+    <SUPPLIER_NAME><![CDATA[name <&> "ü"]]></SUPPLIER_NAME>
+    <ADDRESS type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <NAME><![CDATA[name <&> "ü"]]></NAME>
+      <NAME2><![CDATA[name2 <&> "ü"]]></NAME2>
+      <NAME3><![CDATA[name3 <&> "ü"]]></NAME3>
+      <CONTACT><![CDATA[contact <&> "ü"]]></CONTACT>
+      <STREET><![CDATA[street <&> "ü"]]></STREET>
+      <ZIP><![CDATA[zip <&> "ü"]]></ZIP>
+      <BOXNO><![CDATA[boxno <&> "ü"]]></BOXNO>
+      <ZIPBOX><![CDATA[zipbox <&> "ü"]]></ZIPBOX>
+      <CITY><![CDATA[city <&> "ü"]]></CITY>
+      <STATE><![CDATA[state <&> "ü"]]></STATE>
+      <COUNTRY><![CDATA[country <&> "ü"]]></COUNTRY>
+      <PHONE><![CDATA[phone <&> "ü"]]></PHONE>
+      <FAX><![CDATA[fax <&> "ü"]]></FAX>
+      <EMAIL><![CDATA[email <&> "ü"]]></EMAIL>
+      <PUBLIC_KEY><![CDATA[publicKey <&> "ü"]]></PUBLIC_KEY>
+      <URL><![CDATA[url <&> "ü"]]></URL>
+      <ADDRESS_REMARKS><![CDATA[addressRemarks <&> "ü"]]></ADDRESS_REMARKS>
+    </ADDRESS>
+    <MIME_INFO>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+      <MIME>
+        <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+        <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+        <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+        <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+        <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+        <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+      </MIME>
+    </MIME_INFO>
+  </SUPPLIER>
+  <BUYER>
+    <BUYER_ID type="type &lt;&amp;&gt; &quot;ü&quot;"><![CDATA[value <&> "ü"]]></BUYER_ID>
+    <BUYER_NAME><![CDATA[name <&> "ü"]]></BUYER_NAME>
+    <ADDRESS type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <NAME><![CDATA[name <&> "ü"]]></NAME>
+      <NAME2><![CDATA[name2 <&> "ü"]]></NAME2>
+      <NAME3><![CDATA[name3 <&> "ü"]]></NAME3>
+      <CONTACT><![CDATA[contact <&> "ü"]]></CONTACT>
+      <STREET><![CDATA[street <&> "ü"]]></STREET>
+      <ZIP><![CDATA[zip <&> "ü"]]></ZIP>
+      <BOXNO><![CDATA[boxno <&> "ü"]]></BOXNO>
+      <ZIPBOX><![CDATA[zipbox <&> "ü"]]></ZIPBOX>
+      <CITY><![CDATA[city <&> "ü"]]></CITY>
+      <STATE><![CDATA[state <&> "ü"]]></STATE>
+      <COUNTRY><![CDATA[country <&> "ü"]]></COUNTRY>
+      <PHONE><![CDATA[phone <&> "ü"]]></PHONE>
+      <FAX><![CDATA[fax <&> "ü"]]></FAX>
+      <EMAIL><![CDATA[email <&> "ü"]]></EMAIL>
+      <PUBLIC_KEY><![CDATA[publicKey <&> "ü"]]></PUBLIC_KEY>
+      <URL><![CDATA[url <&> "ü"]]></URL>
+      <ADDRESS_REMARKS><![CDATA[addressRemarks <&> "ü"]]></ADDRESS_REMARKS>
+    </ADDRESS>
+  </BUYER>
+  <AGREEMENT>
+    <entry>
+      <AGREEMENT_ID><![CDATA[id <&> "ü"]]></AGREEMENT_ID>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[date <&> "ü"]]></DATE>
+        <TIME><![CDATA[time <&> "ü"]]></TIME>
+        <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+      </DATETIME>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[date <&> "ü"]]></DATE>
+        <TIME><![CDATA[time <&> "ü"]]></TIME>
+        <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+      </DATETIME>
+    </entry>
+    <entry>
+      <AGREEMENT_ID><![CDATA[id <&> "ü"]]></AGREEMENT_ID>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[date <&> "ü"]]></DATE>
+        <TIME><![CDATA[time <&> "ü"]]></TIME>
+        <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+      </DATETIME>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[date <&> "ü"]]></DATE>
+        <TIME><![CDATA[time <&> "ü"]]></TIME>
+        <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+      </DATETIME>
+    </entry>
+  </AGREEMENT>
+</HEADER>

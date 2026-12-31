@@ -1,0 +1,13 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ALLOWED_VALUE_ID xsi:nil="true"/>
+</ALLOWED_VALUE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ALLOWED_VALUE/>

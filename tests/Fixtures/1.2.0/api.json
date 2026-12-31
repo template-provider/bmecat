@@ -1,0 +1,537 @@
+{
+    "Address": {
+        "getType": "(): ?string",
+        "setType": "(?string): void",
+        "getName": "(): ?string",
+        "setName": "(?string): void",
+        "getName2": "(): ?string",
+        "setName2": "(?string): void",
+        "getName3": "(): ?string",
+        "setName3": "(?string): void",
+        "getContact": "(): ?string",
+        "setContact": "(?string): void",
+        "getStreet": "(): ?string",
+        "setStreet": "(?string): void",
+        "getZip": "(): ?string",
+        "setZip": "(?string): void",
+        "getBoxno": "(): ?string",
+        "setBoxno": "(?string): void",
+        "getZipbox": "(): ?string",
+        "setZipbox": "(?string): void",
+        "getCity": "(): ?string",
+        "setCity": "(?string): void",
+        "getState": "(): ?string",
+        "setState": "(?string): void",
+        "getCountry": "(): ?string",
+        "setCountry": "(?string): void",
+        "getPhone": "(): ?string",
+        "setPhone": "(?string): void",
+        "getFax": "(): ?string",
+        "setFax": "(?string): void",
+        "getEmail": "(): ?string",
+        "setEmail": "(?string): void",
+        "getPublicKey": "(): ?string",
+        "setPublicKey": "(?string): void",
+        "getUrl": "(): ?string",
+        "setUrl": "(?string): void",
+        "getAddressRemarks": "(): ?string",
+        "setAddressRemarks": "(?string): void"
+    },
+    "Agreement": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getDateTimeStart": "(): ?TemplateProvider\\BMEcat\\Node\\DateTime",
+        "setDateTimeStart": "(?TemplateProvider\\BMEcat\\Node\\DateTime): void",
+        "getDateTimeEnd": "(): ?TemplateProvider\\BMEcat\\Node\\DateTime",
+        "setDateTimeEnd": "(?TemplateProvider\\BMEcat\\Node\\DateTime): void"
+    },
+    "AllowedValue": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void"
+    },
+    "AllowedValueIdRef": {},
+    "AllowedValues": {
+        "getAllowedValues": "(): array",
+        "setAllowedValues": "(array): void"
+    },
+    "ArticleDetails": {
+        "getDescriptionShort": "(): string",
+        "setDescriptionShort": "(string): void",
+        "getDescriptionLong": "(): ?string",
+        "setDescriptionLong": "(?string): void",
+        "getEan": "(): ?string",
+        "setEan": "(?string): void",
+        "getSupplierAltAid": "(): ?string",
+        "setSupplierAltAid": "(?string): void",
+        "getBuyerAids": "(): ?array",
+        "setBuyerAids": "(?array): void",
+        "addBuyerAid": "(TemplateProvider\\BMEcat\\Node\\BuyerAid): void",
+        "getManufacturerAid": "(): ?string",
+        "setManufacturerAid": "(?string): void",
+        "getManufacturerName": "(): ?string",
+        "setManufacturerName": "(?string): void",
+        "getManufacturerTypeDescription": "(): ?string",
+        "setManufacturerTypeDescription": "(?string): void",
+        "getErpGroupBuyer": "(): ?string",
+        "setErpGroupBuyer": "(?string): void",
+        "getErpGroupSupplier": "(): ?string",
+        "setErpGroupSupplier": "(?string): void",
+        "getDeliveryTime": "(): ?float",
+        "setDeliveryTime": "(?float): void",
+        "getSpecialTreatmentClasses": "(): ?array",
+        "setSpecialTreatmentClasses": "(?array): void",
+        "addSpecialTreatmentClass": "(TemplateProvider\\BMEcat\\Node\\SpecialTreatmentClass): void",
+        "getKeywords": "(): ?array",
+        "setKeywords": "(?array): void",
+        "addKeyword": "(TemplateProvider\\BMEcat\\Node\\Keyword): void",
+        "getRemarks": "(): ?string",
+        "setRemarks": "(?string): void",
+        "getSegment": "(): ?string",
+        "setSegment": "(?string): void",
+        "getArticleOrder": "(): ?int",
+        "setArticleOrder": "(?int): void",
+        "getArticleStatus": "(): ?array",
+        "setArticleStatus": "(?array): void",
+        "addArticleStatus": "(TemplateProvider\\BMEcat\\Node\\ArticleStatus): void"
+    },
+    "ArticleFeature": {
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getVariants": "(): ?string",
+        "setVariants": "(?string): void",
+        "getValue": "(): ?array",
+        "setValue": "(?array): void",
+        "getUnit": "(): ?string",
+        "setUnit": "(?string): void",
+        "getOrder": "(): ?string",
+        "setOrder": "(?string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void",
+        "getValueDetails": "(): ?string",
+        "setValueDetails": "(?string): void"
+    },
+    "ArticleFeatures": {
+        "getReferenceFeatureSystemName": "(): ?string",
+        "setReferenceFeatureSystemName": "(?string): void",
+        "getReferenceFeatureGroupName": "(): ?string",
+        "setReferenceFeatureGroupName": "(?string): void",
+        "getReferenceFeatureGroupId": "(): ?string",
+        "setReferenceFeatureGroupId": "(?string): void",
+        "getFeatures": "(): ?array",
+        "setFeatures": "(?array): void",
+        "addFeature": "(TemplateProvider\\BMEcat\\Node\\ArticleFeature): void"
+    },
+    "ArticleOrderDetails": {
+        "getOrderUnit": "(): string",
+        "setOrderUnit": "(string): void",
+        "getContentUnit": "(): ?string",
+        "setContentUnit": "(?string): void",
+        "getNoCuPerOu": "(): ?float",
+        "setNoCuPerOu": "(?float): void",
+        "getPriceQuantity": "(): ?float",
+        "setPriceQuantity": "(?float): void",
+        "getQuantityMin": "(): ?int",
+        "setQuantityMin": "(?int): void",
+        "getQuantityInterval": "(): ?int",
+        "setQuantityInterval": "(?int): void"
+    },
+    "ArticlePrice": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getPrice": "(): ?float",
+        "setPrice": "(?float): void",
+        "getCurrency": "(): ?string",
+        "setCurrency": "(?string): void",
+        "getTax": "(): ?float",
+        "setTax": "(?float): void",
+        "getPriceFactor": "(): ?float",
+        "setPriceFactor": "(?float): void",
+        "getLowerBound": "(): ?float",
+        "setLowerBound": "(?float): void",
+        "getTerritories": "(): ?array",
+        "setTerritories": "(?array): void"
+    },
+    "ArticlePriceDetail": {
+        "getDateTimeStart": "(): ?TemplateProvider\\BMEcat\\Node\\DateTime",
+        "setDateTimeStart": "(?TemplateProvider\\BMEcat\\Node\\DateTime): void",
+        "getDateTimeEnd": "(): ?TemplateProvider\\BMEcat\\Node\\DateTime",
+        "setDateTimeEnd": "(?TemplateProvider\\BMEcat\\Node\\DateTime): void",
+        "getDailyPrice": "(): ?bool",
+        "setDailyPrice": "(?bool): void",
+        "getPrices": "(): array",
+        "setPrices": "(array): void"
+    },
+    "ArticleReference": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getQuantity": "(): ?int",
+        "setQuantity": "(?int): void",
+        "getArtIdTo": "(): string",
+        "setArtIdTo": "(string): void",
+        "getCatalogId": "(): ?string",
+        "setCatalogId": "(?string): void",
+        "getCatalogVersion": "(): ?string",
+        "setCatalogVersion": "(?string): void"
+    },
+    "ArticleStatus": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "ArticleToCatalogGroupMap": {
+        "getArtId": "(): string",
+        "setArtId": "(string): void",
+        "getCatalogGroupId": "(): string",
+        "setCatalogGroupId": "(string): void",
+        "getArticleToCatalogGroupMapOrder": "(): ?string",
+        "setArticleToCatalogGroupMapOrder": "(?string): void"
+    },
+    "Buyer": {
+        "getId": "(): ?TemplateProvider\\BMEcat\\Node\\BuyerId",
+        "setId": "(?TemplateProvider\\BMEcat\\Node\\BuyerId): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getAddress": "(): ?TemplateProvider\\BMEcat\\Node\\Address",
+        "setAddress": "(?TemplateProvider\\BMEcat\\Node\\Address): void"
+    },
+    "BuyerAid": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "BuyerId": {
+        "getType": "(): ?string",
+        "setType": "(?string): void",
+        "getValue": "(): ?string",
+        "setValue": "(?string): void"
+    },
+    "Catalog": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getVersion": "(): string",
+        "setVersion": "(string): void",
+        "getLanguage": "(): string",
+        "setLanguage": "(string): void",
+        "getName": "(): ?string",
+        "setName": "(?string): void",
+        "getDateTime": "(): ?TemplateProvider\\BMEcat\\Node\\DateTime",
+        "setDateTime": "(?TemplateProvider\\BMEcat\\Node\\DateTime): void",
+        "getTerritories": "(): ?array",
+        "setTerritories": "(?array): void",
+        "getCurrency": "(): ?string",
+        "setCurrency": "(?string): void",
+        "getMimeRoot": "(): ?string",
+        "setMimeRoot": "(?string): void",
+        "getPriceFlag": "(): ?TemplateProvider\\BMEcat\\Node\\PriceFlag",
+        "setPriceFlag": "(?TemplateProvider\\BMEcat\\Node\\PriceFlag): void"
+    },
+    "CatalogGroupSystem": {
+        "getGroupSystemId": "(): ?string",
+        "setGroupSystemId": "(?string): void",
+        "getCatalogSystemName": "(): ?string",
+        "setCatalogSystemName": "(?string): void",
+        "getCatalogStructures": "(): array",
+        "setCatalogStructures": "(array): void",
+        "getCatalogSystemDescription": "(): ?string",
+        "setCatalogSystemDescription": "(?string): void"
+    },
+    "CatalogStructure": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getGroupId": "(): string",
+        "setGroupId": "(string): void",
+        "getGroupName": "(): string",
+        "setGroupName": "(string): void",
+        "getGroupDescription": "(): ?string",
+        "setGroupDescription": "(?string): void",
+        "getParentId": "(): string",
+        "setParentId": "(string): void",
+        "getGroupOrder": "(): ?string",
+        "setGroupOrder": "(?string): void",
+        "getMimes": "(): ?array",
+        "setMimes": "(?array): void",
+        "getKeywords": "(): ?array",
+        "setKeywords": "(?array): void"
+    },
+    "ClassificationGroup": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void",
+        "getClassificationGroupsSynonyms": "(): ?TemplateProvider\\BMEcat\\Node\\ClassificationGroupSynonyms",
+        "setClassificationGroupsSynonyms": "(?TemplateProvider\\BMEcat\\Node\\ClassificationGroupSynonyms): void",
+        "getClassificationGroupsFeatureTemplates": "(): ?TemplateProvider\\BMEcat\\Node\\ClassificationGroupFeatureTemplates",
+        "setClassificationGroupsFeatureTemplates": "(?TemplateProvider\\BMEcat\\Node\\ClassificationGroupFeatureTemplates): void",
+        "getParentId": "(): ?string",
+        "setParentId": "(?string): void"
+    },
+    "ClassificationGroupFeatureTemplate": {
+        "getIdRef": "(): string",
+        "setIdRef": "(string): void",
+        "isMandatory": "(): bool",
+        "setMandatory": "(bool): void",
+        "getDataType": "(): string",
+        "setDataType": "(string): void",
+        "getUnit": "(): ?string",
+        "setUnit": "(?string): void",
+        "getOrder": "(): ?int",
+        "setOrder": "(?int): void",
+        "getFeatureAllowedValues": "(): ?TemplateProvider\\BMEcat\\Node\\FeatureAllowedValues",
+        "setFeatureAllowedValues": "(?TemplateProvider\\BMEcat\\Node\\FeatureAllowedValues): void"
+    },
+    "ClassificationGroupFeatureTemplates": {
+        "getFeatureTemplates": "(): array",
+        "setFeatureTemplates": "(array): void"
+    },
+    "ClassificationGroupSynonyms": {
+        "getSynonyms": "(): array",
+        "setSynonyms": "(array): void"
+    },
+    "ClassificationGroups": {
+        "getClassificationGroups": "(): array",
+        "setClassificationGroups": "(array): void"
+    },
+    "ClassificationSystem": {},
+    "ClassificationSystemFeatureTemplate": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void"
+    },
+    "ClassificationSystemFeatureTemplates": {
+        "getFeatureTemplates": "(): array",
+        "setFeatureTemplates": "(array): void"
+    },
+    "ClassificationSystemLevelName": {
+        "getLevel": "(): int",
+        "setLevel": "(int): void",
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "ClassificationSystemLevelNames": {
+        "getLevelName": "(): array",
+        "setLevelName": "(array): void"
+    },
+    "DateTime": {
+        "setDate": "(string): void",
+        "getDate": "(): string",
+        "setTime": "(?string): void",
+        "getTime": "(): ?string",
+        "setTimezone": "(?string): void",
+        "getTimezone": "(): ?string"
+    },
+    "Document": {
+        "setVersion": "(string): void",
+        "getVersion": "(): string",
+        "setHeader": "(TemplateProvider\\BMEcat\\Node\\Header): void",
+        "getHeader": "(): TemplateProvider\\BMEcat\\Node\\Header",
+        "hasHeader": "(): bool",
+        "setNewCatalog": "(TemplateProvider\\BMEcat\\Node\\NewCatalog): void",
+        "getNewCatalog": "(): TemplateProvider\\BMEcat\\Node\\NewCatalog"
+    },
+    "FeatureAllowedValues": {
+        "getAllowedValues": "(): array",
+        "setAllowedValues": "(array): void"
+    },
+    "FeatureGroup": {
+        "getFeatureGroupId": "(): string",
+        "setFeatureGroupId": "(string): void",
+        "getFeatureGroupName": "(): string",
+        "setFeatureGroupName": "(string): void",
+        "getFeatureTemplates": "(): ?array",
+        "setFeatureTemplates": "(?array): void",
+        "getFeatureGroupDescription": "(): ?string",
+        "setFeatureGroupDescription": "(?string): void"
+    },
+    "FeatureSystem": {
+        "getFeatureSystemName": "(): string",
+        "setFeatureSystemName": "(string): void",
+        "getFeatureSystemDescription": "(): ?string",
+        "setFeatureSystemDescription": "(?string): void",
+        "getFeatureGroup": "(): array",
+        "setFeatureGroup": "(array): void"
+    },
+    "FeatureTemplate": {
+        "getType": "(): ?string",
+        "setType": "(?string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getUnit": "(): ?string",
+        "setUnit": "(?string): void",
+        "getOrder": "(): ?int",
+        "setOrder": "(?int): void"
+    },
+    "FeatureValue": {
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "Header": {
+        "getBuyer": "(): ?TemplateProvider\\BMEcat\\Node\\Buyer",
+        "setBuyer": "(?TemplateProvider\\BMEcat\\Node\\Buyer): void",
+        "getAgreements": "(): array",
+        "setAgreements": "(array): void",
+        "setGeneratorInfo": "(string): void",
+        "getGeneratorInfo": "(): ?string",
+        "setCatalog": "(TemplateProvider\\BMEcat\\Node\\Catalog): void",
+        "getCatalog": "(): TemplateProvider\\BMEcat\\Node\\Catalog",
+        "setSupplier": "(TemplateProvider\\BMEcat\\Node\\Supplier): void",
+        "getSupplier": "(): TemplateProvider\\BMEcat\\Node\\Supplier"
+    },
+    "Keyword": {
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "Mime": {
+        "getType": "(): ?string",
+        "setType": "(string): void",
+        "getSource": "(): string",
+        "setSource": "(string): void",
+        "getPurpose": "(): ?string",
+        "setPurpose": "(string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void",
+        "getAlternateDescription": "(): ?string",
+        "setAlternateDescription": "(?string): void",
+        "getOrder": "(): ?string",
+        "setOrder": "(?string): void"
+    },
+    "NewCatalog": {
+        "getFeaturesSystems": "(): ?array",
+        "setFeaturesSystems": "(?array): void",
+        "getClassificationSystems": "(): ?array",
+        "setClassificationSystems": "(?array): void",
+        "getArticles": "(): ?array",
+        "setArticles": "(?array): void",
+        "addArticle": "(TemplateProvider\\BMEcat\\Node\\NewCatalogArticle): void",
+        "getCatalogGroupSystems": "(): ?array",
+        "setCatalogGroupSystems": "(?array): void",
+        "getArticleToCatalogGroups": "(): ?array",
+        "setArticleToCatalogGroups": "(?array): void"
+    },
+    "NewCatalogArticle": {
+        "__construct": "(string)",
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getDetail": "(): TemplateProvider\\BMEcat\\Node\\ArticleDetails",
+        "setDetail": "(TemplateProvider\\BMEcat\\Node\\ArticleDetails): void",
+        "getFeatures": "(): ?array",
+        "setFeatures": "(?array): void",
+        "addFeatures": "(TemplateProvider\\BMEcat\\Node\\ArticleFeatures): void",
+        "getOrderDetails": "(): TemplateProvider\\BMEcat\\Node\\ArticleOrderDetails",
+        "setOrderDetails": "(TemplateProvider\\BMEcat\\Node\\ArticleOrderDetails): void",
+        "getPrices": "(): array",
+        "setPrices": "(array): void",
+        "addPrice": "(TemplateProvider\\BMEcat\\Node\\ArticlePrice): void",
+        "getMimes": "(): ?array",
+        "setMimes": "(?array): void",
+        "addMime": "(TemplateProvider\\BMEcat\\Node\\Mime): void",
+        "getArticleReferences": "(): ?array",
+        "setArticleReferences": "(?array): void"
+    },
+    "PriceFlag": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "isValue": "(): bool",
+        "setValue": "(bool): void"
+    },
+    "PublicKey": {
+        "getType": "(): string",
+        "setType": "(string): void",
+        "getValue": "(): ?string",
+        "setValue": "(?string): void"
+    },
+    "SpecialTreatmentClass": {
+        "setType": "(string): void",
+        "getType": "(): string",
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "Supplier": {
+        "getId": "(): ?string",
+        "setId": "(?string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getAddress": "(): ?TemplateProvider\\BMEcat\\Node\\Address",
+        "setAddress": "(?TemplateProvider\\BMEcat\\Node\\Address): void",
+        "getMimes": "(): ?array",
+        "setMimes": "(?array): void"
+    },
+    "Synonym": {
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "Territory": {
+        "getValue": "(): string",
+        "setValue": "(string): void"
+    },
+    "Unit": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getName": "(): string",
+        "setName": "(string): void",
+        "getDescription": "(): ?string",
+        "setDescription": "(?string): void"
+    },
+    "Units": {
+        "getUnits": "(): array",
+        "setUnits": "(array): void"
+    },
+    "UpdatePrices": {
+        "getType": "(): int",
+        "setType": "(int): void",
+        "getArticles": "(): ?array",
+        "setArticles": "(?array): void"
+    },
+    "UpdatePricesArticle": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getPrices": "(): array",
+        "setPrices": "(array): void"
+    },
+    "UpdateProducts": {
+        "getType": "(): int",
+        "setType": "(int): void",
+        "getArticles": "(): ?array",
+        "setArticles": "(?array): void",
+        "getArticleToCatalogGroups": "(): ?array",
+        "setArticleToCatalogGroups": "(?array): void"
+    },
+    "UpdateProductsArticle": {
+        "getId": "(): string",
+        "setId": "(string): void",
+        "getDetail": "(): TemplateProvider\\BMEcat\\Node\\ArticleDetails",
+        "setDetail": "(TemplateProvider\\BMEcat\\Node\\ArticleDetails): void",
+        "getFeatures": "(): ?array",
+        "setFeatures": "(?array): void",
+        "getOrderDetails": "(): TemplateProvider\\BMEcat\\Node\\ArticleOrderDetails",
+        "setOrderDetails": "(TemplateProvider\\BMEcat\\Node\\ArticleOrderDetails): void",
+        "getPrices": "(): array",
+        "setPrices": "(array): void",
+        "getMimes": "(): ?array",
+        "setMimes": "(?array): void",
+        "getArticleReferences": "(): ?array",
+        "setArticleReferences": "(?array): void"
+    },
+    "Variant": {
+        "getValue": "(): string",
+        "setValue": "(string): void",
+        "getSupplierAidSupplement": "(): string",
+        "setSupplierAidSupplement": "(string): void"
+    },
+    "Variants": {
+        "getVariants": "(): array",
+        "setVariants": "(array): void",
+        "getArticleOrder": "(): int",
+        "setArticleOrder": "(int): void"
+    }
+}

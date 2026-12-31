@@ -1,0 +1,10 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<PRICE_FLAG prev_version="0"/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<PRICE_FLAG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" prev_version="0" xsi:nil="true"/>
+
+# every setter used
+ReflectionException

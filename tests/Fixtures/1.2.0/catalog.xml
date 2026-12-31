@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BMECAT xmlns="http://www.bmecat.org/bmecat/1.2/bmecat_new_catalog" version="1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.w3.org/1999/xhtml.xsd">
+  <HEADER>
+    <GENERATOR_INFO><![CDATA[Example Generator 2.0]]></GENERATOR_INFO>
+    <CATALOG>
+      <CATALOG_ID><![CDATA[EXAMPLE]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[1.0]]></CATALOG_VERSION>
+      <LANGUAGE><![CDATA[deu]]></LANGUAGE>
+      <CATALOG_NAME><![CDATA[Schrauben & Dübel]]></CATALOG_NAME>
+      <DATETIME type="generation_date">
+        <DATE><![CDATA[2024-02-29]]></DATE>
+        <TIME><![CDATA[23:59:59]]></TIME>
+      </DATETIME>
+      <CURRENCY><![CDATA[EUR]]></CURRENCY>
+    </CATALOG>
+    <SUPPLIER>
+      <SUPPLIER_NAME><![CDATA[Example Ltd.]]></SUPPLIER_NAME>
+    </SUPPLIER>
+    <BUYER>
+      <BUYER_NAME><![CDATA[Marketplace]]></BUYER_NAME>
+    </BUYER>
+  </HEADER>
+  <T_NEW_CATALOG>
+    <ARTICLE>
+      <ARTICLE_DETAILS>
+        <DESCRIPTION_SHORT><![CDATA[Screw M8 × 40 "zinc" & washer]]></DESCRIPTION_SHORT>
+        <DESCRIPTION_LONG><![CDATA[<p>Strong &amp; stainless.</p>
+<ul><li>40 mm</li></ul> ]]]]><![CDATA[> ü € 😀]]></DESCRIPTION_LONG>
+        <EAN><![CDATA[4006381333931]]></EAN>
+        <MANUFACTURER_AID><![CDATA[M8-40]]></MANUFACTURER_AID>
+        <MANUFACTURER_NAME><![CDATA[O'Brien & Söhne]]></MANUFACTURER_NAME>
+        <DELIVERY_TIME>3.0</DELIVERY_TIME>
+        <SPECIAL_TREATMENT_CLASS type="GHSSIGNAL"><![CDATA[W]]></SPECIAL_TREATMENT_CLASS>
+        <SPECIAL_TREATMENT_CLASS type="GHS"><![CDATA[GHS07]]></SPECIAL_TREATMENT_CLASS>
+        <KEYWORD><![CDATA[screw]]></KEYWORD>
+        <KEYWORD><![CDATA[ M8]]></KEYWORD>
+        <KEYWORD><![CDATA[]]></KEYWORD>
+        <ARTICLE_ORDER>17</ARTICLE_ORDER>
+      </ARTICLE_DETAILS>
+      <ARTICLE_FEATURES>
+        <REFERENCE_FEATURE_GROUP_NAME><![CDATA[ECLASS-5.1]]></REFERENCE_FEATURE_GROUP_NAME>
+        <REFERENCE_FEATURE_GROUP_ID><![CDATA[23110101]]></REFERENCE_FEATURE_GROUP_ID>
+      </ARTICLE_FEATURES>
+      <ARTICLE_FEATURES>
+        <FEATURE>
+          <FNAME><![CDATA[Material]]></FNAME>
+          <FVALUE><![CDATA[Steel]]></FVALUE>
+          <FORDER><![CDATA[1]]></FORDER>
+        </FEATURE>
+        <FEATURE>
+          <FNAME><![CDATA[Length <mm>]]></FNAME>
+          <FVALUE><![CDATA[40]]></FVALUE>
+          <FORDER><![CDATA[2]]></FORDER>
+        </FEATURE>
+      </ARTICLE_FEATURES>
+      <ARTICLE_ORDER_DETAILS>
+        <ORDER_UNIT><![CDATA[PK]]></ORDER_UNIT>
+        <CONTENT_UNIT><![CDATA[C62]]></CONTENT_UNIT>
+        <NO_CU_PER_OU>100.0</NO_CU_PER_OU>
+        <QUANTITY_MIN>5</QUANTITY_MIN>
+      </ARTICLE_ORDER_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <ARTICLE_PRICE price_type="net_list">
+          <PRICE_AMOUNT>1234.5</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+          <TAX>0.19</TAX>
+          <LOWER_BOUND>1.0</LOWER_BOUND>
+        </ARTICLE_PRICE>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.07</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+          <TAX>0.07</TAX>
+          <LOWER_BOUND>100.0</LOWER_BOUND>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <MIME_INFO>
+        <MIME>
+          <MIME_TYPE><![CDATA[image/jpg]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[https://shop.example/screw.jpg?a=1&b=2]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[Screw]]></MIME_DESCR>
+          <MIME_PURPOSE><![CDATA[normal]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[1]]></MIME_ORDER>
+        </MIME>
+        <MIME>
+          <MIME_TYPE><![CDATA[application/pdf]]></MIME_TYPE>
+          <MIME_SOURCE><![CDATA[/media/screw.pdf]]></MIME_SOURCE>
+          <MIME_DESCR><![CDATA[]]></MIME_DESCR>
+          <MIME_PURPOSE><![CDATA[data_sheet]]></MIME_PURPOSE>
+          <MIME_ORDER><![CDATA[0]]></MIME_ORDER>
+        </MIME>
+      </MIME_INFO>
+      <SUPPLIER_AID><![CDATA[SCREW-8]]></SUPPLIER_AID>
+    </ARTICLE>
+    <ARTICLE>
+      <ARTICLE_DETAILS>
+        <DESCRIPTION_SHORT><![CDATA[]]></DESCRIPTION_SHORT>
+        <DESCRIPTION_LONG><![CDATA[]]></DESCRIPTION_LONG>
+        <EAN><![CDATA[]]></EAN>
+        <MANUFACTURER_AID><![CDATA[]]></MANUFACTURER_AID>
+        <MANUFACTURER_NAME><![CDATA[]]></MANUFACTURER_NAME>
+        <DELIVERY_TIME>0.0</DELIVERY_TIME>
+        <ARTICLE_ORDER>0</ARTICLE_ORDER>
+      </ARTICLE_DETAILS>
+      <ARTICLE_FEATURES/>
+      <ARTICLE_ORDER_DETAILS>
+        <ORDER_UNIT><![CDATA[]]></ORDER_UNIT>
+        <QUANTITY_MIN>0</QUANTITY_MIN>
+      </ARTICLE_ORDER_DETAILS>
+      <SUPPLIER_AID><![CDATA[0815]]></SUPPLIER_AID>
+    </ARTICLE>
+    <CATALOG_GROUP_SYSTEM>
+      <GROUP_SYSTEM_ID><![CDATA[1]]></GROUP_SYSTEM_ID>
+      <CATALOG_SYSTEM_NAME><![CDATA[Example groups]]></CATALOG_SYSTEM_NAME>
+      <CATALOG_STRUCTURE type="root">
+        <GROUP_ID><![CDATA[1]]></GROUP_ID>
+        <GROUP_NAME><![CDATA[Root]]></GROUP_NAME>
+        <PARENT_ID><![CDATA[0]]></PARENT_ID>
+        <GROUP_ORDER><![CDATA[0]]></GROUP_ORDER>
+      </CATALOG_STRUCTURE>
+      <CATALOG_STRUCTURE type="node">
+        <GROUP_ID><![CDATA[2]]></GROUP_ID>
+        <GROUP_NAME><![CDATA[Fasteners]]></GROUP_NAME>
+        <PARENT_ID><![CDATA[1]]></PARENT_ID>
+        <GROUP_ORDER><![CDATA[0]]></GROUP_ORDER>
+        <MIME_INFO>
+          <MIME>
+            <MIME_TYPE><![CDATA[image/jpeg]]></MIME_TYPE>
+            <MIME_SOURCE><![CDATA[https://shop.example/fasteners.jpg]]></MIME_SOURCE>
+          </MIME>
+        </MIME_INFO>
+      </CATALOG_STRUCTURE>
+      <CATALOG_STRUCTURE type="leaf">
+        <GROUP_ID><![CDATA[3]]></GROUP_ID>
+        <GROUP_NAME><![CDATA[Screws <M8>]]></GROUP_NAME>
+        <PARENT_ID><![CDATA[2]]></PARENT_ID>
+        <GROUP_ORDER><![CDATA[0]]></GROUP_ORDER>
+        <MIME_INFO>
+          <MIME>
+            <MIME_TYPE><![CDATA[image/jpeg]]></MIME_TYPE>
+            <MIME_SOURCE><![CDATA[]]></MIME_SOURCE>
+          </MIME>
+        </MIME_INFO>
+      </CATALOG_STRUCTURE>
+    </CATALOG_GROUP_SYSTEM>
+    <ARTICLE_TO_CATALOGGROUP_MAP>
+      <ART_ID><![CDATA[SCREW-8]]></ART_ID>
+      <CATALOG_GROUP_ID><![CDATA[2]]></CATALOG_GROUP_ID>
+    </ARTICLE_TO_CATALOGGROUP_MAP>
+    <ARTICLE_TO_CATALOGGROUP_MAP>
+      <ART_ID><![CDATA[SCREW-8]]></ART_ID>
+      <CATALOG_GROUP_ID><![CDATA[3]]></CATALOG_GROUP_ID>
+    </ARTICLE_TO_CATALOGGROUP_MAP>
+    <ARTICLE_TO_CATALOGGROUP_MAP>
+      <ART_ID><![CDATA[0815]]></ART_ID>
+      <CATALOG_GROUP_ID><![CDATA[3]]></CATALOG_GROUP_ID>
+    </ARTICLE_TO_CATALOGGROUP_MAP>
+  </T_NEW_CATALOG>
+</BMECAT>

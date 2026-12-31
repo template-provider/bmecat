@@ -1,0 +1,26 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM>
+  <CLASSIFICATION_SYSTEM_NAME><![CDATA[]]></CLASSIFICATION_SYSTEM_NAME>
+</CLASSIFICATION_SYSTEM>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CLASSIFICATION_SYSTEM_NAME><![CDATA[]]></CLASSIFICATION_SYSTEM_NAME>
+  <CLASSIFICATION_SYSTEM_FULLNAME xsi:nil="true"/>
+  <CLASSIFICATION_SYSTEM_VERSION xsi:nil="true"/>
+  <CLASSIFICATION_SYSTEM_DESCR xsi:nil="true"/>
+  <CLASSIFICATION_SYSTEM_LEVELS xsi:nil="true"/>
+  <CLASSIFICATION_SYSTEM_LEVEL_NAMES xsi:nil="true"/>
+  <ALLOWED_VALUES xsi:nil="true"/>
+  <UNITS xsi:nil="true"/>
+  <CLASSIFICATION_SYSTEM_FEATURE_TEMPLATES xsi:nil="true"/>
+  <CLASSIFICATION_GROUPS xsi:nil="true"/>
+</CLASSIFICATION_SYSTEM>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASSIFICATION_SYSTEM>
+  <CLASSIFICATION_SYSTEM_NAME><![CDATA[]]></CLASSIFICATION_SYSTEM_NAME>
+</CLASSIFICATION_SYSTEM>

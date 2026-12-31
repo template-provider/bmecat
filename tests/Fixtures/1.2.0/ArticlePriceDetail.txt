@@ -1,0 +1,51 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DATETIME xsi:nil="true"/>
+  <DATETIME xsi:nil="true"/>
+  <DAILY_PRICE xsi:nil="true"/>
+</ARTICLE_PRICE>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_PRICE>
+  <DATETIME type="generation_date">
+    <DATE><![CDATA[date <&> "ü"]]></DATE>
+    <TIME><![CDATA[time <&> "ü"]]></TIME>
+    <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+  </DATETIME>
+  <DATETIME type="generation_date">
+    <DATE><![CDATA[date <&> "ü"]]></DATE>
+    <TIME><![CDATA[time <&> "ü"]]></TIME>
+    <TIMEZONE><![CDATA[timezone <&> "ü"]]></TIMEZONE>
+  </DATETIME>
+  <DAILY_PRICE>true</DAILY_PRICE>
+  <ARTICLE_PRICE_DETAILS>
+    <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+      <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+      <TAX>1.5</TAX>
+      <PRICE_FACTOR>1.5</PRICE_FACTOR>
+      <LOWER_BOUND>1.5</LOWER_BOUND>
+      <TERRITORY>
+        <entry><![CDATA[value <&> "ü"]]></entry>
+        <entry><![CDATA[value <&> "ü"]]></entry>
+      </TERRITORY>
+    </ARTICLE_PRICE>
+    <ARTICLE_PRICE price_type="type &lt;&amp;&gt; &quot;ü&quot;">
+      <PRICE_AMOUNT>1.5</PRICE_AMOUNT>
+      <PRICE_CURRENCY><![CDATA[currency <&> "ü"]]></PRICE_CURRENCY>
+      <TAX>1.5</TAX>
+      <PRICE_FACTOR>1.5</PRICE_FACTOR>
+      <LOWER_BOUND>1.5</LOWER_BOUND>
+      <TERRITORY>
+        <entry><![CDATA[value <&> "ü"]]></entry>
+        <entry><![CDATA[value <&> "ü"]]></entry>
+      </TERRITORY>
+    </ARTICLE_PRICE>
+  </ARTICLE_PRICE_DETAILS>
+</ARTICLE_PRICE>

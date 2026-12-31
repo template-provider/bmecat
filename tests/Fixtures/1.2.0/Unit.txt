@@ -1,0 +1,22 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<UNIT>
+  <UNIT_ID><![CDATA[]]></UNIT_ID>
+  <UNIT_NAME><![CDATA[]]></UNIT_NAME>
+</UNIT>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<UNIT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <UNIT_ID><![CDATA[]]></UNIT_ID>
+  <UNIT_NAME><![CDATA[]]></UNIT_NAME>
+  <UNIT_DESCR xsi:nil="true"/>
+</UNIT>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<UNIT>
+  <UNIT_ID><![CDATA[id <&> "ü"]]></UNIT_ID>
+  <UNIT_NAME><![CDATA[name <&> "ü"]]></UNIT_NAME>
+  <UNIT_DESCR><![CDATA[description <&> "ü"]]></UNIT_DESCR>
+</UNIT>

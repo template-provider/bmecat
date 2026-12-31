@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<TERRITORY><![CDATA[]]></TERRITORY>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<TERRITORY><![CDATA[]]></TERRITORY>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<TERRITORY><![CDATA[value <&> "ü"]]></TERRITORY>

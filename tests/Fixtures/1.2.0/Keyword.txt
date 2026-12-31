@@ -1,0 +1,11 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<KEYWORD><![CDATA[]]></KEYWORD>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<KEYWORD><![CDATA[]]></KEYWORD>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<KEYWORD><![CDATA[value <&> "ü"]]></KEYWORD>

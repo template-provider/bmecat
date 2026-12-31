@@ -1,0 +1,27 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_ORDER_DETAILS>
+  <ORDER_UNIT><![CDATA[]]></ORDER_UNIT>
+</ARTICLE_ORDER_DETAILS>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_ORDER_DETAILS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ORDER_UNIT><![CDATA[]]></ORDER_UNIT>
+  <CONTENT_UNIT xsi:nil="true"/>
+  <NO_CU_PER_OU xsi:nil="true"/>
+  <PRICE_QUANTITY xsi:nil="true"/>
+  <QUANTITY_MIN xsi:nil="true"/>
+  <QUANTITY_INTERVAL xsi:nil="true"/>
+</ARTICLE_ORDER_DETAILS>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_ORDER_DETAILS>
+  <ORDER_UNIT><![CDATA[orderUnit <&> "ü"]]></ORDER_UNIT>
+  <CONTENT_UNIT><![CDATA[contentUnit <&> "ü"]]></CONTENT_UNIT>
+  <NO_CU_PER_OU>1.5</NO_CU_PER_OU>
+  <PRICE_QUANTITY>1.5</PRICE_QUANTITY>
+  <QUANTITY_MIN>3</QUANTITY_MIN>
+  <QUANTITY_INTERVAL>3</QUANTITY_INTERVAL>
+</ARTICLE_ORDER_DETAILS>

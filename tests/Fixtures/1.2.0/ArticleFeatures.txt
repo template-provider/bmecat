@@ -1,0 +1,33 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_FEATURES/>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_FEATURES xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true">
+  <REFERENCE_FEATURE_SYSTEM_NAME xsi:nil="true"/>
+  <REFERENCE_FEATURE_GROUP_NAME xsi:nil="true"/>
+  <REFERENCE_FEATURE_GROUP_ID xsi:nil="true"/>
+</ARTICLE_FEATURES>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE_FEATURES>
+  <REFERENCE_FEATURE_SYSTEM_NAME><![CDATA[referenceFeatureSystemName <&> "ü"]]></REFERENCE_FEATURE_SYSTEM_NAME>
+  <REFERENCE_FEATURE_GROUP_NAME><![CDATA[referenceFeatureGroupName <&> "ü"]]></REFERENCE_FEATURE_GROUP_NAME>
+  <REFERENCE_FEATURE_GROUP_ID><![CDATA[referenceFeatureGroupId <&> "ü"]]></REFERENCE_FEATURE_GROUP_ID>
+  <FEATURE>
+    <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+    <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+    <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+    <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+    <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+  </FEATURE>
+  <FEATURE>
+    <FNAME><![CDATA[name <&> "ü"]]></FNAME>
+    <FUNIT><![CDATA[unit <&> "ü"]]></FUNIT>
+    <FORDER><![CDATA[order <&> "ü"]]></FORDER>
+    <FDESCR><![CDATA[description <&> "ü"]]></FDESCR>
+    <FVALUE_DETAILS><![CDATA[valueDetails <&> "ü"]]></FVALUE_DETAILS>
+  </FEATURE>
+</ARTICLE_FEATURES>

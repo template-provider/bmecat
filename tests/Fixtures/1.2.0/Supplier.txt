@@ -1,0 +1,58 @@
+# empty
+<?xml version="1.0" encoding="UTF-8"?>
+<SUPPLIER>
+  <SUPPLIER_NAME><![CDATA[]]></SUPPLIER_NAME>
+</SUPPLIER>
+
+# empty, with null values
+<?xml version="1.0" encoding="UTF-8"?>
+<SUPPLIER xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SUPPLIER_ID xsi:nil="true"/>
+  <SUPPLIER_NAME><![CDATA[]]></SUPPLIER_NAME>
+  <ADDRESS xsi:nil="true"/>
+  <MIME_INFO xsi:nil="true"/>
+</SUPPLIER>
+
+# every setter used
+<?xml version="1.0" encoding="UTF-8"?>
+<SUPPLIER>
+  <SUPPLIER_ID><![CDATA[id <&> "ü"]]></SUPPLIER_ID>
+  <SUPPLIER_NAME><![CDATA[name <&> "ü"]]></SUPPLIER_NAME>
+  <ADDRESS type="type &lt;&amp;&gt; &quot;ü&quot;">
+    <NAME><![CDATA[name <&> "ü"]]></NAME>
+    <NAME2><![CDATA[name2 <&> "ü"]]></NAME2>
+    <NAME3><![CDATA[name3 <&> "ü"]]></NAME3>
+    <CONTACT><![CDATA[contact <&> "ü"]]></CONTACT>
+    <STREET><![CDATA[street <&> "ü"]]></STREET>
+    <ZIP><![CDATA[zip <&> "ü"]]></ZIP>
+    <BOXNO><![CDATA[boxno <&> "ü"]]></BOXNO>
+    <ZIPBOX><![CDATA[zipbox <&> "ü"]]></ZIPBOX>
+    <CITY><![CDATA[city <&> "ü"]]></CITY>
+    <STATE><![CDATA[state <&> "ü"]]></STATE>
+    <COUNTRY><![CDATA[country <&> "ü"]]></COUNTRY>
+    <PHONE><![CDATA[phone <&> "ü"]]></PHONE>
+    <FAX><![CDATA[fax <&> "ü"]]></FAX>
+    <EMAIL><![CDATA[email <&> "ü"]]></EMAIL>
+    <PUBLIC_KEY><![CDATA[publicKey <&> "ü"]]></PUBLIC_KEY>
+    <URL><![CDATA[url <&> "ü"]]></URL>
+    <ADDRESS_REMARKS><![CDATA[addressRemarks <&> "ü"]]></ADDRESS_REMARKS>
+  </ADDRESS>
+  <MIME_INFO>
+    <MIME>
+      <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+      <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+      <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+      <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+      <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+      <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+    </MIME>
+    <MIME>
+      <MIME_TYPE><![CDATA[type <&> "ü"]]></MIME_TYPE>
+      <MIME_SOURCE><![CDATA[source <&> "ü"]]></MIME_SOURCE>
+      <MIME_DESCR><![CDATA[description <&> "ü"]]></MIME_DESCR>
+      <MIME_ALT><![CDATA[alternateDescription <&> "ü"]]></MIME_ALT>
+      <MIME_PURPOSE><![CDATA[purpose <&> "ü"]]></MIME_PURPOSE>
+      <MIME_ORDER><![CDATA[order <&> "ü"]]></MIME_ORDER>
+    </MIME>
+  </MIME_INFO>
+</SUPPLIER>
