@@ -1,10 +1,53 @@
+# Level max, bleeding edge and every rule of the extensions, without a baseline. An exception carries its reason here.
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+    - vendor/spaze/phpstan-disallowed-calls/disallowed-dangerous-calls.neon
+    - vendor/spaze/phpstan-disallowed-calls/disallowed-execution-calls.neon
+    - vendor/spaze/phpstan-disallowed-calls/disallowed-insecure-calls.neon
+    - vendor/spaze/phpstan-disallowed-calls/disallowed-loose-calls.neon
+
 parameters:
     level: max
     phpVersion:
         min: 80300
         max: 80599
     paths:
+        - examples
         - src
         - tests
-includes:
-    - phar://phpstan.phar/conf/bleedingEdge.neon
+        - tools
+    parallel:
+        maximumNumberOfProcesses: 3
+    type_coverage:
+        return: 100
+        param: 100
+        property: 100
+        constant: 100
+    cognitive_complexity:
+        class: 40
+        function: 8
+    ignoreErrors:
+        # old methods have to work until they are removed
+        -
+            identifier: method.deprecated
+            path: tests/*
+        # tests throw what a user could throw, and examples stay short
+        -
+            identifiers:
+                - shipmonk.checkedExceptionInCallable
+                - shipmonk.checkedExceptionInYieldingMethod
+            paths:
+                - examples/*
+                - tests/*
+        # a node of a user, as simple as can be
+        -
+            identifier: shipmonk.publicPropertyNotReadonly
+            path: tests/Unit/NodeBuilderTest.php
+        # the error message for a setter without a type
+        -
+            identifier: typeCoverage.paramTypeCoverage
+            path: tests/Unit/NodeBuilderTest.php
+        # the examples of the README run as a script of their own
+        -
+            identifier: disallowed.function
+            path: tests/Unit/ReadmeTest.php
