@@ -1,5 +1,4 @@
-.idea
-.tmp
-vendor
-composer.phar
-.phpunit.result.cache
+/.idea
+/.phpunit.cache
+/build
+/vendor

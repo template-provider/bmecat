@@ -1,2 +1,21 @@
+* text=auto eol=lf
+
 # written byte for byte by version 1.2.0
 /tests/Fixtures/** -text
+
+# not part of the package
+/.claude export-ignore
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.php-cs-fixer.dist.php export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/composer-dependency-analyser.php export-ignore
+/composer.lock export-ignore
+/infection.json5 export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/rector.php export-ignore
+/renovate.json export-ignore
+/tests export-ignore

@@ -1,25 +1,10 @@
 {
-    "source": {
-        "directories": [
-            "src"
-        ],
-    },
-    "phpUnit": {
-        "customPath": "vendor/bin/phpunit"
-    },
-    "tmpDir": "build/infection/infection-cache",
-    "timeout": 10,
-    "logs": {
-        "text": "build/infection/infection.log",
-        "summary": "build/infection/summary.log",
-        "json": "build/infection/infection-log.json",
-        "perMutator": "build/infection/per-mutator.md",
-        "github": false
-    },
-    "mutators": {
-        "@default": true,
-    },
-    "testFramework":"phpunit",
-    "initialTestsPhpOptions": "-d xdebug.mode=coverage",
-    "testFrameworkOptions": ""
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": { "directories": ["src"] },
+    "minMsi": 95,
+    "minCoveredMsi": 95,
+    "tmpDir": "build/infection",
+    "logs": { "text": "build/infection.log" },
+    "timeout": 30,
+    "mutators": { "@default": true }
 }

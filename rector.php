@@ -1,38 +1,29 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 use Rector\Config\RectorConfig;
-use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitSelfCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
-use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Renaming\Rector\Name\RenameClassRector;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Set\ValueObject\SetList;
-use Rector\Symfony\Set\JMSSetList;
-use Rector\Symfony\Set\SymfonySetList;
 
+// the library supports PHP 8.3 and later: no syntax from newer versions
 return RectorConfig::configure()
-    ->withPaths([
-        __DIR__ . '/src',
-        __DIR__ . '/tests',
-    ])
-    ->withFileExtensions(['php'])
-    ->withSets([
-        LevelSetList::UP_TO_PHP_83,
-        SymfonySetList::ANNOTATIONS_TO_ATTRIBUTES,
-        JMSSetList::ANNOTATIONS_TO_ATTRIBUTES,
-        SetList::TYPE_DECLARATION,
-        PHPUnitSetList::PHPUNIT_100,
-        PHPUnitSetList::PHPUNIT_CODE_QUALITY,
-        PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
-    ])
-    ->withRules([
-        PreferPHPUnitSelfCallRector::class,
-    ])
+    ->withParallel(maxNumberOfProcess: 2)
+    ->withPaths([__DIR__ . '/src', __DIR__ . '/tests'])
+    ->withPhpSets(php83: true)
+    ->withComposerBased(phpunit: true)
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+        privatization: true,
+        phpunitCodeQuality: true,
+    )
+    ->withRules([PreferPHPUnitSelfCallRector::class])
     ->withSkip([
         PreferPHPUnitThisCallRector::class,
-        RenameClassRector::class,
-        AddOverrideAttributeToOverriddenMethodsRector::class,
+        // the order of the properties is the order of the elements, and a promoted property moves to the end
+        ClassPropertyAssignToConstructorPromotionRector::class => [__DIR__ . '/src/TemplateProvider/BMEcat/Node'],
     ]);

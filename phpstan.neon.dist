@@ -1,7 +1,10 @@
-includes:
-	- phar://phpstan.phar/conf/bleedingEdge.neon
 parameters:
     level: max
+    phpVersion:
+        min: 80300
+        max: 80599
     paths:
         - src
         - tests
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
