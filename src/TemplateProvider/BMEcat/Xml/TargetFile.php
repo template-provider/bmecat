@@ -44,7 +44,7 @@ final class TargetFile
 
     public function write(string $text): void
     {
-        if (\strlen($text) !== $this->stream?->fwrite($text)) {
+        if (\strlen($text) !== @$this->stream?->fwrite($text)) {
             throw new WriteException('Cannot write the catalog, the disk may be full.');
         }
     }
