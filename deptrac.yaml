@@ -1,0 +1,40 @@
+# From the bottom to the top: what a layer may use is listed at the end, everything else is a mistake.
+# tools/prove-rules.sh shows that these rules catch one.
+deptrac:
+    paths: [./src]
+    layers:
+        -
+            name: Type
+            collectors: [{ type: classLike, value: ^TemplateProvider\\BMEcat\\Type\\ }]
+        -
+            name: Node
+            collectors: [{ type: classLike, value: ^TemplateProvider\\BMEcat\\Node\\ }]
+        -
+            # what a caller gets if something is wrong
+            name: Report
+            collectors:
+                - { type: classLike, value: ^TemplateProvider\\BMEcat\\Exception\\ }
+                - { type: classLike, value: ^TemplateProvider\\BMEcat\\Validation\\Violation$ }
+        -
+            name: Xml
+            collectors: [{ type: classLike, value: ^TemplateProvider\\BMEcat\\Xml\\ }, { type: classLike, value: ^TemplateProvider\\BMEcat\\OutputFormat$ }]
+        -
+            name: Validation
+            collectors: [{ type: classLike, value: '^TemplateProvider\\BMEcat\\Validation\\(?!Violation$)' }]
+        -
+            name: Entrance
+            collectors: [{ type: classLike, value: '^TemplateProvider\\BMEcat\\(?!OutputFormat$)\w+$' }]
+        -
+            name: XMLWriter
+            collectors: [{ type: classLike, value: ^XMLWriter$ }]
+        -
+            name: Reflection
+            collectors: [{ type: classLike, value: ^Reflection }]
+    ruleset:
+        Type: ~
+        Node: [Type]
+        Report: ~
+        Xml: [Type, Node, Report, XMLWriter]
+        Validation: [Node, Report, Xml]
+        # NodeBuilder looks for the setters; nothing else needs reflection
+        Entrance: [Node, Report, Xml, Validation, Reflection]
