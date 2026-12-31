@@ -11,6 +11,7 @@ use RuntimeException;
 use TemplateProvider\BMEcat\CatalogWriter;
 use TemplateProvider\BMEcat\DocumentBuilder;
 use TemplateProvider\BMEcat\Exception\WriteException;
+use TemplateProvider\BMEcat\Node\ArticleDetails;
 use TemplateProvider\BMEcat\Node\ArticleToCatalogGroupMap;
 use TemplateProvider\BMEcat\Node\Document;
 use TemplateProvider\BMEcat\Node\Header;
@@ -124,7 +125,9 @@ final class CatalogWriterTest extends TestCase
     public function test_the_caller_decides_about_invalid_articles(OutputFormat $format): void
     {
         $catalog = Documents::newCatalog()->getNewCatalog();
-        $articles = [...$catalog->getArticles() ?? [], new NewCatalogArticle('BAD'), new NewCatalogArticle('TOLERATED')];
+        $emptyEan = new NewCatalogArticle('BAD');
+        $emptyEan->setDetail(Documents::node(ArticleDetails::class, ['ean' => '']));
+        $articles = [...$catalog->getArticles() ?? [], $emptyEan, new NewCatalogArticle('TOLERATED')];
         $maps = array_map(self::map(...), ['BAD', 'TOLERATED', 'SCREW-8']);
         $seen = [];
 

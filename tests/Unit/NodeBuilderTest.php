@@ -86,6 +86,14 @@ final class NodeBuilderTest extends TestCase
         yield 'list' => [0];
     }
 
+    public function test_a_setter_that_is_not_public_is_unknown(): void
+    {
+        $node = new class implements NodeInterface {};
+
+        $this->expectException(UnknownKeyException::class);
+        NodeBuilder::fromArray(['secret' => 'a'], $node);
+    }
+
     public function test_a_setter_needs_an_argument(): void
     {
         $node = new class implements NodeInterface {

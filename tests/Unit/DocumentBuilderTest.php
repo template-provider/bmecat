@@ -19,9 +19,11 @@ use TemplateProvider\BMEcat\Node\ArticleDetails;
 use TemplateProvider\BMEcat\Node\ArticleFeature;
 use TemplateProvider\BMEcat\Node\ArticlePrice;
 use TemplateProvider\BMEcat\Node\ArticleStatus;
+use TemplateProvider\BMEcat\Node\CatalogStructure;
 use TemplateProvider\BMEcat\Node\Document;
 use TemplateProvider\BMEcat\Node\FeatureValue;
 use TemplateProvider\BMEcat\Node\Keyword;
+use TemplateProvider\BMEcat\Node\Mime;
 use TemplateProvider\BMEcat\Node\NodeInterface;
 use TemplateProvider\BMEcat\Node\Variants;
 use TemplateProvider\BMEcat\OutputFormat;
@@ -213,6 +215,16 @@ final class DocumentBuilderTest extends TestCase
         $feature->setVariantList($variants);
         self::assertSame(['FNAME', 'VARIANTS'], self::children($feature));
         self::assertStringContainsString('<VORDER>7</VORDER>', self::version1($feature));
+    }
+
+    public function test_spaces_do_not_fill_an_element(): void
+    {
+        $group = Documents::node(CatalogStructure::class, ['group_name' => ' ', 'group_description' => ' ', 'mimes' => [Documents::node(Mime::class, ['source' => ' '])]]);
+        $xml = DocumentBuilder::create()->setDocument($group)->toString();
+
+        self::assertStringContainsString('GROUP_NAME', $xml);
+        self::assertStringNotContainsString('GROUP_DESCRIPTION', $xml);
+        self::assertStringNotContainsString('MIME', $xml);
     }
 
     public function test_an_element_of_your_own_comes_last(): void

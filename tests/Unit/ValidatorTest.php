@@ -92,6 +92,8 @@ final class ValidatorTest extends TestCase
 
         yield 'unknown child' => ['<MIME><MIME_SOURCE>a</MIME_SOURCE><SIZE>1</SIZE></MIME>', ['MIME/SIZE is not part of BMEcat 1.2.']];
 
+        yield 'mistake after an unknown child' => ['<MIME><SIZE>1</SIZE><MIME_SOURCE/></MIME>', ['MIME/SIZE is not part of BMEcat 1.2.', 'MIME/MIME_SOURCE is empty.']];
+
         yield 'missing child' => ['<UNITS/>', ['UNITS/UNIT is missing.']];
 
         yield 'child used twice' => ['<UNIT><UNIT_ID>1</UNIT_ID><UNIT_ID>2</UNIT_ID></UNIT>', ['UNIT/UNIT_ID occurs 2 times, only one is allowed.']];
