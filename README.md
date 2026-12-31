@@ -10,9 +10,20 @@ catalog against the rules of the standard, and it writes catalogs of any size wi
 composer require template-provider/bmecat
 ```
 
-Version 3.0 needs PHP 8.3, 8.4 or 8.5 with the extensions `dom`, `libxml` and `mbstring`.
+Version 3.0 needs PHP 8.3, 8.4 or 8.5 with the extensions `mbstring` and `xmlwriter`. It needs no other package.
 
 ## Usage
+
+The directory [examples](examples) has a runnable script for each of these, with [what it writes](examples/expected):
+
+| Example | Shows |
+|---|---|
+| [small-catalog.php](examples/small-catalog.php) | a complete catalog with groups, features, prices and images |
+| [large-catalog.php](examples/large-catalog.php) | any number of articles with little memory; invalid ones are left out |
+| [price-update.php](examples/price-update.php) | new prices, also for a limited time (`T_UPDATE_PRICES`) |
+| [product-update.php](examples/product-update.php) | new, changed and deleted articles (`T_UPDATE_PRODUCTS`) |
+| [validation.php](examples/validation.php) | where a catalog differs from the standard |
+| [version-1.php](examples/version-1.php) | the output of version 1.x |
 
 Every element of BMEcat is a class in `TemplateProvider\BMEcat\Node` with setters. `NodeBuilder` fills them from an array:
 
@@ -125,9 +136,10 @@ foreach ($builder->validate() as $violation) {
 $builder->assertValid(); // throws an InvalidDocumentException if there is any violation
 ```
 
-Checked are missing, unknown and repeated elements, lengths, numbers, dates, listed values, and in a whole catalog that
-article and group numbers are unique and assignments name existing ones. Of languages, currencies, countries and units
-only the form is checked, not whether the code exists.
+Checked are missing and repeated elements, elements that are left out although they say something (an image without a
+source, a status without a text), lengths, numbers, dates, listed values, and in a whole catalog that article
+and group numbers are unique and assignments name existing ones. Of languages, currencies, countries and units only the
+form is checked, not whether the code exists.
 
 Many receivers have rules of their own, for example the purpose `safety_data_sheet`, which BMEcat 1.2 does not know. Their
 documentation decides.
@@ -135,7 +147,8 @@ documentation decides.
 ### Large catalogs
 
 `CatalogWriter` writes one article after the other. The articles can come from a generator, so only one of them is in
-memory. The file is the same as with `toString()`, and it appears only when it is complete:
+memory. The file is the same as with `toString()`, and it appears only when it is complete. An existing file keeps its
+permissions, and a link stays a link:
 
 ```php
 use TemplateProvider\BMEcat\CatalogWriter;
@@ -160,11 +173,17 @@ $catalog->setArticles(null);
 );
 ```
 
-Without `onInvalidArticle` the articles are not checked. `groupMaps` takes the assignments of articles to groups
-(`ArticleToCatalogGroupMap`) and is read after the articles.
+Without `onInvalidArticle` the articles are not checked. With it, a new catalog also reports article numbers that are used
+twice. `groupMaps` takes the assignments of articles to groups (`ArticleToCatalogGroupMap`) and is read after the
+articles.
 
-An invented catalog with 5000 articles (31.5 MB) needs about 330 MB with `toString()` and 58 MB with `CatalogWriter`, as
-much as one with 1000 articles.
+Measured once with invented articles on a busy machine, so only the proportions say something
+([tools/benchmark.php](tools/benchmark.php) in the repository):
+
+| Articles | File | `toString()` | `CatalogWriter` | `CatalogWriter` with a check |
+|---|---|---|---|---|
+| 5000 | 37 MB | 5 s, 174 MB | 4 s, 58 MB | 7 s, 58 MB |
+| 50000 | 366 MB | 38 s, 1480 MB | 48 s, 57 MB | 80 s, 61 MB |
 
 ## Limits
 
@@ -178,7 +197,8 @@ much as one with 1000 articles.
 
 ### From 1.x to 3.0
 
-There is no version 2. All classes and methods of 1.2 still exist and take the same arguments.
+There is no version 2. All classes of 1.2 still exist, and the methods of the nodes take the same arguments. What
+you may have to change is in section 3.
 
 **1. The output follows the standard now.** Before the switch, let your receiver import a test file. If it relies on the
 old form, keep that with one line:
@@ -196,15 +216,16 @@ What is different in the new form, which is the default:
 | `CATALOG_ID` before `LANGUAGE`, `SUPPLIER` before `BUYER`, `CATALOG_GROUP_SYSTEM` after the articles | in the order of the standard | the same |
 | `CATALOG_SYSTEM_NAME`, `CATALOG_SYSTEM_DESCRIPTION` | `GROUP_SYSTEM_NAME`, `GROUP_SYSTEM_DESCRIPTION` | low: only if it was set up for the wrong name |
 | `4.0` | `4` | low: the same number, and many receivers ask for whole numbers |
-| empty elements such as `<EAN/>`, a `MIME` without `MIME_SOURCE` | left out | medium: check this if an empty element is meant to delete a value at the receiver |
+| empty elements such as `<EAN/>` or with blanks only, a `MIME` without `MIME_SOURCE` | left out | medium: check this if an empty element is meant to delete a value at the receiver |
 | `xsi:noNamespaceSchemaLocation` with the schema of XHTML | gone | none, it had no meaning |
-| elements with `xsi:nil="true"` if you turned on null values | left out | none: these files could not be read, they declared `xsi` twice |
 
 **2. These corrections apply to both forms,** because the old output was unusable or wrong:
 
 | 1.x | 3.0 |
 |---|---|
-| a control character makes the whole file unreadable, a null byte cuts off the text | the character is removed |
+| a control character in a text makes the whole file unreadable; in an attribute it becomes `U+FFFD` | the character is removed |
+| a null byte cuts off the text after it | the null byte is removed |
+| bytes that are not UTF-8 stay in the file | each becomes a question mark |
 | `1.0E-5`, `nan` | `0.00001`; an `InvalidNumberException` |
 | `<TERRITORY><entry>DE</entry></TERRITORY>`, also with agreements, feature groups and templates | `<TERRITORY>DE</TERRITORY>` |
 | `<PRICE_FLAG price_type="…">` | `<PRICE_FLAG type="…">` |
@@ -216,8 +237,20 @@ What is different in the new form, which is the default:
 **3. In your code**
 
 - PHP 8.3 or later is required.
-- `symfony/expression-language` is not installed any more. If you need it for classes of your own, require it yourself and
-  pass your own serializer to `DocumentBuilder`.
+- `jms/serializer` and `symfony/expression-language` are not installed any more. If other code of yours needs them, require
+  them yourself.
+- `DocumentBuilder` has no constructor arguments, no `getSerializer()`, no `getContext()`, and `create()` takes no
+  serializer. PHP ignores additional arguments without a word, so look for them. A class of yours that extends it must not
+  call `parent::__construct()` or use `$serializer` and `$context`.
+- Null values cannot be written any more (`getContext()->setSerializeNull(true)`). Complete documents with them could not
+  be read, because they declared `xsi` twice, and BMEcat does not know them.
+- A class of yours that extends a node is written like that node. Attributes of the serializer on its properties have no
+  effect, so elements of your own are not possible, and values come from the getters.
+- If a class of yours overrides one of these setters, widen its parameter in the same way: `Address`, `ArticlePrice`,
+  `ArticleReference`, `ArticleStatus`, `BuyerId`, `CatalogStructure`, `FeatureTemplate` and `PriceFlag::setType()` and
+  `Mime::setPurpose()` also take an enum, `Supplier::setId()` has a second parameter. Some protected properties have
+  changed: `Supplier::$id`, `Document::$catalog`, `AllowedValueIdRef::$order`, `UpdateProducts::$type`,
+  `UpdatePrices::$type` and those for the namespace in `Document`.
 - A document has one transaction: `setUpdatePrices()` removes the catalog set before. Getters of the others throw a
   `LogicException` instead of an `Error`.
 - `UpdateProducts::setType()` and `UpdatePrices::setType()` are deprecated, because BMEcat has no such type. Use
