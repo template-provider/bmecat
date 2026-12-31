@@ -9,7 +9,7 @@ namespace TemplateProvider\BMEcat\Xml;
  *
  * @internal
  */
-final class Schema
+final readonly class Schema
 {
     /** Only one of these elements may occur; "true" if one is required */
     public const array ALTERNATIVES = [
@@ -31,6 +31,9 @@ final class Schema
         'timezone' => '/^(?:[+-](?:[01]\d|2[0-3]):[0-5]\d|Z)$/D',
         'unit' => '/^[A-Z0-9]{1,3}$/D',
     ];
+
+    /** Attributes that 1.x wrote: BMEcat does not know them, and they named the schema of XHTML */
+    public const array HINTS = ['xmlns:xsi' => true, 'xsi:noNamespaceSchemaLocation' => true];
 
     /** Names in 1.x that BMEcat does not know */
     public const array RENAMED = [
@@ -238,6 +241,7 @@ final class Schema
         'ARTICLE_PRICE_DETAILS/DATETIME' => ['type' => [true, ['valid_start_date', 'valid_end_date']]],
         'ARTICLE_REFERENCE' => ['type' => [true, ['sparepart', 'similar', 'followup', 'mandatory', 'select', 'others', 'accessories', 'diff_orderunit', 'consists_of']], 'quantity' => [false, 'integer']],
         'ARTICLE_STATUS' => ['type' => [true, ['bargain', 'new_article', 'old_article', 'new', 'used', 'refurbished', 'core_article', 'others']]],
+        'BMECAT' => ['version' => [true, ['1.2']]],
         'BUYER_AID' => ['type' => [true, 50]],
         'BUYER_ID' => ['type' => [false, 50]],
         'BUYER/ADDRESS' => ['type' => [true, ['buyer']]],
@@ -260,15 +264,32 @@ final class Schema
         'UNIT' => ['system' => [false, 20]],
     ];
 
-    /**
-     * @template T
-     *
-     * @param array<string, T> $rules
-     *
-     * @return null|T
-     */
-    public static function find(array $rules, string $element, string $parent): mixed
+    public function standardName(string $element): string
     {
-        return $rules[$parent . '/' . $element] ?? $rules[$element] ?? null;
+        return self::RENAMED[$element] ?? $element;
+    }
+
+    /**
+     * @return null|array<string, '*'|'+'|'1'|'?'> null for an element with a text
+     */
+    public function children(string $element, string $parent): ?array
+    {
+        return self::CHILDREN[$parent . '/' . $element] ?? self::CHILDREN[$element] ?? null;
+    }
+
+    /**
+     * @return array<string, array{bool, int|list<string>|string}>
+     */
+    public function attributes(string $element, string $parent): array
+    {
+        return self::ATTRIBUTES[$parent . '/' . $element] ?? self::ATTRIBUTES[$element] ?? [];
+    }
+
+    /**
+     * @return int|list<string>|string see TEXTS
+     */
+    public function rule(string $element): array|int|string
+    {
+        return self::TEXTS[$element];
     }
 }

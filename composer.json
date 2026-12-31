@@ -18,22 +18,28 @@
     "homepage": "https://github.com/template-provider/bmecat",
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
-        "ext-dom": "*",
-        "ext-libxml": "*",
         "ext-mbstring": "*",
-        "jms/serializer": "^3.32"
+        "ext-xmlwriter": "*"
     },
     "require-dev": {
+        "ext-dom": "*",
+        "ext-simplexml": "*",
+        "deptrac/deptrac": "^4.7",
         "ergebnis/composer-normalize": "^2.48",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "infection/infection": "^0.31",
+        "infection/infection": "^0.35",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^12.5",
         "rector/rector": "^2.2",
-        "shipmonk/composer-dependency-analyser": "^1.8"
+        "shipmonk/composer-dependency-analyser": "^1.8",
+        "shipmonk/phpstan-rules": "^4.4",
+        "spaze/phpstan-disallowed-calls": "^4.15",
+        "tomasvotruba/cognitive-complexity": "^1.3",
+        "tomasvotruba/type-coverage": "^2.5"
     },
     "autoload": {
         "psr-4": {
@@ -57,32 +63,57 @@
         "sort-packages": true
     },
     "scripts": {
+        "arch": [
+            "deptrac analyse --config-file=deptrac.yaml --no-progress --no-cache --fail-on-uncovered --report-uncovered"
+        ],
+        "bc": "tools/bc-check.sh",
         "check": [
             "@composer validate --strict",
             "@composer normalize --dry-run",
             "php-cs-fixer check",
-            "phpstan analyse --memory-limit=1G",
+            "@phpstan",
+            "@arch",
             "rector process --dry-run",
             "composer-dependency-analyser",
-            "phpunit"
+            "@test"
+        ],
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "phpunit --coverage-clover=build/clover.xml --coverage-xml=build/coverage --log-junit=build/coverage/junit.xml",
+            "@php tools/coverage-check.php build/clover.xml"
         ],
         "fix": [
             "@composer normalize",
             "rector process",
             "php-cs-fixer fix"
         ],
-        "mutation": "infection --threads=2 --show-mutations",
+        "mutation": [
+            "Composer\\Config::disableProcessTimeout",
+            "infection --threads=2 --no-progress --skip-initial-tests --coverage=build/coverage",
+            "@php tools/mutation-check.php build/infection.json"
+        ],
+        "phpstan": "phpstan analyse --memory-limit=2G",
         "qa": [
             "Composer\\Config::disableProcessTimeout",
             "@check",
+            "tools/prove-rules.sh",
+            "tools/ratchet.sh",
+            "@bc",
+            "@coverage",
             "@mutation",
             "@composer audit --locked --abandoned=report"
-        ]
+        ],
+        "test": "phpunit"
     },
     "scripts-descriptions": {
+        "arch": "Which part of the library may use which other",
+        "bc": "Does the public API still fit to the last release?",
         "check": "Static checks and tests, before every commit",
+        "coverage": "Tests with the line coverage, which has to be complete",
         "fix": "Repairs what the tools can repair on their own",
-        "mutation": "Mutation tests: does a test fail when the code changes?",
-        "qa": "Everything: check, mutation tests and audit"
+        "mutation": "Does a test fail when the code changes? Needs the result of \"coverage\"",
+        "phpstan": "Types, dangerous calls and complexity",
+        "qa": "Everything: check, proof of the architecture rules, coverage, mutation tests and audit",
+        "test": "Tests in random order"
     }
 }

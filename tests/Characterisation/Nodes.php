@@ -85,8 +85,9 @@ final class Nodes
     public static function api(): array
     {
         $api = [];
+        $json = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/1.2.0/api.json'), true, 512, JSON_THROW_ON_ERROR);
 
-        foreach ((array) json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/1.2.0/api.json'), true, 512, JSON_THROW_ON_ERROR) as $class => $methods) {
+        foreach (\is_array($json) ? $json : [] as $class => $methods) {
             $api[(string) $class] = [];
 
             foreach (\is_array($methods) ? $methods : [] as $method => $signature) {

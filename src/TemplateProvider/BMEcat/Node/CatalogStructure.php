@@ -4,52 +4,26 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
 use TemplateProvider\BMEcat\Type\GroupType;
 
-#[Serializer\XmlRoot('CATALOG_STRUCTURE')]
 class CatalogStructure extends AbstractNode
 {
-    #[Serializer\Type('string')]
-    #[Serializer\XmlAttribute]
     protected string $type = 'root';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('GROUP_ID')]
     protected string $groupId = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('GROUP_NAME')]
     protected string $groupName = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('GROUP_DESCRIPTION')]
     protected ?string $groupDescription = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('PARENT_ID')]
     protected string $parentId = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('GROUP_ORDER')]
     protected ?string $groupOrder = null;
 
     /** @var null|array<Mime> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('MIME_INFO')]
-    #[Serializer\Type('array<' . Mime::class . '>')]
-    #[Serializer\XmlList(entry: 'MIME')]
     protected ?array $mimes = null;
 
     /** @var null|array<Keyword> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . Keyword::class . '>')]
-    #[Serializer\XmlList(entry: 'KEYWORD', inline: true)]
     protected ?array $keywords = null;
 
     public function getType(): string

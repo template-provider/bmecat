@@ -4,39 +4,21 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('T_NEW_CATALOG')]
 class NewCatalog extends AbstractNode
 {
     /** @var null|array<FeatureSystem> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . FeatureSystem::class . '>')]
-    #[Serializer\XmlList(entry: 'FEATURE_SYSTEM', inline: true)]
     protected ?array $featuresSystems = null;
 
     /** @var null|array<ClassificationSystem> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ClassificationSystem::class . '>')]
-    #[Serializer\XmlList(entry: 'CLASSIFICATION_SYSTEM', inline: true)]
     protected ?array $classificationSystems = null;
 
     /** @var null|array<NewCatalogArticle> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . NewCatalogArticle::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE', inline: true)]
     protected ?array $articles = null;
 
     /** @var null|array<CatalogGroupSystem> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . CatalogGroupSystem::class . '>')]
-    #[Serializer\XmlList(entry: 'CATALOG_GROUP_SYSTEM', inline: true)]
     protected ?array $catalogGroupSystems = null;
 
     /** @var null|array<ArticleToCatalogGroupMap> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticleToCatalogGroupMap::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_TO_CATALOGGROUP_MAP', inline: true)]
     protected ?array $articleToCatalogGroups = null;
 
     /**

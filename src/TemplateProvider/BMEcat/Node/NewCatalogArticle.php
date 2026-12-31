@@ -4,57 +4,30 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('ARTICLE')]
 class NewCatalogArticle extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('ARTICLE_DETAILS')]
-    #[Serializer\Type(ArticleDetails::class)]
     protected ArticleDetails $detail;
 
     /** @var null|array<ArticleFeatures> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticleFeatures::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_FEATURES', inline: true)]
     protected ?array $features = null;
 
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('ARTICLE_ORDER_DETAILS')]
-    #[Serializer\Type(ArticleOrderDetails::class)]
     protected ArticleOrderDetails $orderDetails;
 
     /** @var array<ArticlePrice> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('ARTICLE_PRICE_DETAILS')]
-    #[Serializer\Type('array<' . ArticlePrice::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_PRICE')]
     protected array $prices = [];
 
     /** @var null|array<ArticlePriceDetail> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticlePriceDetail::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_PRICE_DETAILS', inline: true)]
     protected ?array $priceDetails = null;
 
     /** @var null|array<Mime> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('MIME_INFO')]
-    #[Serializer\Type('array<' . Mime::class . '>')]
-    #[Serializer\XmlList(entry: 'MIME')]
     protected ?array $mimes = null;
 
     /** @var null|array<ArticleReference> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticleReference::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_REFERENCE', inline: true)]
     protected ?array $articleReferences = null;
 
-    public function __construct(#[Serializer\Expose]
-        #[Serializer\Type('string')]
-        #[Serializer\SerializedName('SUPPLIER_AID')]
-        protected string $id) {}
+    public function __construct(
+        protected string $id
+    ) {}
 
     public function getId(): string
     {
@@ -64,6 +37,16 @@ class NewCatalogArticle extends AbstractNode
     public function setId(string $id): void
     {
         $this->id = $id;
+    }
+
+    public function hasDetail(): bool
+    {
+        return isset($this->detail);
+    }
+
+    public function hasOrderDetails(): bool
+    {
+        return isset($this->orderDetails);
     }
 
     public function getDetail(): ArticleDetails

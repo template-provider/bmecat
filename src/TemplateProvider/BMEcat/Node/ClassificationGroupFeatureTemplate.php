@@ -4,39 +4,18 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('CLASSIFICATION_GROUP_FEATURE_TEMPLATE')]
 class ClassificationGroupFeatureTemplate extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FT_IDREF')]
     protected string $idRef = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('bool')]
-    #[Serializer\SerializedName('FT_MANDATORY')]
     protected bool $mandatory = false;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FT_DATATYPE')]
     protected string $dataType = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FT_UNIT')]
     protected ?string $unit = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('int')]
-    #[Serializer\SerializedName('FT_ORDER')]
     protected ?int $order = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type(FeatureAllowedValues::class)]
-    #[Serializer\SerializedName('FT_ALLOWED_VALUES')]
     protected ?FeatureAllowedValues $featureAllowedValues = null;
 
     public function getIdRef(): string

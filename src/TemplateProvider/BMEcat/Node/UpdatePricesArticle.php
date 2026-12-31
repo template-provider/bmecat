@@ -4,28 +4,20 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('ARTICLE')]
 class UpdatePricesArticle extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('SUPPLIER_AID')]
     protected string $id;
 
     /** @var array<ArticlePrice> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('ARTICLE_PRICE_DETAILS')]
-    #[Serializer\Type('array<' . ArticlePrice::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_PRICE')]
     protected array $prices = [];
 
     /** @var null|array<ArticlePriceDetail> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticlePriceDetail::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_PRICE_DETAILS', inline: true)]
     protected ?array $priceDetails = null;
+
+    public function hasId(): bool
+    {
+        return isset($this->id);
+    }
 
     public function getId(): string
     {

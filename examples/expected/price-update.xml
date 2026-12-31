@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BMECAT xmlns="http://www.bmecat.org/bmecat/1.2/bmecat_update_prices" version="1.2">
+  <HEADER>
+    <CATALOG>
+      <LANGUAGE><![CDATA[eng]]></LANGUAGE>
+      <CATALOG_ID><![CDATA[SCREWS]]></CATALOG_ID>
+      <CATALOG_VERSION><![CDATA[1.0]]></CATALOG_VERSION>
+    </CATALOG>
+    <SUPPLIER>
+      <SUPPLIER_NAME><![CDATA[Example Ltd.]]></SUPPLIER_NAME>
+    </SUPPLIER>
+  </HEADER>
+  <T_UPDATE_PRICES prev_version="1">
+    <ARTICLE>
+      <SUPPLIER_AID><![CDATA[SCREW-8]]></SUPPLIER_AID>
+      <ARTICLE_PRICE_DETAILS>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.38</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+        </ARTICLE_PRICE>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.33</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+          <LOWER_BOUND>100</LOWER_BOUND>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+      <ARTICLE_PRICE_DETAILS>
+        <DATETIME type="valid_start_date">
+          <DATE><![CDATA[2027-03-01]]></DATE>
+        </DATETIME>
+        <DATETIME type="valid_end_date">
+          <DATE><![CDATA[2027-03-31]]></DATE>
+        </DATETIME>
+        <ARTICLE_PRICE price_type="net_customer">
+          <PRICE_AMOUNT>0.29</PRICE_AMOUNT>
+          <PRICE_CURRENCY><![CDATA[EUR]]></PRICE_CURRENCY>
+        </ARTICLE_PRICE>
+      </ARTICLE_PRICE_DETAILS>
+    </ARTICLE>
+  </T_UPDATE_PRICES>
+</BMECAT>

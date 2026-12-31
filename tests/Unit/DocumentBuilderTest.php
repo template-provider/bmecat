@@ -7,10 +7,11 @@ namespace TemplateProvider\BMEcat\Tests\Unit;
 use Closure;
 use DOMDocument;
 use DOMElement;
-use JMS\Serializer\SerializationContext;
-use JMS\Serializer\SerializerBuilder;
+use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Random\Engine\Xoshiro256StarStar;
+use Random\Randomizer;
 use TemplateProvider\BMEcat\DocumentBuilder;
 use TemplateProvider\BMEcat\Exception\InvalidDocumentException;
 use TemplateProvider\BMEcat\Exception\InvalidNumberException;
@@ -44,20 +45,6 @@ final class DocumentBuilderTest extends TestCase
     }
 
     /**
-     * @param Closure(): Document $document
-     */
-    #[DataProvider('documents')]
-    public function test_a_serializer_from_outside_gives_the_same_result(string $file, Closure $document): void
-    {
-        $builder = DocumentBuilder::create(SerializerBuilder::create()->build());
-        $expected = str_replace("\r", '', (string) file_get_contents(__DIR__ . '/../Fixtures/Standard/' . $file));
-        $expected = str_replace('0.00001', '1.0E-5', $expected);
-
-        self::assertXmlStringEqualsXmlString($expected, $builder->setDocument($document())->toString());
-        self::assertStringContainsString("\n  <HEADER>\n    <GENERATOR_INFO>", $builder->toString());
-    }
-
-    /**
      * @return iterable<string, array{string, Closure(): Document}>
      */
     public static function documents(): iterable
@@ -69,14 +56,6 @@ final class DocumentBuilderTest extends TestCase
         yield 'update of prices' => ['update-prices.xml', Documents::updatePrices(...)];
 
         yield 'shop with incomplete data' => ['shop.xml', Catalogs::shop(...)];
-    }
-
-    public function test_null_values_are_not_part_of_the_standard_format(): void
-    {
-        $builder = new DocumentBuilder(null, SerializationContext::create()->setSerializeNull(true));
-
-        self::assertStringEqualsFile(__DIR__ . '/../Fixtures/Standard/new-catalog.xml', $builder->setDocument(Documents::newCatalog())->toString());
-        self::assertTrue($builder->getContext()->shouldSerializeNull());
     }
 
     #[DataProvider('texts')]
@@ -100,6 +79,12 @@ final class DocumentBuilderTest extends TestCase
 
         yield 'end of a CDATA section' => ['a]]>b', 'a]]>b'];
 
+        yield 'two ends of a CDATA section' => [']]>]]>', ']]>]]>'];
+
+        yield 'surrogate' => ["a\xED\xA0\x80b", 'a???b'];
+
+        yield 'cut in the middle of a character' => [substr('Käse', 0, 2), 'K?'];
+
         yield 'control characters' => ["a\x0B\x1F\x08b\tc\nd", "ab\tc\nd"];
 
         yield 'null byte' => ["before\0after", 'beforeafter'];
@@ -111,6 +96,31 @@ final class DocumentBuilderTest extends TestCase
         yield 'not UTF-8' => ["K\xE4se", 'K?se'];
 
         yield 'emoji' => ['😀', '😀'];
+    }
+
+    /**
+     * The same texts in every run.
+     */
+    public function test_odd_texts_give_readable_xml(): void
+    {
+        $random = new Randomizer(new Xoshiro256StarStar(20030509));
+        $parts = [']]>', ']]', '>', '<![CDATA[', '&', '<', '"', "'", "\0", "\x0B", "\t", "\n", 'ü', "\xC3", "\u{FFFF}", '😀', ' ', '--', '?>', 'a'];
+
+        for ($i = 0; $i < 500; ++$i) {
+            $text = '';
+
+            for ($length = $random->getInt(1, 12); 0 < $length; --$length) {
+                $text .= $parts[$random->getInt(0, \count($parts) - 1)];
+            }
+
+            // what is left when the characters without a place in XML are gone
+            $expected = str_replace(["\0", "\x0B", "\u{FFFF}"], '', mb_scrub($text, 'UTF-8'));
+            $status = Documents::node(ArticleStatus::class, ['type' => $text, 'value' => $text]);
+            $element = self::read($status)->documentElement;
+
+            self::assertSame($expected, $element?->textContent, bin2hex($text));
+            self::assertSame($expected, $element->getAttribute('type'), bin2hex($text));
+        }
     }
 
     #[DataProvider('numbers')]
@@ -151,7 +161,7 @@ final class DocumentBuilderTest extends TestCase
         $price = new ArticlePrice();
         $price->setPrice(1.0E+15);
 
-        self::assertStringContainsString('>1000000000000000.0<', DocumentBuilder::create(null, OutputFormat::Version1)->setDocument($price)->toString());
+        self::assertStringContainsString('>1000000000000000.0<', DocumentBuilder::create()->setFormat(OutputFormat::Version1)->setDocument($price)->toString());
     }
 
     #[DataProvider('impossible_numbers')]
@@ -183,18 +193,6 @@ final class DocumentBuilderTest extends TestCase
         self::assertSame($builder->toString(), $builder->toString());
     }
 
-    public function test_the_settings_of_the_context_can_change_later(): void
-    {
-        $details = new ArticleDetails();
-        $details->setDescriptionShort('Screw');
-
-        $builder = DocumentBuilder::create(null, OutputFormat::Version1)->setDocument($details);
-        self::assertStringNotContainsString('EAN', $builder->toString());
-
-        $builder->getContext()->setSerializeNull(true);
-        self::assertStringContainsString('<EAN xsi:nil="true"/>', $builder->toString());
-    }
-
     public function test_variants_take_the_place_of_the_value(): void
     {
         $value = new FeatureValue();
@@ -217,6 +215,30 @@ final class DocumentBuilderTest extends TestCase
         self::assertStringContainsString('<VORDER>7</VORDER>', self::version1($feature));
     }
 
+    /**
+     * Such a text was allowed in 1.x, although BMEcat wants elements in VARIANTS.
+     */
+    public function test_a_text_as_variants_stays(): void
+    {
+        $feature = Documents::node(ArticleFeature::class, ['name' => 'Size', 'variants' => 'M6']);
+        $builder = DocumentBuilder::create()->setDocument($feature);
+
+        self::assertStringContainsString('<VARIANTS><![CDATA[M6]]></VARIANTS>', $builder->toString());
+        self::assertCount(2, $builder->validate());
+
+        $feature->setVariants('0');
+        self::assertStringContainsString('<VARIANTS><![CDATA[0]]></VARIANTS>', self::version1($feature));
+    }
+
+    public function test_a_node_that_bmecat_does_not_know(): void
+    {
+        $node = new class implements NodeInterface {};
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('BMEcat has no element for ' . $node::class . '.');
+        DocumentBuilder::create()->setDocument($node)->toString();
+    }
+
     public function test_spaces_do_not_fill_an_element(): void
     {
         $group = Documents::node(CatalogStructure::class, ['group_name' => ' ', 'group_description' => ' ', 'mimes' => [Documents::node(Mime::class, ['source' => ' '])]]);
@@ -227,15 +249,6 @@ final class DocumentBuilderTest extends TestCase
         self::assertStringNotContainsString('MIME', $xml);
     }
 
-    public function test_an_element_of_your_own_comes_last(): void
-    {
-        $node = new ExtendedDetails();
-        $node->setDescriptionShort('Screw');
-        $node->setRemarks('None');
-
-        self::assertStringContainsString("<REMARKS><![CDATA[None]]></REMARKS>\n  <EXTRA><![CDATA[own]]></EXTRA>\n", DocumentBuilder::create()->setDocument($node)->toString());
-    }
-
     public function test_a_document_is_required(): void
     {
         $this->expectException(MissingDocumentException::class);
@@ -244,23 +257,13 @@ final class DocumentBuilderTest extends TestCase
 
     public function test_it_gives_back_what_it_got(): void
     {
-        $serializer = SerializerBuilder::create()->build();
-        $context = SerializationContext::create();
         $document = new Keyword();
-        $builder = (new DocumentBuilder($serializer, $context))->setFormat(OutputFormat::Version1)->setDocument($document);
+        $builder = DocumentBuilder::create()->setFormat(OutputFormat::Version1)->setDocument($document);
 
-        self::assertSame($serializer, $builder->getSerializer());
-        self::assertSame($context, $builder->getContext());
         self::assertSame($document, $builder->getDocument());
         self::assertSame(OutputFormat::Version1, $builder->getFormat());
         self::assertSame(OutputFormat::Standard, DocumentBuilder::create()->getFormat());
         self::assertNull(DocumentBuilder::create()->getDocument());
-        self::assertSame($serializer, DocumentBuilder::create($serializer)->getSerializer());
-    }
-
-    public function test_its_serializer_still_knows_json(): void
-    {
-        self::assertSame('{"value":"screw"}', DocumentBuilder::create()->getSerializer()->serialize(Documents::node(Keyword::class, ['value' => 'screw']), 'json'));
     }
 
     public function test_a_valid_document_passes(): void
@@ -321,6 +324,6 @@ final class DocumentBuilderTest extends TestCase
 
     private static function version1(NodeInterface $node): string
     {
-        return DocumentBuilder::create(null, OutputFormat::Version1)->setDocument($node)->toString();
+        return DocumentBuilder::create()->setFormat(OutputFormat::Version1)->setDocument($node)->toString();
     }
 }

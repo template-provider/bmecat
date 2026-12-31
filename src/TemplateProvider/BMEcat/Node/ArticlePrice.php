@@ -4,48 +4,23 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
 use TemplateProvider\BMEcat\Type\PriceType;
 
-#[Serializer\XmlRoot('ARTICLE_PRICE')]
 class ArticlePrice extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('price_type')]
-    #[Serializer\XmlAttribute]
     protected string $type = 'gros_list';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('PRICE_AMOUNT')]
-    #[Serializer\XmlElement(cdata: false)]
     protected ?float $price = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('PRICE_CURRENCY')]
     protected ?string $currency = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('TAX')]
     protected ?float $tax = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('PRICE_FACTOR')]
     protected ?float $priceFactor = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('LOWER_BOUND')]
     protected ?float $lowerBound = null;
 
     /** @var null|array<Territory> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . Territory::class . '>')]
-    #[Serializer\XmlList(entry: 'TERRITORY', inline: true)]
     protected ?array $territories = null;
 
     public function getType(): string

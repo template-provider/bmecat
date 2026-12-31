@@ -4,31 +4,15 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('ARTICLE_FEATURES')]
 class ArticleFeatures extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('REFERENCE_FEATURE_SYSTEM_NAME')]
     protected ?string $referenceFeatureSystemName = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('REFERENCE_FEATURE_GROUP_NAME')]
     protected ?string $referenceFeatureGroupName = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('REFERENCE_FEATURE_GROUP_ID')]
     protected ?string $referenceFeatureGroupId = null;
 
     /** @var null|array<ArticleFeature> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('FEATURE')]
-    #[Serializer\Type('array<' . ArticleFeature::class . '>')]
-    #[Serializer\XmlList(entry: 'FEATURE', inline: true)]
     protected ?array $features = null;
 
     public function getReferenceFeatureSystemName(): ?string

@@ -18,6 +18,7 @@ use TemplateProvider\BMEcat\Node\Header;
 use TemplateProvider\BMEcat\Node\NewCatalog;
 use TemplateProvider\BMEcat\Node\NewCatalogArticle;
 use TemplateProvider\BMEcat\Node\NodeInterface;
+use TemplateProvider\BMEcat\Node\UpdatePricesArticle;
 use TemplateProvider\BMEcat\OutputFormat;
 use TemplateProvider\BMEcat\Tests\Characterisation\Catalogs;
 use TemplateProvider\BMEcat\Tests\Documents;
@@ -50,7 +51,7 @@ final class CatalogWriterTest extends TestCase
     #[DataProvider('formats')]
     public function test_it_writes_the_same_as_the_builder(OutputFormat $format): void
     {
-        $builder = DocumentBuilder::create(null, $format);
+        $builder = DocumentBuilder::create()->setFormat($format);
 
         foreach ([Catalogs::shop(), Documents::newCatalog()] as $document) {
             $expected = $builder->setDocument($document)->toString();
@@ -131,7 +132,7 @@ final class CatalogWriterTest extends TestCase
         $maps = array_map(self::map(...), ['BAD', 'TOLERATED', 'SCREW-8']);
         $seen = [];
 
-        (new CatalogWriter(DocumentBuilder::create(null, $format)))->write($this->file, self::emptyCatalog(), $articles, $maps, static function (NodeInterface $article, array $violations) use (&$seen): bool {
+        (new CatalogWriter(DocumentBuilder::create()->setFormat($format)))->write($this->file, self::emptyCatalog(), $articles, $maps, static function (NodeInterface $article, array $violations) use (&$seen): bool {
             self::assertInstanceOf(NewCatalogArticle::class, $article);
             self::assertContainsOnlyInstancesOf(Violation::class, $violations);
             $seen[$article->getId()] = \count($violations);
@@ -165,6 +166,114 @@ final class CatalogWriterTest extends TestCase
 
         self::assertStringEqualsFile($this->file, 'yesterday');
         self::assertSame([$this->file], glob($this->directory . '/*'));
+    }
+
+    public function test_a_file_keeps_its_permissions(): void
+    {
+        file_put_contents($this->file, 'yesterday');
+        chmod($this->file, 0o640);
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, self::emptyCatalog(), []);
+        clearstatcache();
+
+        self::assertSame(0o640, (int) fileperms($this->file) & 0o7777);
+        self::assertStringNotEqualsFile($this->file, 'yesterday');
+    }
+
+    public function test_a_link_stays_a_link(): void
+    {
+        mkdir($this->directory . '/target');
+        $target = $this->directory . '/target/catalog.xml';
+        file_put_contents($target, 'yesterday');
+        symlink('target/catalog.xml', $this->file);
+
+        try {
+            (new CatalogWriter(new DocumentBuilder()))->write($this->file, self::emptyCatalog(), []);
+
+            self::assertTrue(is_link($this->file));
+            self::assertStringNotEqualsFile($target, 'yesterday');
+        } finally {
+            unlink($target);
+            rmdir($this->directory . '/target');
+        }
+    }
+
+    public function test_a_link_to_nothing(): void
+    {
+        symlink('missing/catalog.xml', $this->file);
+
+        $this->expectException(WriteException::class);
+        $this->expectExceptionMessage('The link ' . $this->file . ' points to nothing.');
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, self::emptyCatalog(), []);
+    }
+
+    public function test_an_empty_catalog_is_the_same_as_that_of_the_builder(): void
+    {
+        foreach (OutputFormat::cases() as $format) {
+            $builder = DocumentBuilder::create()->setFormat($format)->setDocument(self::emptyCatalog());
+            (new CatalogWriter($builder))->write($this->file, self::emptyCatalog(), []);
+
+            self::assertStringEqualsFile($this->file, $builder->toString());
+            self::assertStringContainsString('  <T_NEW_CATALOG/>', $builder->toString());
+        }
+    }
+
+    public function test_numbers_that_are_used_twice(): void
+    {
+        [$valid] = Documents::newCatalog()->getNewCatalog()->getArticles() ?? [];
+        $document = self::emptyCatalog();
+        $document->getNewCatalog()->setArticles([new NewCatalogArticle('FIRST')]);
+        $seen = [];
+        $articles = [new NewCatalogArticle('SCREW-8'), $valid, new NewCatalogArticle('SCREW-8'), $valid, new NewCatalogArticle('FIRST')];
+
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, $document, $articles, [self::map('SCREW-8'), self::map('FIRST')], static function (NodeInterface $article, array $violations) use (&$seen): bool {
+            $seen[] = array_map(strval(...), $violations);
+
+            return false;
+        });
+        $xml = (string) file_get_contents($this->file);
+
+        self::assertSame([3, 4, 1, 4], array_map(\count(...), $seen));
+        self::assertSame(['Article "SCREW-8": ARTICLE/SUPPLIER_AID is used twice: "SCREW-8".'], $seen[2]);
+        self::assertSame(2, substr_count($xml, '<ARTICLE>'));
+        self::assertStringContainsString('<ART_ID><![CDATA[SCREW-8]]>', $xml);
+        self::assertStringContainsString('<ART_ID><![CDATA[FIRST]]>', $xml);
+    }
+
+    public function test_an_update_may_name_an_article_twice(): void
+    {
+        $document = Documents::updatePrices();
+        $articles = $document->getUpdatePrices()->getArticles() ?? [];
+
+        $this->expectNotToPerformAssertions();
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, $document, $articles, [], static fn (): never => throw new RuntimeException('It is valid.'));
+    }
+
+    public function test_an_article_without_a_number(): void
+    {
+        $document = Documents::updatePrices();
+        $seen = [];
+        (new CatalogWriter(new DocumentBuilder()))->write($this->file, $document, [new UpdatePricesArticle()], [], static function (NodeInterface $article, array $violations) use (&$seen): bool {
+            $seen = $violations;
+
+            return false;
+        });
+
+        self::assertSame(['Article "": ARTICLE/SUPPLIER_AID is missing.', 'Article "": ARTICLE/ARTICLE_PRICE_DETAILS is missing.'], array_map(strval(...), $seen));
+    }
+
+    public function test_a_full_disk_keeps_the_old_file(): void
+    {
+        stream_wrapper_register('fulldisk', FullDisk::class);
+
+        try {
+            (new CatalogWriter(new DocumentBuilder()))->write('fulldisk://catalog.xml', self::emptyCatalog(), []);
+            self::fail('No exception.');
+        } catch (WriteException $e) {
+            self::assertSame('Cannot write the catalog, the disk may be full.', $e->getMessage());
+            self::assertSame(['unlink'], FullDisk::$calls);
+        } finally {
+            stream_wrapper_unregister('fulldisk');
+        }
     }
 
     public function test_a_document_needs_a_transaction(): void

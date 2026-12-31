@@ -4,7 +4,6 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Tests\Characterisation;
 
-use JMS\Serializer\SerializationContext;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TemplateProvider\BMEcat\DocumentBuilder;
@@ -25,7 +24,6 @@ final class OutputTest extends TestCase
     {
         self::assertMatches($name . '.txt', implode("\n", [
             '# empty', self::serialize(static fn (): NodeInterface => Nodes::empty($name)),
-            '# empty, with null values', self::serialize(static fn (): NodeInterface => Nodes::empty($name), true),
             '# every setter used', self::serialize(static fn (): NodeInterface => Nodes::full($name)),
         ]));
     }
@@ -45,32 +43,35 @@ final class OutputTest extends TestCase
         self::assertMatches('catalog.xml', self::serialize(Catalogs::shop(...)));
     }
 
-    public function test_a_catalog_with_null_values_has_the_same_output(): void
-    {
-        self::assertMatches('catalog-with-null-values.xml', self::serialize(Catalogs::shop(...), true));
-    }
-
     private static function assertMatches(string $file, string $actual): void
     {
         $old = __DIR__ . '/../Fixtures/1.2.0/' . $file;
         $new = __DIR__ . '/../Fixtures/3.0.0/' . $file;
 
         if (!is_file($new)) {
-            self::assertStringEqualsFile($old, $actual);
+            self::assertSame(self::read($old), $actual);
 
             return;
         }
 
-        self::assertStringEqualsFile($new, $actual);
-        self::assertStringNotEqualsFile($old, $actual, 'Fixtures/3.0.0/' . $file . ' is not needed.');
+        self::assertSame(self::read($new), $actual);
+        self::assertNotSame(self::read($old), $actual, 'Fixtures/3.0.0/' . $file . ' is not needed.');
+    }
+
+    /**
+     * Without the part about null values, which could only be written with a setting of the serializer.
+     */
+    private static function read(string $file): string
+    {
+        return (string) preg_replace('/^# empty, with null values\n.*?(?=^# )/ms', '', (string) file_get_contents($file));
     }
 
     /**
      * @param callable(): NodeInterface $node
      */
-    private static function serialize(callable $node, bool $nullValues = false): string
+    private static function serialize(callable $node): string
     {
-        $builder = (new DocumentBuilder(null, SerializationContext::create()->setSerializeNull($nullValues)))->setFormat(OutputFormat::Version1);
+        $builder = DocumentBuilder::create()->setFormat(OutputFormat::Version1);
 
         try {
             return $builder->setDocument($node())->toString();

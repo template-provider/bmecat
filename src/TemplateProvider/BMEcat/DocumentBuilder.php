@@ -4,67 +4,26 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat;
 
-use JMS\Serializer\SerializationContext;
-use JMS\Serializer\Serializer;
-use JMS\Serializer\SerializerBuilder;
 use TemplateProvider\BMEcat\Exception\InvalidDocumentException;
+use TemplateProvider\BMEcat\Exception\InvalidNumberException;
 use TemplateProvider\BMEcat\Exception\MissingDocumentException;
+use TemplateProvider\BMEcat\Node\Document;
 use TemplateProvider\BMEcat\Node\NodeInterface;
 use TemplateProvider\BMEcat\Validation\Validator;
 use TemplateProvider\BMEcat\Validation\Violation;
-use TemplateProvider\BMEcat\Xml\AlternativesStrategy;
+use TemplateProvider\BMEcat\Xml\ElementWriter;
 use TemplateProvider\BMEcat\Xml\Renderer;
-use TemplateProvider\BMEcat\Xml\VisitorFactory;
 
 class DocumentBuilder
 {
-    protected Serializer $serializer;
-
-    protected SerializationContext $context;
-
     protected ?NodeInterface $document = null;
 
     // not an argument of the constructor: containers such as that of Magento cannot pass an enum
     private OutputFormat $format = OutputFormat::Standard;
 
-    private readonly Renderer $renderer;
-
-    /**
-     * @param null|Serializer $serializer your own one writes texts and numbers without the checks of this library
-     */
-    public function __construct(
-        ?Serializer $serializer = null,
-        ?SerializationContext $context = null,
-    ) {
-        $visitors = null;
-
-        if (!$serializer instanceof Serializer) {
-            $visitors = new VisitorFactory();
-            $serializer = SerializerBuilder::create()
-                ->addDefaultSerializationVisitors()
-                ->setSerializationVisitor('xml', $visitors)
-                ->build();
-        }
-
-        $this->serializer = $serializer;
-        $this->context = $context ?? SerializationContext::create();
-        $this->context->addExclusionStrategy(new AlternativesStrategy());
-        $this->renderer = new Renderer($serializer, $visitors);
-    }
-
-    public static function create(?Serializer $serializer = null, OutputFormat $format = OutputFormat::Standard): self
+    public static function create(): self
     {
-        return (new self($serializer))->setFormat($format);
-    }
-
-    public function getSerializer(): Serializer
-    {
-        return $this->serializer;
-    }
-
-    public function getContext(): SerializationContext
-    {
-        return $this->context;
+        return new self();
     }
 
     public function getFormat(): OutputFormat
@@ -94,11 +53,28 @@ class DocumentBuilder
     /**
      * Writes the whole document into one string. For large catalogs there is the CatalogWriter.
      *
+     * @throws InvalidNumberException
      * @throws MissingDocumentException
      */
     public function toString(): string
     {
-        return (string) $this->renderer->render($this->document(), $this->context, $this->format)->ownerDocument?->saveXML();
+        $document = $this->document();
+        $transaction = $document instanceof Document ? $document->getTransaction() : null;
+
+        if ($document instanceof Document && null !== $transaction) {
+            $xml = '';
+
+            foreach ((new CatalogStream($this->format))->pieces($document, $transaction) as $piece) {
+                $xml .= $piece;
+            }
+
+            return $xml;
+        }
+
+        $writer = new ElementWriter();
+        $writer->write((new Renderer($this->format))->render($document));
+
+        return $writer->take();
     }
 
     /**
@@ -106,15 +82,17 @@ class DocumentBuilder
      *
      * @return list<Violation>
      *
+     * @throws InvalidNumberException
      * @throws MissingDocumentException
      */
     public function validate(): array
     {
-        return (new Validator())->validate($this->renderer->render($this->document(), $this->context, OutputFormat::Standard));
+        return (new Validator())->validate($this->document());
     }
 
     /**
      * @throws InvalidDocumentException
+     * @throws InvalidNumberException
      * @throws MissingDocumentException
      */
     public function assertValid(): void
@@ -124,14 +102,6 @@ class DocumentBuilder
         if ([] !== $violations) {
             throw new InvalidDocumentException($violations);
         }
-    }
-
-    /**
-     * @internal for the CatalogWriter
-     */
-    public function getRenderer(): Renderer
-    {
-        return $this->renderer;
     }
 
     private function document(): NodeInterface

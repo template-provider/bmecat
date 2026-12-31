@@ -4,20 +4,16 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('VARIANT')]
 class Variant extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FVALUE')]
     protected string $value;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('SUPPLIER_AID_SUPPLEMENT')]
     protected string $supplierAidSupplement = '';
+
+    public function hasValue(): bool
+    {
+        return isset($this->value);
+    }
 
     public function getValue(): string
     {

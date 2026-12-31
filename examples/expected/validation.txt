@@ -1,0 +1,9 @@
+BMECAT/HEADER/CATALOG/LANGUAGE is "en", which is not a valid language.
+BMECAT/HEADER/SUPPLIER/SUPPLIER_NAME is empty.
+Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_DETAILS/DESCRIPTION_SHORT has 90 characters, 80 are allowed: "A very long name. A very long name. A ve...".
+Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_DETAILS/EAN has 15 characters, 14 are allowed: "400638133393112".
+Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_ORDER_DETAILS/ORDER_UNIT is "piece", which is not a valid unit.
+Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_PRICE_DETAILS/ARTICLE_PRICE/@price_type is "cheap", which is not a valid value.
+Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_PRICE_DETAILS/ARTICLE_PRICE/PRICE_CURRENCY is "Euro", which is not a valid currency.
+
+BMECAT/HEADER/CATALOG/LANGUAGE is "en", which is not a valid language. (and 6 more)

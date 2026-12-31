@@ -4,52 +4,23 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('FEATURE')]
 class ArticleFeature extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FNAME')]
     protected string $name = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('VARIANTS')]
-    #[Serializer\SkipWhenEmpty]
     protected ?string $variants = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Variants::class)]
-    #[Serializer\SerializedName('VARIANTS')]
     protected ?Variants $variantList = null;
 
     /** @var null|array<FeatureValue> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('FVALUE')]
-    #[Serializer\Type('array<' . FeatureValue::class . '>')]
-    #[Serializer\XmlList(entry: 'FVALUE', inline: true)]
     protected ?array $value = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FUNIT')]
     protected ?string $unit = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FORDER')]
     protected ?string $order = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FDESCR')]
     protected ?string $description = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FVALUE_DETAILS')]
     protected ?string $valueDetails = null;
 
     public function getName(): string

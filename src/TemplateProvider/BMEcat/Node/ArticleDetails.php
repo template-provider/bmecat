@@ -4,101 +4,50 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('ARTICLE_DETAILS')]
 class ArticleDetails extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('DESCRIPTION_SHORT')]
     protected string $descriptionShort;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('DESCRIPTION_LONG')]
     protected ?string $descriptionLong = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('EAN')]
     protected ?string $ean = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('SUPPLIER_ALT_AID')]
     protected ?string $supplierAltAid = null;
 
     /** @var null|array<BuyerAid> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . BuyerAid::class . '>')]
-    #[Serializer\XmlList(entry: 'BUYER_AID', inline: true)]
     protected ?array $buyerAids = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MANUFACTURER_AID')]
     protected ?string $manufacturerAid = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MANUFACTURER_NAME')]
     protected ?string $manufacturerName = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MANUFACTURER_TYPE_DESCR')]
     protected ?string $manufacturerTypeDescription = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('ERP_GROUP_BUYER')]
     protected ?string $erpGroupBuyer = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('ERP_GROUP_SUPPLIER')]
     protected ?string $erpGroupSupplier = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('DELIVERY_TIME')]
-    #[Serializer\XmlElement(cdata: false)]
     protected ?float $deliveryTime = null;
 
     /** @var null|array<SpecialTreatmentClass> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . SpecialTreatmentClass::class . '>')]
-    #[Serializer\XmlList(entry: 'SPECIAL_TREATMENT_CLASS', inline: true)]
     protected ?array $specialTreatmentClasses = null;
 
     /** @var null|array<Keyword> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . Keyword::class . '>')]
-    #[Serializer\XmlList(entry: 'KEYWORD', inline: true)]
     protected ?array $keywords = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('REMARKS')]
     protected ?string $remarks = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('SEGMENT')]
     protected ?string $segment = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('int')]
-    #[Serializer\SerializedName('ARTICLE_ORDER')]
-    #[Serializer\XmlElement(cdata: false)]
     protected ?int $articleOrder = null;
 
     /** @var null|array<ArticleStatus> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . ArticleStatus::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE_STATUS', inline: true)]
     protected ?array $articleStatus = null;
+
+    public function hasDescriptionShort(): bool
+    {
+        return isset($this->descriptionShort);
+    }
 
     public function getDescriptionShort(): string
     {

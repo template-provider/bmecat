@@ -4,30 +4,15 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('UNIT')]
 class Unit extends AbstractNode
 {
     /** The name of the unit system, such as SI */
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\XmlAttribute]
     protected ?string $system = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('UNIT_ID')]
     protected string $id = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('UNIT_NAME')]
     protected string $name = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('UNIT_DESCR')]
     protected ?string $description = null;
 
     public function getId(): string

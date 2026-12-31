@@ -4,44 +4,20 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
 use TemplateProvider\BMEcat\Type\MimePurpose;
 
-#[Serializer\XmlRoot('MIME')]
-#[Serializer\ExclusionPolicy('all')]
 class Mime extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_TYPE')]
     protected ?string $type = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_SOURCE')]
     protected string $source = '';
 
-    #[Serializer\Expose]
-    #[Serializer\SkipWhenEmpty]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_DESCR')]
     protected ?string $description = null;
 
-    #[Serializer\Expose]
-    #[Serializer\SkipWhenEmpty]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_ALT')]
     protected ?string $alternateDescription = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_PURPOSE')]
     protected ?string $purpose = null;
 
-    #[Serializer\Expose]
-    #[Serializer\SkipWhenEmpty]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('MIME_ORDER')]
     protected ?string $order = null;
 
     public function getType(): ?string

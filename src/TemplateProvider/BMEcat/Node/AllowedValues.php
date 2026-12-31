@@ -4,15 +4,9 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('ALLOWED_VALUES')]
 class AllowedValues extends AbstractNode
 {
     /** @var array<AllowedValue> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . AllowedValue::class . '>')]
-    #[Serializer\XmlList(entry: 'ALLOWED_VALUE', inline: true)]
     protected array $allowedValues = [];
 
     /**

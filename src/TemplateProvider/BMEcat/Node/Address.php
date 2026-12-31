@@ -4,99 +4,44 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
 use TemplateProvider\BMEcat\Type\AddressType;
 
-#[Serializer\XmlRoot('ADDRESS')]
 class Address extends AbstractNode
 {
-    #[Serializer\Type('string')]
-    #[Serializer\XmlAttribute]
     protected ?string $type = 'buyer';
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('NAME')]
     protected ?string $name = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('NAME2')]
     protected ?string $name2 = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('NAME3')]
     protected ?string $name3 = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('CONTACT')]
     protected ?string $contact = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('STREET')]
     protected ?string $street = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('ZIP')]
     protected ?string $zip = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('BOXNO')]
     protected ?string $boxno = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('ZIPBOX')]
     protected ?string $zipbox = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('CITY')]
     protected ?string $city = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('STATE')]
     protected ?string $state = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('COUNTRY')]
     protected ?string $country = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('PHONE')]
     protected ?string $phone = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('FAX')]
     protected ?string $fax = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('EMAIL')]
     protected ?string $email = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('PUBLIC_KEY')]
     protected ?string $publicKey = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('URL')]
     protected ?string $url = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('ADDRESS_REMARKS')]
     protected ?string $addressRemarks = null;
 
     public function getType(): ?string
@@ -277,22 +222,5 @@ class Address extends AbstractNode
     public function setAddressRemarks(?string $addressRemarks): void
     {
         $this->addressRemarks = $addressRemarks;
-    }
-
-    /**
-     * A copy with another type, unless it is not the default.
-     *
-     * @internal
-     */
-    public function as(AddressType $type): self
-    {
-        if (AddressType::Buyer->value !== $this->type) {
-            return $this;
-        }
-
-        $copy = clone $this;
-        $copy->type = $type->value;
-
-        return $copy;
     }
 }

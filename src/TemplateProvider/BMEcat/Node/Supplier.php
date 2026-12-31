@@ -4,34 +4,17 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-use TemplateProvider\BMEcat\Type\AddressType;
 use TemplateProvider\BMEcat\Type\PartnerIdType;
 
-#[Serializer\XmlRoot('SUPPLIER')]
 class Supplier extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type(SupplierId::class)]
-    #[Serializer\SerializedName('SUPPLIER_ID')]
     protected ?SupplierId $id = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('SUPPLIER_NAME')]
     protected string $name = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Address::class)]
-    #[Serializer\SerializedName('ADDRESS')]
-    #[Serializer\Accessor(getter: 'serializeAddress')]
     protected ?Address $address = null;
 
     /** @var null|array<Mime> */
-    #[Serializer\Expose]
-    #[Serializer\SerializedName('MIME_INFO')]
-    #[Serializer\Type('array<' . Mime::class . '>')]
-    #[Serializer\XmlList(entry: 'MIME')]
     protected ?array $mimes = null;
 
     public function getId(): ?string
@@ -86,13 +69,5 @@ class Supplier extends AbstractNode
     public function setMimes(?array $mimes): void
     {
         $this->mimes = $mimes;
-    }
-
-    /**
-     * @internal the XML needs the type that belongs to this place
-     */
-    public function serializeAddress(): ?Address
-    {
-        return $this->address?->as(AddressType::Supplier);
     }
 }

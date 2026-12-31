@@ -4,35 +4,17 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('HEADER')]
 class Header extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('GENERATOR_INFO')]
     protected ?string $generatorInfo = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Catalog::class)]
-    #[Serializer\SerializedName('CATALOG')]
     protected Catalog $catalog;
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Supplier::class)]
-    #[Serializer\SerializedName('SUPPLIER')]
     protected Supplier $supplier;
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Buyer::class)]
-    #[Serializer\SerializedName('BUYER')]
     protected ?Buyer $buyer = null;
 
     /** @var null|array<Agreement> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . Agreement::class . '>')]
-    #[Serializer\XmlList(entry: 'AGREEMENT', inline: true)]
     protected ?array $agreements = null;
 
     public function getBuyer(): ?Buyer
@@ -74,6 +56,16 @@ class Header extends AbstractNode
     public function setCatalog(Catalog $catalog): void
     {
         $this->catalog = $catalog;
+    }
+
+    public function hasCatalog(): bool
+    {
+        return isset($this->catalog);
+    }
+
+    public function hasSupplier(): bool
+    {
+        return isset($this->supplier);
     }
 
     public function getCatalog(): Catalog

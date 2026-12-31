@@ -4,21 +4,11 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('T_UPDATE_PRICES')]
 class UpdatePrices extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type('int')]
-    #[Serializer\SerializedName('prev_version')]
-    #[Serializer\XmlAttribute]
     protected int $previousVersion = 0;
 
     /** @var null|array<UpdatePricesArticle> */
-    #[Serializer\Expose]
-    #[Serializer\Type('array<' . UpdatePricesArticle::class . '>')]
-    #[Serializer\XmlList(entry: 'ARTICLE', inline: true)]
     protected ?array $articles = null;
 
     /**

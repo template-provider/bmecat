@@ -4,24 +4,12 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Node;
 
-use JMS\Serializer\Annotation as Serializer;
-
-#[Serializer\XmlRoot('BUYER')]
 class Buyer extends AbstractNode
 {
-    #[Serializer\Expose]
-    #[Serializer\Type(BuyerId::class)]
-    #[Serializer\SerializedName('BUYER_ID')]
     protected ?BuyerId $id = null;
 
-    #[Serializer\Expose]
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('BUYER_NAME')]
     protected string $name = '';
 
-    #[Serializer\Expose]
-    #[Serializer\Type(Address::class)]
-    #[Serializer\SerializedName('ADDRESS')]
     protected ?Address $address = null;
 
     public function getId(): ?BuyerId

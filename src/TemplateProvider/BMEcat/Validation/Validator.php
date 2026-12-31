@@ -4,11 +4,14 @@ declare(strict_types = 1);
 
 namespace TemplateProvider\BMEcat\Validation;
 
-use DOMElement;
+use TemplateProvider\BMEcat\Node\NodeInterface;
+use TemplateProvider\BMEcat\Xml\Element;
+use TemplateProvider\BMEcat\Xml\NodeMapper;
 use TemplateProvider\BMEcat\Xml\Schema;
+use TemplateProvider\BMEcat\Xml\StandardForm;
 
 /**
- * Compares elements with the rules of BMEcat 1.2. The normalizer has already taken care of their order.
+ * Compares nodes with the rules of BMEcat 1.2, in the form in which they are written by default.
  *
  * @internal
  */
@@ -19,40 +22,52 @@ final class Validator
 
     private ?string $supplierAid = null;
 
+    public function __construct(private readonly Schema $schema = new Schema()) {}
+
     /**
-     * @param string $parent the name of the element that $element belongs into
+     * @param string $parent the name of the element that $node belongs into
      *
      * @return list<Violation>
      */
-    public function validate(DOMElement $element, string $parent = ''): array
+    public function validate(NodeInterface $node, string $parent = ''): array
+    {
+        return $this->validateElement((new StandardForm(keepIncomplete: true))->convert((new NodeMapper())->map($node), $parent), $parent);
+    }
+
+    /**
+     * @param Element $element in the standard form, so with elements of the standard only
+     *
+     * @return list<Violation>
+     */
+    public function validateElement(Element $element, string $parent = ''): array
     {
         $this->violations = [];
         $this->supplierAid = null;
-        $this->check($element, $parent, $element->tagName);
+        $this->check($element, $parent, $element->name);
 
         return $this->violations;
     }
 
-    private function check(DOMElement $element, string $parent, string $path): void
+    private function check(Element $element, string $parent, string $path): void
     {
-        if ('ARTICLE' === $element->tagName) {
-            $this->supplierAid = $this->text($element, 'SUPPLIER_AID');
+        if ('ARTICLE' === $element->name) {
+            $this->supplierAid = $element->textOf('SUPPLIER_AID');
         }
 
         $this->checkAttributes($element, $parent, $path);
-        $rules = Schema::find(Schema::CHILDREN, $element->tagName, $parent);
+        $rules = $this->schema->children($element->name, $parent);
 
         if (null === $rules) {
-            $this->add($path, $this->error($element->textContent, Schema::TEXTS[$element->tagName] ?? null));
+            $this->add($path, $this->error($element->text(), $this->schema->rule($element->name)));
         } else {
             $this->checkChildren($element, $rules, $path);
         }
 
-        if ('T_NEW_CATALOG' === $element->tagName) {
-            $this->checkReferences($element, $path);
+        if ('T_NEW_CATALOG' === $element->name) {
+            array_push($this->violations, ...(new References($element, $path))->check());
         }
 
-        if ('ARTICLE' === $element->tagName) {
+        if ('ARTICLE' === $element->name) {
             $this->supplierAid = null;
         }
     }
@@ -60,21 +75,15 @@ final class Validator
     /**
      * @param array<string, '*'|'+'|'1'|'?'> $rules
      */
-    private function checkChildren(DOMElement $element, array $rules, string $path): void
+    private function checkChildren(Element $element, array $rules, string $path): void
     {
         $count = array_fill_keys(array_keys($rules), 0);
 
-        foreach ($this->children($element) as $child) {
-            $name = $child->tagName;
-
-            if (!isset($rules[$name])) {
-                $this->add($path . '/' . $name, 'is not part of BMEcat 1.2.');
-
-                continue;
-            }
+        foreach ($element->children() as $child) {
+            $name = $child->name;
 
             ++$count[$name];
-            $this->check($child, $element->tagName, $path . '/' . $name);
+            $this->check($child, $element->name, $path . '/' . $name);
         }
 
         foreach ($rules as $name => $occurrence) {
@@ -93,9 +102,9 @@ final class Validator
     /**
      * @param array<string, int> $count
      */
-    private function checkAlternatives(DOMElement $element, array $count, string $path): void
+    private function checkAlternatives(Element $element, array $count, string $path): void
     {
-        [$names, $required] = Schema::ALTERNATIVES[$element->tagName] ?? [[], false];
+        [$names, $required] = Schema::ALTERNATIVES[$element->name] ?? [[], false];
         $used = array_filter($names, static fn (string $name): bool => 0 < $count[$name]);
 
         if (1 < \count($used)) {
@@ -107,11 +116,11 @@ final class Validator
         }
     }
 
-    private function checkAttributes(DOMElement $element, string $parent, string $path): void
+    private function checkAttributes(Element $element, string $parent, string $path): void
     {
-        foreach (Schema::find(Schema::ATTRIBUTES, $element->tagName, $parent) ?? [] as $name => [$required, $rule]) {
-            if ($element->hasAttribute($name)) {
-                $this->add($path . '/@' . $name, $this->error($element->getAttribute($name), $rule));
+        foreach ($this->schema->attributes($element->name, $parent) as $name => [$required, $rule]) {
+            if (isset($element->attributes[$name])) {
+                $this->add($path . '/@' . $name, $this->error($element->attributes[$name], $rule));
             } elseif ($required) {
                 $this->add($path . '/@' . $name, 'is missing.');
             }
@@ -119,95 +128,31 @@ final class Validator
     }
 
     /**
-     * @param null|int|list<string>|string $rule see Schema::TEXTS
+     * @param int|list<string>|string $rule see Schema::TEXTS
      *
      * @return null|string null if there is none
      */
-    private function error(string $text, null|array|int|string $rule): ?string
+    private function error(string $text, array|int|string $rule): ?string
     {
         $length = mb_strlen($text, 'UTF-8');
         $shown = '"' . mb_substr($text, 0, 40, 'UTF-8') . (40 < $length ? '...' : '') . '"';
 
         return match (true) {
-            null === $rule => null,
             '' === trim($text) => 'is empty.',
             \is_int($rule) => $length <= $rule ? null : 'has ' . $length . ' characters, ' . $rule . ' are allowed: ' . $shown . '.',
             \is_array($rule) => \in_array($text, $rule, true) ? null : 'is ' . $shown . ', allowed are ' . implode(', ', $rule) . '.',
-            1 !== preg_match(Schema::PATTERNS[$rule] ?? $rule, $text),
-            'date' === $rule && !checkdate((int) substr($text, 5, 2), (int) substr($text, 8), (int) substr($text, 0, 4)) => 'is ' . $shown . ', which is not a valid ' . (isset(Schema::PATTERNS[$rule]) ? $rule : 'value') . '.',
-            default => null,
+            $this->matches($text, $rule) => null,
+            default => 'is ' . $shown . ', which is not a valid ' . (isset(Schema::PATTERNS[$rule]) ? $rule : 'value') . '.',
         };
     }
 
     /**
-     * Numbers are unique, and an article is only assigned to a group that exists.
+     * @param string $rule a pattern or the name of one in Schema::PATTERNS
      */
-    private function checkReferences(DOMElement $catalog, string $path): void
+    private function matches(string $text, string $rule): bool
     {
-        $articles = [];
-        $groups = [];
-        $maps = [];
-
-        foreach ($this->children($catalog) as $child) {
-            if ('ARTICLE' === $child->tagName) {
-                $this->unique($articles, $this->text($child, 'SUPPLIER_AID'), $path . '/ARTICLE/SUPPLIER_AID');
-            }
-
-            if ('CATALOG_GROUP_SYSTEM' === $child->tagName) {
-                foreach ($this->children($child) as $group) {
-                    if ('CATALOG_STRUCTURE' === $group->tagName) {
-                        $this->unique($groups, $this->text($group, 'GROUP_ID'), $path . '/CATALOG_GROUP_SYSTEM/CATALOG_STRUCTURE/GROUP_ID');
-                    }
-                }
-            }
-
-            if ('ARTICLE_TO_CATALOGGROUP_MAP' === $child->tagName) {
-                $article = $this->text($child, 'ART_ID');
-                $group = $this->text($child, 'CATALOG_GROUP_ID');
-                $this->unique($maps, $article . '" in group "' . $group, $path . '/ARTICLE_TO_CATALOGGROUP_MAP');
-
-                if (!isset($articles[$article])) {
-                    $this->add($path . '/ARTICLE_TO_CATALOGGROUP_MAP/ART_ID', 'is "' . $article . '", which is not an article of this catalog.');
-                }
-
-                if (!isset($groups[$group])) {
-                    $this->add($path . '/ARTICLE_TO_CATALOGGROUP_MAP/CATALOG_GROUP_ID', 'is "' . $group . '", which is not a group of this catalog.');
-                }
-            }
-        }
-    }
-
-    /**
-     * @param array<array-key, true> $known
-     */
-    private function unique(array &$known, string $value, string $path): void
-    {
-        if (isset($known[$value])) {
-            $this->add($path, 'is used twice: "' . $value . '".');
-        }
-
-        $known[$value] = true;
-    }
-
-    private function text(DOMElement $element, string $name): string
-    {
-        foreach ($this->children($element) as $child) {
-            if ($name === $child->tagName) {
-                return $child->textContent;
-            }
-        }
-
-        return '';
-    }
-
-    /**
-     * @return iterable<DOMElement>
-     */
-    private function children(DOMElement $element): iterable
-    {
-        for ($child = $element->firstElementChild; $child instanceof DOMElement; $child = $child->nextElementSibling) {
-            yield $child;
-        }
+        return 1 === preg_match(Schema::PATTERNS[$rule] ?? $rule, $text)
+            && ('date' !== $rule || checkdate((int) substr($text, 5, 2), (int) substr($text, 8), (int) substr($text, 0, 4)));
     }
 
     private function add(string $path, ?string $message): void

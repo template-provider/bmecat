@@ -9,10 +9,19 @@ use DOMElement;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TemplateProvider\BMEcat\DocumentBuilder;
+use TemplateProvider\BMEcat\Node\ArticleDetails;
+use TemplateProvider\BMEcat\Node\ArticleStatus;
+use TemplateProvider\BMEcat\Node\BuyerAid;
+use TemplateProvider\BMEcat\Node\CatalogStructure;
 use TemplateProvider\BMEcat\Node\Document;
+use TemplateProvider\BMEcat\Node\Keyword;
+use TemplateProvider\BMEcat\Node\Mime;
+use TemplateProvider\BMEcat\Node\NodeInterface;
 use TemplateProvider\BMEcat\Tests\Characterisation\Catalogs;
 use TemplateProvider\BMEcat\Tests\Documents;
+use TemplateProvider\BMEcat\Type\ArticleStatusType;
 use TemplateProvider\BMEcat\Validation\Validator;
+use TemplateProvider\BMEcat\Xml\Element;
 
 final class ValidatorTest extends TestCase
 {
@@ -28,12 +37,13 @@ final class ValidatorTest extends TestCase
         $violations = DocumentBuilder::create()->setDocument(Catalogs::shop())->validate();
 
         self::assertSame([
+            'BMECAT/T_NEW_CATALOG/CATALOG_GROUP_SYSTEM/CATALOG_STRUCTURE/MIME_INFO/MIME/MIME_SOURCE is empty.',
             'Article "SCREW-8": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_FEATURES has REFERENCE_FEATURE_GROUP_ID and REFERENCE_FEATURE_GROUP_NAME, only one of them is allowed.',
             'Article "0815": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_DETAILS/DESCRIPTION_SHORT is empty.',
             'Article "0815": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_ORDER_DETAILS/ORDER_UNIT is empty.',
             'Article "0815": BMECAT/T_NEW_CATALOG/ARTICLE/ARTICLE_PRICE_DETAILS is missing.',
         ], array_map(strval(...), $violations));
-        self::assertSame('SCREW-8', $violations[0]->supplierAid);
+        self::assertSame('SCREW-8', $violations[1]->supplierAid);
     }
 
     public function test_a_document_needs_a_header_and_a_transaction(): void
@@ -47,10 +57,55 @@ final class ValidatorTest extends TestCase
     /**
      * @param list<string> $expected
      */
+    #[DataProvider('incomplete')]
+    public function test_it_reports_what_is_left_out_although_it_says_something(NodeInterface $node, array $expected): void
+    {
+        self::assertSame($expected, array_map(strval(...), DocumentBuilder::create()->setDocument($node)->validate()));
+    }
+
+    /**
+     * @return iterable<string, array{NodeInterface, list<string>}>
+     */
+    public static function incomplete(): iterable
+    {
+        $details = static fn (array $data): ArticleDetails => Documents::node(ArticleDetails::class, ['description_short' => 'Screw', ...$data]);
+        $group = static fn (Mime ...$mimes): CatalogStructure => Documents::node(CatalogStructure::class, ['group_id' => '1', 'group_name' => 'Screws', 'parent_id' => '0', 'mimes' => $mimes]);
+
+        yield 'status without a text' => [
+            $details(['article_status' => [Documents::node(ArticleStatus::class, ['type' => ArticleStatusType::Bargain])]]),
+            ['ARTICLE_DETAILS/ARTICLE_STATUS is empty.'],
+        ];
+
+        yield 'number of the buyer with a type only' => [
+            $details(['buyer_aids' => [Documents::node(BuyerAid::class, ['type' => 'main'])]]),
+            ['ARTICLE_DETAILS/BUYER_AID is empty.'],
+        ];
+
+        yield 'keyword without anything' => [$details(['keywords' => [new Keyword()]]), []];
+
+        yield 'image without a source' => [
+            $group(Documents::node(Mime::class, ['source' => ' ', 'description' => 'A screw'])),
+            ['CATALOG_STRUCTURE/MIME_INFO/MIME/MIME_SOURCE is empty.'],
+        ];
+
+        yield 'image without anything' => [$group(new Mime()), []];
+    }
+
+    public function test_only_version_1_2_is_valid(): void
+    {
+        $document = Documents::newCatalog();
+        $document->setVersion('2005');
+
+        self::assertSame(['BMECAT/@version is "2005", allowed are 1.2.'], array_map(strval(...), DocumentBuilder::create()->setDocument($document)->validate()));
+    }
+
+    /**
+     * @param list<string> $expected
+     */
     #[DataProvider('elements')]
     public function test_it_finds_what_the_standard_does_not_allow(string $xml, array $expected): void
     {
-        self::assertSame($expected, array_map(strval(...), (new Validator())->validate(self::element($xml))));
+        self::assertSame($expected, array_map(strval(...), (new Validator())->validateElement(self::element($xml))));
     }
 
     /**
@@ -59,6 +114,12 @@ final class ValidatorTest extends TestCase
     public static function elements(): iterable
     {
         yield 'longest text' => ['<DESCRIPTION_SHORT>' . str_repeat('ü', 80) . '</DESCRIPTION_SHORT>', []];
+
+        yield 'one more' => ['<DESCRIPTION_SHORT>' . str_repeat('ü', 81) . '</DESCRIPTION_SHORT>', ['DESCRIPTION_SHORT has 81 characters, 80 are allowed: "' . str_repeat('ü', 40) . '...".']];
+
+        yield 'longest name of a feature group' => ['<FEATURE_GROUP_NAME>' . str_repeat('ü', 60) . '</FEATURE_GROUP_NAME>', []];
+
+        yield 'one more in a feature group' => ['<FEATURE_GROUP_NAME>' . str_repeat('ü', 61) . '</FEATURE_GROUP_NAME>', ['FEATURE_GROUP_NAME has 61 characters, 60 are allowed: "' . str_repeat('ü', 40) . '...".']];
 
         yield 'text too long' => ['<EAN>123456789012345</EAN>', ['EAN has 15 characters, 14 are allowed: "123456789012345".']];
 
@@ -89,10 +150,6 @@ final class ValidatorTest extends TestCase
         yield 'date of another form' => ['<DATE>01.02.2024</DATE>', ['DATE is "01.02.2024", which is not a valid date.']];
 
         yield 'time' => ['<TIME>24:00</TIME>', ['TIME is "24:00", which is not a valid time.']];
-
-        yield 'unknown child' => ['<MIME><MIME_SOURCE>a</MIME_SOURCE><SIZE>1</SIZE></MIME>', ['MIME/SIZE is not part of BMEcat 1.2.']];
-
-        yield 'mistake after an unknown child' => ['<MIME><SIZE>1</SIZE><MIME_SOURCE/></MIME>', ['MIME/SIZE is not part of BMEcat 1.2.', 'MIME/MIME_SOURCE is empty.']];
 
         yield 'missing child' => ['<UNITS/>', ['UNITS/UNIT is missing.']];
 
@@ -133,31 +190,50 @@ final class ValidatorTest extends TestCase
         $article = self::element('<ARTICLE><SUPPLIER_AID>1</SUPPLIER_AID>' . self::prices() . '</ARTICLE>');
         $validator = new Validator();
 
-        self::assertSame([], $validator->validate($article, 'T_UPDATE_PRICES'));
+        self::assertSame([], $validator->validateElement($article, 'T_UPDATE_PRICES'));
         self::assertSame([
             'Article "1": ARTICLE/@mode is missing.',
             'Article "1": ARTICLE/ARTICLE_DETAILS is missing.',
             'Article "1": ARTICLE/ARTICLE_ORDER_DETAILS is missing.',
-        ], array_map(strval(...), $validator->validate($article, 'T_UPDATE_PRODUCTS')));
-        self::assertCount(2, $validator->validate($article, 'T_NEW_CATALOG'));
+        ], array_map(strval(...), $validator->validateElement($article, 'T_UPDATE_PRODUCTS')));
+        self::assertCount(2, $validator->validateElement($article, 'T_NEW_CATALOG'));
     }
 
     public function test_a_number_is_only_named_for_its_own_article(): void
     {
-        $catalog = self::element('<T_NEW_CATALOG><ARTICLE><SUPPLIER_AID>1</SUPPLIER_AID></ARTICLE><SIZE/></T_NEW_CATALOG>');
-        $violations = (new Validator())->validate($catalog);
+        $catalog = self::element('<T_NEW_CATALOG><ARTICLE><SUPPLIER_AID>1</SUPPLIER_AID></ARTICLE><CATALOG_GROUP_SYSTEM/></T_NEW_CATALOG>');
+        $violations = (new Validator())->validateElement($catalog);
 
         self::assertSame(['1', '1', '1', null], array_column($violations, 'supplierAid'));
     }
 
-    private static function element(string $xml): DOMElement
+    private static function element(string $xml): Element
     {
         self::assertNotSame('', $xml);
         $document = new DOMDocument();
         $document->loadXML($xml);
         self::assertInstanceOf(DOMElement::class, $document->documentElement);
 
-        return $document->documentElement;
+        return self::convert($document->documentElement);
+    }
+
+    private static function convert(DOMElement $element): Element
+    {
+        $children = [];
+
+        for ($child = $element->firstElementChild; $child instanceof DOMElement; $child = $child->nextElementSibling) {
+            $children[] = self::convert($child);
+        }
+
+        $attributes = [];
+
+        foreach (['type', 'price_type'] as $name) {
+            if ($element->hasAttribute($name)) {
+                $attributes[$name] = $element->getAttribute($name);
+            }
+        }
+
+        return new Element($element->tagName, $attributes, [] === $children ? $element->textContent : $children);
     }
 
     private static function prices(): string
